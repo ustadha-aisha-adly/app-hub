@@ -32,7 +32,7 @@ window.APPS = [
                 detail: 'سورة الفاتحة بدون نت',
                 icon: 'star',
                 href: 'https://ustadha-aisha-adly.github.io/app-hub/kanz/fatiha/',
-                status: 'soon',
+                status: 'live',
             },
         ],
     },
