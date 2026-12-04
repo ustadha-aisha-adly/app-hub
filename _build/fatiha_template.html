@@ -31,7 +31,8 @@ h2:before{content:"";display:inline-block;width:9px;height:9px;border-radius:3px
 #v{display:none;padding:10px 14px 30px;max-width:820px;margin:0 auto}
 #v h3{margin:6px 4px 12px;font-size:17px;color:var(--pur)}
 #v img{width:100%;border-radius:14px;border:1.5px solid var(--pink);background:#fff}
-#back{background:var(--pur);color:#fff;border:0;border-radius:12px;padding:12px 18px;font-size:16px;font-weight:700;min-height:48px;font-family:inherit;cursor:pointer;margin-bottom:10px}
+#bar{position:sticky;top:0;z-index:5;background:linear-gradient(135deg,var(--teal) 0%,var(--teal2) 100%);padding:8px 10px;margin:0 -14px 10px;box-shadow:0 3px 10px rgba(15,122,103,.28)}
+#back{background:#fff;color:var(--teal);border:0;border-radius:12px;padding:12px 22px;font-size:18px;font-weight:800;min-height:48px;font-family:inherit;cursor:pointer}
 a.dl{display:inline-flex;align-items:center;gap:8px;margin:10px 0;padding:14px 18px;background:var(--teal);color:#fff;border-radius:12px;text-decoration:none;font-size:16px;font-weight:700;min-height:52px}
 a.dl.alt{background:#fff;color:var(--teal);border:1.5px solid var(--teal)}
 footer{max-width:820px;margin:0 auto;padding:0 16px 28px;color:var(--mute);font-size:13px;text-align:center}
@@ -44,7 +45,7 @@ footer{max-width:820px;margin:0 auto;padding:0 16px 28px;color:var(--mute);font-
 <span class="pill">تعمل من غير إنترنت ✓</span>
 </header>
 <main id="l"></main>
-<div id="v"><button id="back">رجوع</button><div id="o"></div></div>
+<div id="v"><div id="bar"><button id="back">→ رجوع</button></div><div id="o"></div></div>
 <footer>الملفات محفوظة جوّه التطبيق نفسه، للدراسة الشخصية.</footer>
 <script>const F=__DATA__;
 function blob(f){const a=atob(f.b),u=new Uint8Array(a.length);for(let i=0;i<a.length;i++)u[i]=a.charCodeAt(i);return new Blob([u],{type:f.m})}
@@ -54,8 +55,10 @@ const b=document.createElement('button');b.className='c';b.textContent=f.t;b.onc
 function open_(i){const f=F[i],u=URL.createObjectURL(blob(f)),o=document.getElementById('o');
 if(f.m.startsWith('image'))o.innerHTML='<h3>'+f.t+'</h3><img src="'+u+'">';
 else o.innerHTML='<h3>'+f.t+'</h3><a class="dl" href="'+u+'" download="'+f.n+'">فتح / حفظ الملف</a>'+(f.m=='application/pdf'?'<br><a class="dl" target="_blank" href="'+u+'">عرض هنا</a>':'');
-l.style.display='none';document.getElementById('v').style.display='block';scrollTo(0,0)}
-document.getElementById('back').onclick=()=>{document.getElementById('v').style.display='none';l.style.display='block'};
+l.style.display='none';document.getElementById('v').style.display='block';scrollTo(0,0);history.pushState({v:1},'')}
+function home(){document.getElementById('v').style.display='none';l.style.display='block';scrollTo(0,0)}
+document.getElementById('back').onclick=()=>{if(history.state&&history.state.v)history.back();else home()};
+addEventListener('popstate',home);
 </script><script>
 if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){})})}
 </script>
