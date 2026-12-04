@@ -2,7 +2,7 @@ name: build
 on:
   push:
     branches: [main]
-    paths: ['.github/workflows/build.yml']
+    paths: ['.github/workflows/build.yml', '_build/fatiha_template.html']
   workflow_dispatch:
 permissions:
   contents: write
