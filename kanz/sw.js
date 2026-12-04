@@ -1,10 +1,11 @@
-var C='kanz-shell-v1',S='/app-hub/kanz/';
-var F=['./','./index.html','./manifest.json','./data.json'];
-self.addEventListener('install',function(e){e.waitUntil(caches.open(C).then(function(c){return c.addAll(F.map(function(u){return new Request(u,{cache:'reload'})}))}).then(function(){return self.skipWaiting()}))});
-self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x.indexOf('kanz-shell-')===0&&x!==C}).map(function(x){return caches.delete(x)}))}).then(function(){return self.clients.claim()}))});
-self.addEventListener('fetch',function(e){var r=e.request;if(r.method!=='GET')return;var u=new URL(r.url);
-if(u.origin!==location.origin)return;
-if(u.pathname.indexOf('/__kanz__/')===0)return;
-if(u.pathname.indexOf(S)!==0)return;
-if(u.pathname.indexOf(S+'fatiha/')===0)return;
-e.respondWith(caches.open(C).then(function(c){return c.match(r,{ignoreSearch:true}).then(function(h){if(h)return h;return fetch(r).then(function(res){if(res&&res.ok)c.put(r,res.clone());return res}).catch(function(){return c.match(S+'index.html')})})}))});
+const V='kanz-shell-v3',S=['./','index.html','data.json','manifest.json'];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(S)).then(()=>self.skipWaiting()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.indexOf('kanz-shell')===0&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
+self.addEventListener('fetch',e=>{
+  const u=new URL(e.request.url);
+  if(u.origin!==location.origin)return;
+  if(u.pathname.indexOf('/__kanz__/')===0)return;
+  const net=()=>fetch(e.request).then(r=>{if(r&&r.ok&&e.request.method==='GET'){const cp=r.clone();caches.open(V).then(c=>c.put(e.request,cp))}return r}).catch(()=>caches.match(e.request,{ignoreSearch:true}));
+  if(e.request.mode==='navigate'||u.pathname.slice(-9)==='data.json'){e.respondWith(net());return}
+  e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(r=>r||net()));
+});
