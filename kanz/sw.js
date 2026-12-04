@@ -1,4 +1,4 @@
-const V='kanz-shell-v3',S=['./','index.html','data.json','manifest.json'];
+const V='kanz-shell-v4',S=['./','index.html','data.json','manifest.json'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(S)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.indexOf('kanz-shell')===0&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
