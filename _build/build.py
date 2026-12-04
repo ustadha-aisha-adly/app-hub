@@ -1,9 +1,4 @@
-import json,base64,gzip,os,urllib.request
-P=json.loads(gzip.decompress(base64.b64decode(open("_build/payload.b64").read())))
-for k,v in P.items():
-    d=os.path.dirname(k)
-    if d: os.makedirs(d,exist_ok=True)
-    open(k,"wb").write(base64.b64decode(v))
+import json,base64,urllib.request
 meta=json.load(open("_build/fatiha_meta.json",encoding="utf-8"))
 out=[]
 for m in meta:
