@@ -9,6 +9,10 @@
         grid: '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>'
     };
 
+    var CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg>';
+    var EXT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5h10v10"/><path d="M19 5L8 16"/></svg>';
+    var PETAL = 'M0 0C10-14 30-14 44 0 30 14 10 14 0 0Z';
+
     var apps = Array.isArray(window.APPS) ? window.APPS : [];
     var root = document.getElementById('hub-root');
 
@@ -23,92 +27,77 @@
     function countLabel(n) {
         return n === 1 ? 'تطبيق واحد' : n.toLocaleString('ar-EG') + ' تطبيقات';
     }
+    function rose() {
+        var big = [0, 72, 144, 216, 288].map(function (deg) {
+            return '<path d="' + PETAL + '" transform="rotate(' + deg + ') scale(0.62)" fill="#f8bfd4" opacity="0.9"/>';
+        }).join('');
+        var small = [20, 100, 180, 260].map(function (deg) {
+            return '<path d="' + PETAL + '" transform="rotate(' + deg + ') scale(0.5)" fill="#fde7ef" opacity="0.95"/>';
+        }).join('');
+        return '<svg class="hub-head-decor" viewBox="0 0 160 160" aria-hidden="true" focusable="false">' +
+            '<g transform="translate(96 54)">' + big + '<circle r="6" fill="#f5d76e"/><circle r="2.4" fill="#d6408f"/></g>' +
+            '<g transform="translate(44 104) scale(0.8)">' + small + '<circle r="4.5" fill="#f0a050"/></g>' +
+            '<path d="M96 60C86 84 68 96 44 104" stroke="#9a4fd0" stroke-width="1.6" fill="none" opacity="0.5"/>' +
+            '</svg>';
+    }
 
-    function tile(app, index) {
+    function rowHTML(app, key, openKey) {
         var isGroup = Array.isArray(app.children);
         var kids = app.children || [];
         var live = app.status !== 'soon' && (isGroup || !!app.href);
-        var tag = isGroup
-            ? '<span class="hub-tag' + (kids.length ? ' is-group' : '') + '">' + esc(kids.length ? countLabel(kids.length) : 'قريب') + '</span>'
-            : (live ? '' : '<span class="hub-tag">قريب</span>');
+        var open = openKey === key;
+        var tail = isGroup
+            ? '<span class="hub-chev' + (open ? ' is-open' : '') + '">' + CHEV + '</span>'
+            : (live ? '<span class="hub-open">' + EXT + '</span>' : '<span class="hub-tag">قريب</span>');
         var inner =
-            '<span class="hub-iconwrap">' + icon(app.icon) + '</span>' +
-            '<span class="hub-name">' + esc(app.name) + '</span>' +
-            (app.detail ? '<span class="hub-detail">' + esc(app.detail) + '</span>' : '') +
-            tag;
+            '<span class="hub-row-icon">' + icon(app.icon) + '</span>' +
+            '<span class="hub-row-text"><span class="hub-row-name">' + esc(app.name) + '</span>' +
+            (app.detail ? '<span class="hub-row-detail">' + esc(app.detail) + '</span>' : '') + '</span>' +
+            tail;
 
+        var body;
         if (isGroup) {
-            return '<button type="button" class="hub-tile" data-group="' + index + '">' + inner + '</button>';
+            body = '<button type="button" class="hub-row" data-key="' + key + '" aria-expanded="' + (open ? 'true' : 'false') + '">' + inner + '</button>';
+        } else if (live && app.href) {
+            body = '<a class="hub-row" href="' + esc(app.href) + '" target="_blank" rel="noopener noreferrer">' + inner + '</a>';
+        } else {
+            body = '<div class="hub-row is-soon">' + inner + '</div>';
         }
-        if (live && app.href) {
-            return '<a class="hub-tile" href="' + esc(app.href) + '" target="_blank" rel="noopener noreferrer">' + inner + '</a>';
+
+        var sub = '';
+        if (isGroup && open) {
+            if (kids.length) {
+                sub = '<ul class="hub-sub">' + kids.map(function (kid, i) {
+                    return rowHTML(kid, key + '.' + i, openKey);
+                }).join('') + '</ul>' + kids.filter(function (kid) { return kid.note; }).map(function (kid) {
+                    return '<p class="hub-note">' + esc(kid.note) + '</p>';
+                }).join('');
+            } else {
+                sub = '<p class="hub-empty">لسه ما فيهوش حاجة هنا. أول ما يتضاف تطبيق في القسم ده هيظهر هنا.</p>';
+            }
         }
-        return '<div class="hub-tile is-soon">' + inner + '</div>';
-    }
-
-    function notesHTML(list) {
-        return list.filter(function (a) { return a.note; }).map(function (a) {
-            return '<div class="hub-note"><p class="hub-note-title">' + esc(a.name) + '</p><p class="hub-note-text">' + esc(a.note) + '</p></div>';
-        }).join('');
-    }
-
-    function home() {
-        return '<section class="hub-hero">' +
-                '<h1 class="hub-title">App Hub</h1>' +
-                '<p class="hub-count">' + esc(countLabel(apps.length)) + '</p>' +
-                '<p class="hub-hero-title">كل تطبيقاتك في شاشة واحدة</p>' +
-                '<p class="hub-hero-text">دوسي على التطبيق يفتح لوحده في تاب جديد.</p>' +
-            '</section>' +
-            '<h2 class="hub-label">تطبيقاتك</h2>' +
-            '<div class="hub-grid">' + apps.map(tile).join('') + '</div>' +
-            notesHTML(apps) +
-            '<footer class="hub-footer">اللينكات الجاهزة فتحت النهاردة، الجمعة ٤ ديسمبر ٢٠٢٦. اللي عليه «قريب» لسه ما اتنشرش.</footer>';
-    }
-
-    function group(app) {
-        var kids = app.children || [];
-        var body = kids.length
-            ? '<div class="hub-grid">' + kids.map(tile).join('') + '</div>' + notesHTML(kids)
-            : '<div class="hub-empty">' +
-                '<span class="hub-iconwrap">' + icon(app.icon) + '</span>' +
-                '<p class="hub-empty-title">لسه ما فيهوش حاجة هنا</p>' +
-                '<p class="hub-empty-text">أول ما يتضاف تطبيق في القسم ده هيظهر في الشاشة دي.</p>' +
-              '</div>';
-        return '<button type="button" class="hub-back" data-back>' +
-                '<svg class="hub-back-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg>' +
-                'رجوع</button>' +
-            '<h1 class="hub-title-dark">' + esc(app.name) + '</h1>' +
-            '<p class="hub-count-dark">' + esc(kids.length ? countLabel(kids.length) : 'قريب') + '</p>' +
-            body;
+        return '<li class="hub-item">' + body + sub + '</li>';
     }
 
     function render() {
-        var m = /^#g-(\d+)$/.exec(location.hash);
-        var index = m ? parseInt(m[1], 10) : -1;
-        var app = index >= 0 ? apps[index] : null;
+        var m = /^#g-([\d.]+)$/.exec(location.hash);
+        var openKey = m ? m[1] : null;
+        root.innerHTML =
+            '<section class="hub-head">' + rose() +
+                '<p class="hub-head-count">' + esc(countLabel(apps.length)) + '</p>' +
+                '<h1 class="hub-head-title">App Hub</h1>' +
+                '<p class="hub-head-sub">كل تطبيقاتك في شاشة واحدة. دوسي على السهم يفتح اللي جوه، ودوسي على التطبيق نفسه يفتح.</p>' +
+            '</section>' +
+            '<h2 class="hub-label">تطبيقاتك</h2>' +
+            '<ul class="hub-list">' + apps.map(function (app, i) { return rowHTML(app, String(i), openKey); }).join('') + '</ul>' +
+            '<footer class="hub-footer">اللينكات الجاهزة فتحت النهاردة، الجمعة ٤ ديسمبر ٢٠٢٦. اللي عليه «قريب» لسه ما اتنشرش.</footer>';
 
-        if (app && Array.isArray(app.children)) {
-            root.innerHTML = group(app);
-        } else {
-            root.innerHTML = home();
-        }
-        window.scrollTo(0, 0);
-        bind();
-    }
-
-    function bind() {
-        Array.prototype.forEach.call(root.querySelectorAll('[data-group]'), function (el) {
+        Array.prototype.forEach.call(root.querySelectorAll('[data-key]'), function (el) {
             el.addEventListener('click', function () {
-                location.hash = 'g-' + el.getAttribute('data-group');
+                var key = el.getAttribute('data-key');
+                location.hash = (location.hash === '#g-' + key) ? '' : ('g-' + key);
             });
         });
-        var back = root.querySelector('[data-back]');
-        if (back) {
-            back.addEventListener('click', function () {
-                if (history.length > 1) history.back();
-                else location.hash = '';
-            });
-        }
     }
 
     window.addEventListener('hashchange', render);
