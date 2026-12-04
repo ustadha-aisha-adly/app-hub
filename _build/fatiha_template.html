@@ -52,13 +52,16 @@ function blob(f){const a=atob(f.b),u=new Uint8Array(a.length);for(let i=0;i<a.le
 const l=document.getElementById('l');let last='';
 F.forEach((f,i)=>{if(f.g!=last){last=f.g;const h=document.createElement('h2');h.textContent=f.g;l.appendChild(h)}
 const b=document.createElement('button');b.className='c';b.textContent=f.t;b.onclick=()=>open_(i);l.appendChild(b)});
-function open_(i){const f=F[i],u=URL.createObjectURL(blob(f)),o=document.getElementById('o');
+let nav=0,curI=-1;
+function show(){const h=location.hash,m=h.match(/^#\/f(\d+)/),v=document.getElementById('v');
+ if(m&&curI==+m[1]){v.style.display='block';l.style.display='none'}else{if(m)location.replace('#');v.style.display='none';l.style.display='block'}scrollTo(0,0)}
+function open_(i){const f=F[i],u=URL.createObjectURL(blob(f)),o=document.getElementById('o');curI=i;
 if(f.m.startsWith('image'))o.innerHTML='<h3>'+f.t+'</h3><img src="'+u+'">';
-else o.innerHTML='<h3>'+f.t+'</h3><a class="dl" href="'+u+'" download="'+f.n+'">فتح / حفظ الملف</a>'+(f.m=='application/pdf'?'<br><a class="dl" target="_blank" href="'+u+'">عرض هنا</a>':'');
-l.style.display='none';document.getElementById('v').style.display='block';scrollTo(0,0);history.pushState({v:1},'')}
-function home(){document.getElementById('v').style.display='none';l.style.display='block';scrollTo(0,0)}
-document.getElementById('back').onclick=()=>{if(history.state&&history.state.v)history.back();else home()};
-addEventListener('popstate',home);
+else o.innerHTML='<h3>'+f.t+'</h3><a class="dl" href="'+u+'" download="'+f.n+'">فتح / حفظ الملف</a>'+(f.m=='application/pdf'?'<br><a class="dl" href="'+u+'">عرض</a>':'');
+nav=1;location.hash='#/f'+i}
+document.getElementById('back').onclick=()=>{if(nav)history.back();else{location.replace('#');show()}};
+addEventListener('popstate',show);addEventListener('hashchange',show);
+if(location.hash)location.replace('#');
 </script><script>
 if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){})})}
 </script>
