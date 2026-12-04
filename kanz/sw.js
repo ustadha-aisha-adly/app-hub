@@ -1,0 +1,10 @@
+var C='kanz-shell-v1',S='/app-hub/kanz/';
+var F=['./','./index.html','./manifest.json','./data.json'];
+self.addEventListener('install',function(e){e.waitUntil(caches.open(C).then(function(c){return c.addAll(F.map(function(u){return new Request(u,{cache:'reload'})}))}).then(function(){return self.skipWaiting()}))});
+self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x.indexOf('kanz-shell-')===0&&x!==C}).map(function(x){return caches.delete(x)}))}).then(function(){return self.clients.claim()}))});
+self.addEventListener('fetch',function(e){var r=e.request;if(r.method!=='GET')return;var u=new URL(r.url);
+if(u.origin!==location.origin)return;
+if(u.pathname.indexOf('/__kanz__/')===0)return;
+if(u.pathname.indexOf(S)!==0)return;
+if(u.pathname.indexOf(S+'fatiha/')===0)return;
+e.respondWith(caches.open(C).then(function(c){return c.match(r,{ignoreSearch:true}).then(function(h){if(h)return h;return fetch(r).then(function(res){if(res&&res.ok)c.put(r,res.clone());return res}).catch(function(){return c.match(S+'index.html')})})}))});
