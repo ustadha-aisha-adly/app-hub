@@ -1,42 +1,48 @@
 <!doctype html><html lang="ar" dir="rtl"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#1f5d46"><title>كنوز أهل القرآن</title>
+<meta name="theme-color" content="#f5d76e"><title>كنوز أهل القرآن</title>
 <link rel="manifest" href="manifest.json">
 <style>
-body{font-family:system-ui,sans-serif;margin:0;background:#f4f1ea;color:#1d2b24}
-header{background:#1f5d46;color:#fff;padding:16px}
-h1{margin:0;font-size:20px}
-header p{margin:4px 0 0;font-size:13px;opacity:.85;line-height:1.6}
-main{padding:10px 10px 30px}
-.s{background:#fff;border:1px solid #d8d2c4;border-radius:12px;padding:12px;margin:8px 0}
-.s b{font-size:17px}
-.s small{color:#6b7a72;display:block;margin:2px 0 8px;font-size:12.5px;line-height:1.5}
-button{font:inherit;border:0;border-radius:10px;padding:12px 16px;min-height:46px;margin-inline-end:6px;cursor:pointer}
-.g{background:#1f5d46;color:#fff}.r{background:#f3dcd8;color:#8a2a1c}.o{background:#e3eee8;color:#1f5d46}
+:root{--ground:#f4efec;--gold:#f5d76e;--purple:#3d1f52;--purple-2:#5b2a8c;--pink:#fde7ef;--pink-deep:#8a1f5c;--teal:#2db39a;--line:#ece0e8;--muted:#6b5d6f}
+*{box-sizing:border-box}
+body{font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic","Geeza Pro",system-ui,sans-serif;margin:0;background:var(--ground);color:var(--purple);-webkit-text-size-adjust:100%}
+.wrap{max-width:560px;margin:0 auto;padding:0 14px}
+header{position:relative;overflow:hidden;background:var(--gold);color:var(--purple);padding:20px 18px 22px;margin:calc(8px + env(safe-area-inset-top)) 14px 0;border-radius:22px}
+.decor{position:absolute;inset-inline-end:-26px;top:-30px;width:168px;height:168px;opacity:.6;pointer-events:none}
+h1{margin:0;font-size:27px;line-height:1.25;position:relative}
+header p{margin:8px 0 0;font-size:13.5px;line-height:1.75;color:var(--purple-2);position:relative}
+main{padding:10px 14px 30px;max-width:560px;margin:0 auto}
+.s{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:10px 0}
+.s b{font-size:16px;font-weight:600}
+.s small{color:var(--muted);display:block;margin:2px 0 8px;font-size:12.5px;line-height:1.5}
+button{font:inherit;border:0;border-radius:12px;padding:12px 16px;min-height:46px;margin-inline-end:6px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.g{background:var(--pink-deep);color:#fff}
+.r{background:#fff;color:var(--pink-deep);border:1px solid #e3b3c9}
+.o{background:var(--pink);color:var(--pink-deep)}
 button:disabled{opacity:.55}
-.bar{height:8px;background:#e3e0d6;border-radius:4px;overflow:hidden;margin:6px 0}
-.bar i{display:block;height:100%;background:#1f5d46;width:0;transition:width .15s}
+.bar{height:8px;background:#f0e7ee;border-radius:4px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;background:var(--pink-deep);width:0;transition:width .15s}
 .soon{opacity:.55}
-#top{position:sticky;top:0;z-index:5;background:#1f5d46;padding:8px;box-shadow:0 2px 6px #0003}
-#top button{background:#fff;color:#1f5d46;font-weight:700;font-size:18px}
-h2{font-size:19px;margin:10px 2px 4px}
-.sum{color:#4a5a52;font-size:13px;margin:0 2px 8px;line-height:1.6}
+#top,#top2{position:sticky;top:0;z-index:5;background:var(--gold);padding:8px 14px;box-shadow:0 2px 6px #3d1f5222}
+#top button,#top2 button{background:#fff;color:var(--purple);font-weight:700;font-size:18px;margin:0;border:1px solid var(--line)}
+h2{font-size:19px;margin:10px 2px 4px;color:var(--purple)}
+.sum{color:var(--muted);font-size:13px;margin:0 2px 8px;line-height:1.6}
 #act{margin:6px 0 10px}
-.fr{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #d8d2c4;border-radius:12px;padding:10px;margin:6px 0}
+.fr{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin:8px 0}
 .fr .t{flex:1;min-width:0}
 .fr .t b{display:block;font-size:15px;font-weight:600;line-height:1.45;word-break:break-word}
-.fr .t small{display:block;color:#6b7a72;font-size:12px;margin-top:3px}
+.fr .t small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
 .fr .b{flex:0 0 auto;display:flex;gap:6px}
 .fr .b button{padding:10px 12px;min-height:44px;font-size:14px;margin:0}
-.ok{color:#1f5d46;font-weight:700}
+.ok{color:#1f9a84;font-weight:700}
 #view{display:none}#view img{width:100%}
-a.dl{display:inline-block;margin:8px 6px 8px 0;padding:12px 16px;background:#1f5d46;color:#fff;border-radius:10px;text-decoration:none}
-#msg{position:fixed;bottom:12px;inset-inline:12px;background:#333;color:#fff;padding:10px 14px;border-radius:10px;display:none;z-index:9;font-size:14px;line-height:1.6}
-.foot{color:#6b7a72;font-size:12px;text-align:center;margin:14px 4px}
+a.dl{display:inline-block;margin:8px 6px 8px 0;padding:12px 16px;background:var(--pink-deep);color:#fff;border-radius:12px;text-decoration:none}
+#msg{position:fixed;bottom:12px;inset-inline:12px;background:var(--purple);color:#fff;padding:10px 14px;border-radius:12px;display:none;z-index:9;font-size:14px;line-height:1.6}
+.foot{color:var(--muted);font-size:12px;text-align:center;margin:14px 4px}
 </style></head><body>
-<div id="home"><header><h1>كنوز أهل القرآن</h1><p>افتحي السورة، ونزّلي الملف اللي تحتاجيه بس. كل ملف بينزل لوحده وبيتشال لوحده، وبيشتغل بعد كده بدون نت.</p></header><main id="list"></main><p class="foot" id="foot"></p></div>
+<div id="home"><header><svg class="decor" viewBox="0 0 160 160" aria-hidden="true"><g transform="translate(96 54)"><path d="M0 0C10-14 30-14 44 0 30 14 10 14 0 0Z" transform="rotate(0) scale(0.62)" fill="#f8bfd4" opacity="0.9"/><path d="M0 0C10-14 30-14 44 0 30 14 10 14 0 0Z" transform="rotate(72) scale(0.62)" fill="#f8bfd4" opacity="0.9"/><path d="M0 0C10-14 30-14 44 0 30 14 10 14 0 0Z" transform="rotate(144) scale(0.62)" fill="#f8bfd4" opacity="0.9"/><path d="M0 0C10-14 30-14 44 0 30 14 10 14 0 0Z" transform="rotate(216) scale(0.62)" fill="#f8bfd4" opacity="0.9"/><path d="M0 0C10-14 30-14 44 0 30 14 10 14 0 0Z" transform="rotate(288) scale(0.62)" fill="#f8bfd4" opacity="0.9"/><circle r="6" fill="#f5d76e"/><circle r="2.4" fill="#d6408f"/></g><g transform="translate(44 104) scale(0.8)"><path d="M0 0C10-14 30-14 44 0 30 14 10 14 0 0Z" transform="rotate(20) scale(0.5)" fill="#fde7ef" opacity="0.95"/><path d="M0 0C10-14 30-14 44 0 30 14 10 14 0 0Z" transform="rotate(100) scale(0.5)" fill="#fde7ef" opacity="0.95"/><path d="M0 0C10-14 30-14 44 0 30 14 10 14 0 0Z" transform="rotate(180) scale(0.5)" fill="#fde7ef" opacity="0.95"/><path d="M0 0C10-14 30-14 44 0 30 14 10 14 0 0Z" transform="rotate(260) scale(0.5)" fill="#fde7ef" opacity="0.95"/><circle r="4.5" fill="#f0a050"/></g><path d="M96 60C86 84 68 96 44 104" stroke="#9a4fd0" stroke-width="1.6" fill="none" opacity="0.5"/></svg><h1>كنوز أهل القرآن</h1><p>افتحي السورة، ونزّلي الملف اللي تحتاجيه بس. كل ملف بينزل لوحده وبيتشال لوحده، وبيشتغل بعد كده بدون نت.</p></header><main id="list"></main><p class="foot" id="foot"></p></div>
 <div id="surah" style="display:none"><div id="top"><button id="back">→ رجوع</button></div><main id="files"></main></div>
-<div id="view" style="display:none"><div id="top2" style="position:sticky;top:0;z-index:5;background:#1f5d46;padding:8px"><button id="back2" style="background:#fff;color:#1f5d46;font-weight:700;font-size:18px">→ رجوع</button></div><main id="vc"></main></div>
+<div id="view" style="display:none"><div id="top2"><button id="back2">→ رجوع</button></div><main id="vc"></main></div>
 <div id="msg"></div>
 <script>
 const CN='kanz-files-v1',KEY='AIzaSyBND1N-AuFkAE-mTM1iEg6yogGMrY2x568',API='https://www.googleapis.com/drive/v3/files/';
@@ -62,23 +68,19 @@ function renderHome(){
  for(const s of D){
   const tot=s.files.reduce((a,f)=>a+f.s,0),n=s.files.filter(cached).length;
   const d=document.createElement('div');d.className='s';
-  const b=document.createElement('b');b.textContent=ar(s.n)+'. سورة '+s.name;
+  const b=document.createElement('b');b.textContent=s.grp?s.name:ar(s.n)+'. سورة '+s.name;
   const sm=document.createElement('small');
   sm.textContent=ar(s.files.length)+' ملف · '+ar(mb(tot))+' · '+(n?(n==s.files.length?'✓ كل الملفات منزّلة':ar(n)+' من '+ar(s.files.length)+' منزّل'):'مفيش حاجة منزّلة');
   const bt=mk('افتحي الملفات','g',false,()=>go('#/s/'+s.n));
   d.append(b,sm,bt);l.appendChild(d);
  }
- const e=document.createElement('div');e.className='s soon';
- const eb=document.createElement('b');eb.textContent='باقي السور';
- const es=document.createElement('small');es.textContent='تتضاف قريبًا';
- e.append(eb,es);l.appendChild(e);
  $('list').replaceChildren(l);paintFoot();
 }
 
 async function renderSurah(s){
  await snap();curS=s;
  const wrap=document.createElement('div');
- const h=document.createElement('h2');h.textContent='سورة '+s.name;
+ const h=document.createElement('h2');h.textContent=s.grp?s.name:'سورة '+s.name;
  const sum=document.createElement('p');sum.className='sum';sum.id='sum';
  const bb=document.createElement('div');bb.className='bar';bb.id='bbar';bb.style.display='none';bb.innerHTML='<i></i>';
  const act=document.createElement('div');act.id='act';
