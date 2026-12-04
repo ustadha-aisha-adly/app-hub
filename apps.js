@@ -29,9 +29,9 @@ window.APPS = [
             },
             {
                 name: 'كنز أهل القرآن',
-                detail: 'سورة الفاتحة بدون نت',
+                detail: '٣ سور بدون نت',
                 icon: 'star',
-                href: 'https://ustadha-aisha-adly.github.io/app-hub/kanz/fatiha/',
+                href: 'https://ustadha-aisha-adly.github.io/app-hub/kanz/',
                 status: 'live',
             },
         ],
