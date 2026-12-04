@@ -1,0 +1,22 @@
+name: build
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/build.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build site files
+        run: python3 _build/build.py
+      - name: Commit
+        run: |
+          git config user.name "app-hub build"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -m "build: hub files and kanz/fatiha" || echo "nothing to commit"
+          git push
