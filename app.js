@@ -57,7 +57,7 @@
 
         var body;
         if (isGroup) {
-            body = '<button type="button" class="hub-row" data-key="' + key + '" aria-expanded="' + (open ? 'true' : 'false') + '">' + inner + '</button>';
+            body = '<button type="button" class="hub-row" data-key="' + key + '"' + (app.href ? ' data-href="' + esc(app.href) + '"' : '') + ' aria-expanded="' + (open ? 'true' : 'false') + '">' + inner + '</button>';
         } else if (live && app.href) {
             body = '<a class="hub-row" href="' + esc(app.href) + '" target="_blank" rel="noopener noreferrer">' + inner + '</a>';
         } else {
@@ -93,7 +93,13 @@
             '<footer class="hub-footer">اللينكات الجاهزة فتحت النهاردة، الجمعة ٤ ديسمبر ٢٠٢٦. اللي عليه «قريب» لسه ما اتنشرش.</footer>';
 
         Array.prototype.forEach.call(root.querySelectorAll('[data-key]'), function (el) {
-            el.addEventListener('click', function () {
+            el.addEventListener('click', function (ev) {
+                var href = el.getAttribute('data-href');
+                var onChev = ev.target && ev.target.closest ? ev.target.closest('.hub-chev') : null;
+                if (href && !onChev) {
+                    window.open(href, '_blank', 'noopener');
+                    return;
+                }
                 var key = el.getAttribute('data-key');
                 location.hash = (location.hash === '#g-' + key) ? '' : ('g-' + key);
             });
