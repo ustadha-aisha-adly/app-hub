@@ -32,7 +32,7 @@ window.APPS = [
     },
     {
         name: 'الدروس الدينية',
-        detail: 'أمسيات تربوية وحلقة جابر',
+        detail: 'دروس وحلقة جابر',
         icon: 'book',
         href: 'https://ustadha-aisha-adly.github.io/app-hub/durus/',
         status: 'live',
@@ -41,23 +41,15 @@ window.APPS = [
         name: 'العربية',
         detail: 'الآجرومية',
         icon: 'pen',
+        href: 'https://sharh-ajurrumiyya-app.surge.sh',
         status: 'live',
-        children: [
-            {
-                name: 'الآجرومية',
-                detail: 'شرح الشيخ عثمان الخميس',
-                icon: 'pen',
-                href: 'https://sharh-ajurrumiyya-app.surge.sh',
-                status: 'live',
-                note: 'دي النسخة اللي بتتثبت على الشاشة. لو الأيقونة القديمة مش بتفتح، امسحيها وثبتي دي.',
-            },
-        ],
+        note: 'دي النسخة اللي بتتثبت على الشاشة. لو الأيقونة القديمة مش بتفتح، امسحيها وثبتي دي.',
     },
     {
         name: 'التجويد',
         detail: 'الجزرية وتحفة الأطفال',
         icon: 'book',
-        children: [],
+        status: 'soon',
     },
     {
         name: 'عمره فيما أفناه',
