@@ -34,16 +34,8 @@ window.APPS = [
         name: 'الدروس الدينية',
         detail: 'أمسيات تربوية وحلقة جابر',
         icon: 'book',
+        href: 'https://ustadha-aisha-adly.github.io/app-hub/durus/',
         status: 'live',
-        children: [
-            {
-                name: 'الأمسيات التربوية',
-                detail: '٧٩ درس + حلقة جابر · تنزيل وأوفلاين',
-                icon: 'book',
-                href: 'https://ustadha-aisha-adly.github.io/app-hub/durus/',
-                status: 'live',
-            },
-        ],
     },
     {
         name: 'العربية',
