@@ -15,14 +15,14 @@
    ============================================================ */
 window.APPS = [
     {
-        name: 'قرآني',
-        detail: 'مشغل القرآن وكنز أهل القرآن',
+        name: 'القرآن',
+        detail: 'قرآني وكنز أهل القرآن',
         icon: 'quran',
         status: 'live',
         children: [
             {
-                name: 'مشغل القرآن',
-                detail: 'الورد والتسميع والبحث بالسورة',
+                name: 'قرآني',
+                detail: 'الورد والتسميع',
                 icon: 'quran',
                 href: 'https://ustadha-aisha-adly.github.io/hizb-player/',
                 status: 'live',
@@ -32,21 +32,6 @@ window.APPS = [
                 detail: '٣ سور بدون نت',
                 icon: 'star',
                 href: 'https://ustadha-aisha-adly.github.io/app-hub/kanz/',
-                status: 'live',
-            },
-        ],
-    },
-    {
-        name: 'الدروس الدينية',
-        detail: 'أمسيات تربوية وحلقة جابر',
-        icon: 'book',
-        status: 'live',
-        children: [
-            {
-                name: 'الأمسيات التربوية',
-                detail: '٧٩ درس + حلقة جابر · تنزيل وأوفلاين',
-                icon: 'book',
-                href: 'https://ustadha-aisha-adly.github.io/app-hub/durus/',
                 status: 'live',
             },
         ],
@@ -78,6 +63,13 @@ window.APPS = [
         detail: 'يومك وساعاته',
         icon: 'clock',
         href: 'https://ustadha-aisha-adly.github.io/hizb-player/ayf-7k2q/',
+        status: 'live',
+    },
+    {
+        name: 'حاجات مهمة',
+        detail: 'أرقام وأوراق وروشتات وعلاجات',
+        icon: 'grid',
+        href: 'https://ustadha-aisha-adly.github.io/app-hub/hagat/',
         status: 'live',
     },
     {
