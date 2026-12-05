@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الدروس الدينية</title>
+<meta name="theme-color" content="#f6c93a">
+<meta name="description" content="الدروس الدينية: أمسيات تربوية وحلقة جابر، تسمع وتنزّل وتشتغل بدون إنترنت.">
+<link rel="manifest" href="./manifest.webmanifest">
+<style>
+:root{--pink:#f1cde1;--pinkbg:#fdf2f8;--rose:#c2185b;--rose2:#a3164f;--gold:#f6c93a;--gold2:#d9a920;--pur:#5a2b8c;--ink:#2a2233;--mute:#6f6578;--cream:#fff7fb}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:#fdf9f9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cg fill='%23f9d3e4'%3E%3Ccircle cx='45' cy='30' r='9'/%3E%3Ccircle cx='58' cy='40' r='9'/%3E%3Ccircle cx='53' cy='55' r='9'/%3E%3Ccircle cx='37' cy='55' r='9'/%3E%3Ccircle cx='32' cy='40' r='9'/%3E%3C/g%3E%3Ccircle cx='45' cy='44' r='6' fill='%23f2a9c6'/%3E%3C/svg%3E");font-family:system-ui,'Segoe UI',Tahoma,Arial,sans-serif;font-size:17px;line-height:1.5;color:var(--ink);padding:0 0 190px}
+button,input,select{font:inherit}
+button{background:var(--rose);color:#fff;border:0;border-radius:14px;padding:10px 14px;min-height:48px;cursor:pointer;font-weight:700}
+button.sec{background:#fff;color:var(--rose2);border:2px solid var(--pink)}
+.hero{background:var(--gold);border-radius:0 0 24px 24px;padding:16px 18px;margin:0 0 12px;box-shadow:0 6px 0 var(--gold2)}
+.hero h1{margin:0;font-size:24px;color:var(--pur)}
+.hero p{margin:4px 0 10px;color:#6b4a00;font-size:15px}
+.stats{display:flex;gap:8px;flex-wrap:wrap}
+.stat{background:#fff;border:2px solid var(--pink);border-radius:99px;padding:4px 14px;font-size:15px}
+.stat b{color:var(--pur);font-size:20px}
+main{padding:0 12px;max-width:900px;margin:0 auto}
+.card{background:rgba(255,255,255,.95);border:2px solid var(--pink);border-radius:20px;padding:12px;margin:0 0 12px}
+h2{margin:0 0 8px;font-size:20px;color:var(--pur)}
+h2 small{font-weight:400;font-size:15px;color:var(--mute)}
+.note{color:var(--mute);font-size:15px;margin:0 0 8px}
+.lst{display:flex;flex-direction:column;gap:8px}
+.it{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--pink);border-radius:16px;padding:8px 10px;min-height:62px}
+.it.on{border-color:var(--rose);background:var(--pinkbg)}
+.it .pick{background:var(--gold);color:#5a3a00;min-width:38px;min-height:38px;border-radius:99px;padding:0;font-size:16px;flex:none}
+.it.on .pick{background:var(--rose);color:#fff}
+.it .tx{flex:1;min-width:0}
+.it .tx b{display:block;font-size:17px;font-weight:800;color:var(--ink)}
+.it .tx small{display:block;color:var(--mute);font-size:13.5px}
+.it .dl{flex:none;min-width:48px;min-height:44px;padding:2px 8px;background:var(--cream);color:var(--rose2);border:2px solid var(--pink);font-size:18px;border-radius:12px}
+.it .dl.done{background:#fff;color:var(--rose2)}
+.it .dl.busy{background:var(--gold);color:#5a3a00;border-color:var(--gold2);font-size:14px}
+.li{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--pink);border-radius:16px;padding:8px 10px;margin:8px 0}
+.li .n{background:var(--gold);color:#5a3a00;border-radius:99px;min-width:30px;height:30px;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
+.li .tx{flex:1;min-width:0;font-size:16px;font-weight:700}
+.li .tx small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.li button{min-height:38px;min-width:34px;padding:0 6px;background:#fff;color:var(--rose2);border:2px solid var(--pink);border-radius:10px;font-weight:800}
+.li button.rm{color:#b23b5e}
+.li .rp{width:52px;min-height:36px;text-align:center;border:2px solid var(--pink);border-radius:10px;padding:2px}
+.li.st-play{border-color:var(--rose);background:var(--pinkbg)}
+.prog{background:#fff;border:2px dashed var(--pink);border-radius:14px;padding:6px 12px;margin:8px 0 0;color:var(--pur);font-weight:700;font-size:15px}
+.prog:empty{display:none}
+#bar{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:3px solid var(--gold);border-radius:22px 22px 0 0;padding:8px 12px 10px;box-shadow:0 -6px 18px rgba(0,0,0,.12);z-index:20}
+#now{font-weight:800;font-size:17px;color:var(--pur)}
+#sub{color:var(--mute);font-size:13px;min-height:18px}
+audio{width:100%;height:34px;margin:2px 0}
+#bar .row{display:flex;gap:6px;align-items:center;margin:4px 0 0}
+#bar .row button{flex:1;min-width:0;min-height:50px;padding:6px;font-size:17px}
+#bar #play{flex:2;background:var(--pur);font-size:19px}
+#spd{display:flex;gap:6px;align-items:center;font-size:14px;flex:0 0 auto}
+#spd select{min-height:36px;padding:2px 6px;border:2px solid var(--pink);border-radius:10px;background:#fff}
+.cred{font-size:12.5px;color:var(--mute);line-height:1.5;margin:10px 4px 0}
+@media(min-width:700px){#listA{display:grid;grid-template-columns:1fr 1fr;gap:8px}}
+</style>
+</head>
+<body>
+<header class="hero">
+<h1>🌸 الدروس الدينية</h1>
+<p>أمسيات تربوية وحلقة جابر · تسمعي، تنزّلي، وتشتغل بدون إنترنت</p>
+<div class="stats"><span class="stat"><b id="stSel">0</b> في قائمتي</span><span class="stat"><b id="stDl">0</b> محفوظ على جهازك</span></div>
+</header>
+<main>
+<section class="card">
+<h2>قائمتي</h2>
+<p class="note" id="myNote">لسه مفيش حاجة. اضغطي على أي درس تحت يضاف هنا، وبعدها رتبيه بـ ▲▼.</p>
+<div id="myList"></div>
+<div class="prog" id="progLine"></div>
+<div class="row" style="display:flex;gap:8px;margin-top:8px"><button id="playAll" style="flex:1">▶ تشغيل القائمة</button><button id="clearAll" class="sec" style="flex:0 0 auto">مسح</button></div>
+</section>
+
+<section class="card">
+<h2>أمسيات تربوية <small id="cntA"></small></h2>
+<p class="note">اضغطي على الدرس يضاف لقائمتك، وزر ⬇ يحفظه على جهازك فيشتغل بدون إنترنت.</p>
+<div id="listA" class="lst"></div>
+</section>
+
+<section class="card">
+<h2>حلقة جابر</h2>
+<div id="listJ" class="lst"></div>
+</section>
+
+<p class="cred">الدروس من بودكاست «أمسيات تربوية» وحلقة د. خالد بن حمد الجابر من بودكاست «بدون ورق». الملفات محفوظة على حساب جوجل درايف الخاص بأستاذة عائشة، والتحميل مرة واحدة وبعدها تشتغل بدون نت.</p>
+</main>
+
+<div id="bar">
+<div id="now">لم يبدأ التشغيل</div>
+<div id="sub"></div>
+<audio id="au" controls preload="metadata"></audio>
+<div class="row">
+<button id="prev" class="sec" aria-label="السابق">⏮</button>
+<button id="play">▶ تشغيل</button>
+<button id="next" class="sec" aria-label="التالي">⏭</button>
+<button id="stop" class="sec" aria-label="إيقاف">⏹</button>
+<span id="spd"><span>السرعة</span><select id="speed"><option>0.75</option><option selected>1</option><option>1.25</option><option>1.5</option><option>2</option></select></span>
+</div>
+</div>
+
+<script>
+var CACHE='durus-audio-v1',SHELLSW='durus-shell-v1';
+var KEY='AIzaSyBND1N-AuFkAE-mTM1iEg6yogGMrY2x568';
+var LESSONS=[{"id":"a01","t":"أمسيات تربوية 01","secs":3738,"bytes":11216549,"drive":"15aQT_bV6NBaAgJnzPjwZAWo7NBjIKEjr"},{"id":"a02","t":"أمسيات تربوية 02","secs":3517,"bytes":10552554,"drive":"1jgIU96m66IwYFxIdM-EaXYQb7LQ0a9pf"},{"id":"a03","t":"أمسيات تربوية 03","secs":5312,"bytes":15937652,"drive":"1eni6UIwb8-muDxRdD_YijGqy9D6cJ6Gw"},{"id":"a04","t":"أمسيات تربوية 04","secs":2830,"bytes":8492348,"drive":"1aMHLqavaaUoEdC70qeEX9ClB70sod5dm"},{"id":"a05","t":"أمسيات تربوية 05","secs":3644,"bytes":10933505,"drive":"1_u2IhM1rS7KRHOqMXiHCIlrhBzhSMy3U"},{"id":"a06","t":"أمسيات تربوية 06","secs":3527,"bytes":10583204,"drive":"1ft_NRTgCIwf5q5X2OkT7plgWA8JxOyUH"},{"id":"a07","t":"أمسيات تربوية 07","secs":2645,"bytes":7938151,"drive":"1QjnzAjjbfIhDdCd6kspingjDTZj2j2K3"},{"id":"a08","t":"أمسيات تربوية 08","secs":1698,"bytes":5095515,"drive":"1J9cpMaeipLomARabrAJ1_8Fa7tGVqfcM"},{"id":"a09","t":"أمسيات تربوية 09","secs":2965,"bytes":8897031,"drive":"1Ms9McELlSYSN_qDLPT_zSFKry1FKNkoC"},{"id":"a10","t":"أمسيات تربوية 10","secs":3693,"bytes":11080203,"drive":"1ibjy1epjUU7vC1osie_UXyI84SGeH9lN"},{"id":"a11","t":"أمسيات تربوية 11","secs":2570,"bytes":7711054,"drive":"1t-1KZNfOIcG9UznT5ovwbO29fa6qgGTT"},{"id":"a12","t":"أمسيات تربوية 12","secs":2931,"bytes":8794001,"drive":"1P--VZVFORCntSacg-EBCm-CZT1WyZpn5"},{"id":"a13","t":"أمسيات تربوية 13","secs":2589,"bytes":7769139,"drive":"1Io3tEZV-Y4_ZRk2KAKz0V8bf8ARDj75M"},{"id":"a14","t":"أمسيات تربوية 14","secs":3826,"bytes":11481147,"drive":"1R6TwZW4ai01mxBYScQ52FR-NiTNi5T-k"},{"id":"a15","t":"أمسيات تربوية 15","secs":1671,"bytes":5013803,"drive":"13cX8G8uOiGIex8xiqZcfBmhvRHPyUl7U"},{"id":"a16","t":"أمسيات تربوية 16","secs":4905,"bytes":14716159,"drive":"1FuwnkVUM_Un6x7_PbknALd8HNVbabX2o"},{"id":"a17","t":"أمسيات تربوية 17","secs":4453,"bytes":13362165,"drive":"16fYCjukB5f7E7Y_lyeoayWQmGiu0GlQ9"},{"id":"a18","t":"أمسيات تربوية 18","secs":2951,"bytes":8855701,"drive":"1K6-ektLuPswmkWakNRIs1LUzDUug5rfH"},{"id":"a19","t":"أمسيات تربوية 19","secs":2894,"bytes":8684216,"drive":"1zORum9E6Xg2Kxqn5iCmKqkAyJZbDut4H"},{"id":"a20","t":"أمسيات تربوية 20","secs":3046,"bytes":9141000,"drive":"1X4zi62kmikTxXBgxERWE7y4Qz-as9eWh"},{"id":"a21","t":"أمسيات تربوية 21","secs":2788,"bytes":8551999,"drive":"15RvYT5cd2YpGfXuj9XtbjJMUaAN3yKvs"},{"id":"a22","t":"أمسيات تربوية 22","secs":3788,"bytes":11370799,"drive":"1acCc7KnYI0OkWCbtGhZt2Z8FKsEym0zi"},{"id":"a23","t":"أمسيات تربوية 23","secs":3678,"bytes":11034605,"drive":"17BLWPVFGNzaKLON-yGvJw2Gy3bvfkevu"},{"id":"a24","t":"أمسيات تربوية 24","secs":4037,"bytes":12112313,"drive":"1a_G3H9jQm8hEDqqsG8PyfuWdZzluavpn"},{"id":"a25","t":"أمسيات تربوية 25","secs":2642,"bytes":7928751,"drive":"1Yo4rP0oT-LmdnXfniHDLjgwiLySiB36P"},{"id":"a26","t":"أمسيات تربوية 26","secs":2950,"bytes":8852310,"drive":"1hgVEVw-1EOIGNNikgHTGwhcMiE8dCaoM"},{"id":"a27","t":"أمسيات تربوية 27","secs":4155,"bytes":12467845,"drive":"1Lr-Xc7YYYWpOPtJT8j8oV5oIVuZJZzdI"},{"id":"a28","t":"أمسيات تربوية 28","secs":3387,"bytes":10161828,"drive":"15hyOulCsqjobgeCRXmAegdRBBnA0MxIF"},{"id":"a29","t":"أمسيات تربوية 29","secs":6482,"bytes":19447084,"drive":"1rfCDp56l3wXP_4gNN6bIRfzyRS-ALDwT"},{"id":"a30","t":"أمسيات تربوية 30","secs":4154,"bytes":12463556,"drive":"1SnVHAKSmgP0gT18sjKN66K5288l8-I0F"},{"id":"a31","t":"أمسيات تربوية 31","secs":5027,"bytes":15084217,"drive":"1UX3zlIHaY4iHJwFu1YFpCx-vgi8gSQoa"},{"id":"a32","t":"أمسيات تربوية 32","secs":4599,"bytes":13800424,"drive":"1Ow7djjhLUdsTdZTHJbErLNNQzn3OXyKK"},{"id":"a33","t":"أمسيات تربوية 33","secs":3819,"bytes":11459043,"drive":"1TMo8vFJzQSqfKxmrR4fT-CVzz89ycZGS"},{"id":"a34","t":"أمسيات تربوية 34","secs":3398,"bytes":10196467,"drive":"10H0_QUV7ZSh9vt9_NYr_PVmFfpS5xMRU"},{"id":"a35","t":"أمسيات تربوية 35","secs":2732,"bytes":8197394,"drive":"1HciayudAIsft-okF-G9RR-HHNt9U1vcQ"},{"id":"a36","t":"أمسيات تربوية 36","secs":3284,"bytes":9852904,"drive":"1SGzxeiAnDgr9Dg5N2wDVlJQlAIKocdM4"},{"id":"a37","t":"أمسيات تربوية 37","secs":2749,"bytes":8247763,"drive":"1ah-hTC_jaF4D6jWA2nUicD7h-NoGaCID"},{"id":"a38","t":"أمسيات تربوية 38","secs":2487,"bytes":7462387,"drive":"1_7XuQZuTWdzgqJ16uE1Dk_fWQ0IlzDGg"},{"id":"a39","t":"أمسيات تربوية 39","secs":3776,"bytes":11328776,"drive":"1w_WOWWjEPdS5JP23-nApQMYC-r6kJtpG"},{"id":"a40","t":"أمسيات تربوية 40","secs":4535,"bytes":13608424,"drive":"1EZ2c9xQedj5Z-C8PwTuZRKLO2llTxw3x"},{"id":"a41","t":"أمسيات تربوية 41","secs":2687,"bytes":8062660,"drive":"1WudayMSGoTxlC_pIQLVlPJQpxO0tpvqd"},{"id":"a42","t":"أمسيات تربوية 42","secs":4144,"bytes":12435009,"drive":"1aNILEO9FjkygO4qWAUC_k8okJNguXiwe"},{"id":"a43","t":"أمسيات تربوية 43","secs":4062,"bytes":12189092,"drive":"1CIbyphWTQ3PlqJLhGAaLfM9b8ZGO5lFh"},{"id":"a44","t":"أمسيات تربوية 44","secs":4570,"bytes":13711770,"drive":"1EafiYrMiKSOu5OstTgfTKqitYaUfRm4M"},{"id":"a45","t":"أمسيات تربوية 45","secs":2885,"bytes":8657076,"drive":"1Z0ER1hH_NyhcjjVn1F_4vZmzmvuJ2DE9"},{"id":"a46","t":"أمسيات تربوية 46","secs":3563,"bytes":10691571,"drive":"13oLZ8HxBAvfvjWU5xwbxa23SfvaxnExM"},{"id":"a47","t":"أمسيات تربوية 47","secs":2971,"bytes":8914043,"drive":"1HQ35aa-NQM1H4JdA7whSmZiGwvfzWavg"},{"id":"a48","t":"أمسيات تربوية 48","secs":3782,"bytes":11348681,"drive":"1HS9pvDAJgP6RSaSLUwQl2HCS_Lj_XVMQ"},{"id":"a49","t":"أمسيات تربوية 49","secs":3493,"bytes":10479587,"drive":"1c4EAvbAURNSlZEzeA8nZxGjzglPEr7Z0"},{"id":"a50","t":"أمسيات تربوية 50","secs":3621,"bytes":10865938,"drive":"1GBVrSN-VlSuQNNKQabUZmbRoit5f0G_Q"},{"id":"a51","t":"أمسيات تربوية 51","secs":5402,"bytes":16207065,"drive":"1_4-IcT0QAE0oul0ZFqUTH0BoQxwad5wk"},{"id":"a52","t":"أمسيات تربوية 52","secs":3575,"bytes":10726366,"drive":"1-7ea6JPB1N7J3RjYBbhdIo4RNJhgmNgl"},{"id":"a53","t":"أمسيات تربوية 53","secs":2793,"bytes":8380596,"drive":"1AtEVLSRJgVusIvmqb-LBFE5Y-m6MFpbf"},{"id":"a54","t":"أمسيات تربوية 54","secs":3062,"bytes":9186448,"drive":"1G_aVuimvyJSACB0ouqGUAsXv6cRScEE6"},{"id":"a55","t":"أمسيات تربوية 55","secs":3478,"bytes":10435623,"drive":"1nMHBTwhOcTNQlTeRf38GPPkP2EDT-C4i"},{"id":"a56","t":"أمسيات تربوية 56","secs":3649,"bytes":10949713,"drive":"1CBJqo_V7gLMJHFE_XvdeaEd0-fr6HGqF"},{"id":"a57","t":"أمسيات تربوية 57","secs":3524,"bytes":10574255,"drive":"1lnp42lMhibl-VGB1C4UTKO-FEyZprVUO"},{"id":"a58","t":"أمسيات تربوية 58","secs":3255,"bytes":9767777,"drive":"1e8PRYHsYOYAmJnHt97QVNQlq0Nn90PTm"},{"id":"a59","t":"أمسيات تربوية 59","secs":4166,"bytes":12499349,"drive":"12C2daOlNcnDZObhu1yzbXgliJNPyNCkI"},{"id":"a60","t":"أمسيات تربوية 60","secs":3629,"bytes":10889762,"drive":"1Ck1MXv1iH8l5TjzM5GQzsT0E3YZ0NSSn"},{"id":"a61","t":"أمسيات تربوية 61","secs":4360,"bytes":13082245,"drive":"147Ms8f_ayBZv_fM6MMDMAvhggIaau-5y"},{"id":"a62","t":"أمسيات تربوية 62","secs":3005,"bytes":9015685,"drive":"1Sxg8TplXiPeX9MIyBIwXQ8ppA4gJBXwq"},{"id":"a63","t":"أمسيات تربوية 63","secs":3225,"bytes":9677184,"drive":"1cRHjJ1-jMxS1NpNHVzTJm1UnKXjd_Zrs"},{"id":"a64","t":"أمسيات تربوية 64","secs":4103,"bytes":12309465,"drive":"1QO0elk4jg_u4_CuulHAOERfXBzZJz7RA"},{"id":"a65","t":"أمسيات تربوية 65","secs":3667,"bytes":11001984,"drive":"1fjmPy4aLSHy9GGgPE_UsNIeZ7M5cQ6uu"},{"id":"a66","t":"أمسيات تربوية 66","secs":3497,"bytes":10493301,"drive":"1BP5a4d0VGf7a0hYEaiEFTWl98EdhhsAs"},{"id":"a67","t":"أمسيات تربوية 67","secs":4166,"bytes":12498330,"drive":"13myhHBOxXDUxhf74f7Js_5RlxoN42e4T"},{"id":"a68","t":"أمسيات تربوية 68","secs":4309,"bytes":12928097,"drive":"1Mk8az-EH0Yp8CWzOM1lIfU6dAOimU0UR"},{"id":"a69","t":"أمسيات تربوية 69","secs":4260,"bytes":12781706,"drive":"1pSxqXeUSdQCGwejzbToEVnRevh2GPUjK"},{"id":"a70","t":"أمسيات تربوية 70","secs":3797,"bytes":11394291,"drive":"1uYxqV_Rp1ox2XMZ8tOZJgs_qOF6UHM0W"},{"id":"a71","t":"أمسيات تربوية 71","secs":4034,"bytes":12104377,"drive":"1xMZLS7w3Cwykkc4yqC9JmQ4LJf7lnXhW"},{"id":"a72","t":"أمسيات تربوية 72","secs":3217,"bytes":9653830,"drive":"16njlIhqryEuu_7USuuArsrMDVzpMBgzX"},{"id":"a73","t":"أمسيات تربوية 73","secs":3581,"bytes":10743450,"drive":"1meciM0hBT13ppAHB4jmBMUVoO19l_J3Z"},{"id":"a74","t":"أمسيات تربوية 74","secs":3854,"bytes":11563251,"drive":"19xpgH7LrNzdGwHW18ksdJJf8eVwkRBBH"},{"id":"a75","t":"أمسيات تربوية 75","secs":3374,"bytes":10122624,"drive":"18QvhvY9FEFibt5Ogv9GOA86YrKUtMimr"},{"id":"a76","t":"أمسيات تربوية 76","secs":4073,"bytes":12220988,"drive":"1nGgBpslrMypQH1ON5MAAj8-R4tXKnYGU"},{"id":"a77","t":"أمسيات تربوية 77","secs":3443,"bytes":10332178,"drive":"13qdv4qxpF8h4oYjaWB9DJkAqmo-SZPEV"},{"id":"a78","t":"أمسيات تربوية 78","secs":4203,"bytes":12611492,"drive":"1oZCr2nHQMbb7cydS9QA0R6HC8rzfFl4E"},{"id":"a79","t":"أمسيات تربوية 79","secs":4338,"bytes":13014791,"drive":"1t7nJpeJCPI0pPA8ERV-qA6Rac77cwjlb"},{"id":"jaber","t":"بناء القوة النفسية","who":"د. خالد بن حمد الجابر · بودكاست «بدون ورق»","secs":7177,"bytes":28706923,"parts":["14TcSjWj9iEvvBWZhuxAPiP8LhJAVHvPV","1MXWYAyZnchMcMyRtpwYx0kHdEOaRy5FK","1CTKboWvepArl3NpAWF2XwYnUTp72j8Ou"]}];
+var BY={};LESSONS.forEach(function(l){BY[l.id]=l});
+function $(i){return document.getElementById(i)}
+function fmtDur(s){var h=Math.floor(s/3600),m=Math.round((s%3600)/60);if(m===60){h++;m=0}return h?(m?h+' س '+m+' د':h+' س'):m+' د'}
+function fmtMB(b){return (b/1e6).toFixed(1)+' ميجا'}
+function path(id){return './durus-audio/'+id+'.mp3'}
+function DRV(l){return l.parts?null:'https://www.googleapis.com/drive/v3/files/'+l.drive+'?alt=media&key='+KEY}
+
+var sel=[],rep={},have={},loop=false;
+var queue=[],qi=-1,playing=false,curURL=null,goGen=0,advGen=-1,finished=false,posId=null;
+
+function save(){try{localStorage.setItem('durusSel',JSON.stringify({s:sel,r:rep,l:loop,sp:$('speed').value}))}catch(e){}}
+function load(){try{var j=JSON.parse(localStorage.getItem('durusSel')||'null');if(j){sel=(j.s||[]).filter(function(id){return BY[id]});rep=j.r||{};loop=!!j.l;if(j.sp)$('speed').value=j.sp}}catch(e){}}
+
+function renderStats(){
+  $('stSel').textContent=sel.length;
+  $('stDl').textContent=Object.keys(have).length;
+  $('cntA').textContent='('+LESSONS.filter(function(l){return !l.parts}).length+' درس)';
+}
+
+function rowHtml(l,idx){
+  var st=have[l.id];
+  return '<button class="pick" aria-label="اختيار"><span class="n">'+(idx+1)+'</span></button>'+
+    '<div class="tx"><b></b><small></small></div>'+
+    '<button class="dl" aria-label="تنزيل">'+(st?'🗑':'⬇')+'</button>';
+}
+
+function buildLists(){
+  var a=$('listA'),j=$('listJ');a.innerHTML='';j.innerHTML='';
+  LESSONS.forEach(function(l,idx){
+    var d=document.createElement('div');d.className='it';d.id='it-'+l.id;
+    d.innerHTML=rowHtml(l,idx);
+    d.querySelector('.tx b').textContent=l.t;
+    d.querySelector('.pick').onclick=function(){toggle(l.id)};
+    d.querySelector('.dl').onclick=function(ev){ev.stopPropagation();if(have[l.id])delOne(l.id);else dlOne(l.id)};
+    (l.parts?j:a).appendChild(d);
+  });
+  paintRows();
+}
+
+function rowInfo(l){
+  var s=fmtDur(l.secs)+' · '+fmtMB(l.bytes);
+  s+=have[l.id]?' · محفوظ على جهازك':' · مش محفوظ';
+  return s;
+}
+function paintRows(){
+  LESSONS.forEach(function(l){
+    var d=$('it-'+l.id);if(!d)return;
+    var on=sel.indexOf(l.id)>=0;
+    d.classList.toggle('on',on);
+    d.querySelector('.pick').setAttribute('aria-pressed',on?'true':'false');
+    var b=d.querySelector('.tx small');if(!b.dataset.busy)b.textContent=rowInfo(l);
+    var dl=d.querySelector('.dl');
+    if(!dl.dataset.busy){dl.textContent=have[l.id]?'🗑':'⬇';dl.className='dl'+(have[l.id]?' done':'')}
+  });
+}
+
+function renderMy(){
+  var ml=$('myList');ml.innerHTML='';
+  $('myNote').style.display=sel.length?'none':'';
+  sel.forEach(function(id,i){
+    var l=BY[id];if(!l)return;
+    var d=document.createElement('div');d.className='li';d.id='li-'+id;
+    d.innerHTML='<span class="n">'+(i+1)+'</span><div class="tx"><span class="t"></span><small></small></div>'+
+      '<button class="mu" aria-label="فوق">▲</button><button class="md" aria-label="تحت">▼</button>'+
+      '<input class="rp" type="number" min="1" max="99" aria-label="تكرار"><button class="rm" aria-label="حذف">×</button>';
+    d.querySelector('.t').textContent=l.t;
+    d.querySelector('small').textContent=fmtDur(l.secs)+' · '+(have[id]?'محفوظ':'مش محفوظ')+' · '+((rep[id]||1)>1?('تكرار ×'+rep[id]):'مرة واحدة');
+    d.querySelector('.mu').onclick=function(){move(id,-1)};
+    d.querySelector('.md').onclick=function(){move(id,1)};
+    d.querySelector('.rm').onclick=function(){toggle(id)};
+    var rp=d.querySelector('.rp');rp.value=rep[id]||1;
+    rp.onchange=function(){rep[id]=Math.min(99,Math.max(1,parseInt(this.value,10)||1));this.value=rep[id];renderMy();save()};
+    if(playing&&queue[qi]&&queue[qi].id===id)d.classList.add('st-play');
+    ml.appendChild(d);
+  });
+  renderStats();
+}
+
+function toggle(id){
+  var i=sel.indexOf(id);
+  if(i>=0)sel.splice(i,1);else sel.push(id);
+  paintRows();renderMy();save();
+}
+function move(id,d){
+  var i=sel.indexOf(id),j=i+d;
+  if(i<0||j<0||j>=sel.length)return;
+  var x=sel[i];sel[i]=sel[j];sel[j]=x;renderMy();save();
+}
+
+function setBusy(id,txt){
+  var d=$('it-'+id);if(!d)return;
+  var dl=d.querySelector('.dl'),sm=d.querySelector('.tx small');
+  if(txt){dl.dataset.busy='1';sm.dataset.busy='1';dl.textContent=txt;dl.className='dl busy';sm.textContent=txt}
+  else{delete dl.dataset.busy;delete sm.dataset.busy;paintRows()}
+}
+
+function cacheHas(){
+  return caches.open(CACHE).then(function(c){return c.keys()}).then(function(reqs){
+    have={};
+    reqs.forEach(function(r){var m=/durus-audio\/([a-z0-9]+)\.mp3$/.exec(r.url);if(m)have[m[1]]=true});
+    paintRows();renderMy();renderStats();
+  }).catch(function(){});
+}
+
+function dlOne(id){
+  var l=BY[id];if(!l)return;
+  var urls=l.parts?l.parts.map(function(p){return 'https://www.googleapis.com/drive/v3/files/'+p+'?alt=media&key='+KEY}):[DRV(l)];
+  var got=0,chunks=[];
+  setBusy(id,'0%');
+  (function nextPart(i){
+    if(i>=urls.length)return finish();
+    fetch(urls[i]).then(function(r){
+      if(!r.ok)throw new Error('http'+r.status);
+      var rd=r.body.getReader();
+      (function pump(){
+        rd.read().then(function(x){
+          if(x.done)return nextPart(i+1);
+          chunks.push(x.value);got+=x.value.length;
+          setBusy(id,Math.min(99,Math.round(got/l.bytes*100))+'%');
+          pump();
+        }).catch(function(){fail()});
+      })();
+    }).catch(function(){fail()});
+  })(0);
+  function finish(){
+    var b=new Blob(chunks,{type:'audio/mpeg'});
+    if(Math.abs(b.size-l.bytes)>4096){fail('size');return}
+    caches.open(CACHE).then(function(c){
+      return c.put(path(id),new Response(b,{headers:{'Content-Type':'audio/mpeg','Content-Length':String(b.size)}}));
+    }).then(function(){have[id]=true;setBusy(id,null);renderStats();renderMy()}).catch(function(){fail()});
+  }
+  function fail(why){
+    setBusy(id,null);
+    $('now').textContent=(why==='size')?'الملف نزل ناقص. جرّبي تاني.':'التنزيل ما كملش. اتأكدي من النت وجرّبي تاني.';
+  }
+}
+
+function delOne(id){
+  if(!confirm('تحذفي الدرس المحفوظ من جهازك؟ (الدرس نفسه بيفضل في القائمة)'))return;
+  caches.open(CACHE).then(function(c){return c.delete(path(id))}).then(function(){delete have[id];paintRows();renderMy();renderStats()});
+}
+
+function srcFor(id){
+  return caches.open(CACHE).then(function(c){return c.match(path(id))}).then(function(r){
+    if(!r)return DRV(BY[id]);
+    return r.blob().then(function(b){return URL.createObjectURL(b)});
+  });
+}
+
+function buildQueue(){
+  var out=[];
+  sel.forEach(function(id){
+    var n=Math.min(99,Math.max(1,rep[id]||1));
+    for(var r=1;r<=n;r++)out.push({id:id,r:r,n:n});
+  });
+  return out;
+}
+
+function applySpeed(){
+  var a=$('au'),v=parseFloat($('speed').value)||1;
+  a.defaultPlaybackRate=v;a.playbackRate=v;
+  a.preservesPitch=true;a.mozPreservesPitch=true;a.webkitPreservesPitch=true;
+}
+
+function go(i){
+  goGen++;
+  if(i>=queue.length){
+    if(loop&&queue.length){i=0}else{finished=true;stopAll('انتهت القائمة');return}
+  }
+  qi=i;posId=queue[i].id;finished=false;
+  var e=queue[i],l=BY[e.id],gen=goGen,old=curURL;
+  curURL=null;
+  srcFor(e.id).then(function(url){
+    if(gen!==goGen)return;
+    if(url.indexOf('blob:')===0)curURL=url;
+    var a=$('au');a.src=url;applySpeed();
+    var p=a.play();if(p&&p.catch)p.catch(function(){});
+    if(old){setTimeout(function(){try{URL.revokeObjectURL(old)}catch(x){}},3000)}
+    $('now').textContent=l.t;
+    $('sub').textContent=(e.n>1?('تكرار '+e.r+' من '+e.n+'  |  '):'')+'المقطع '+(i+1)+' من '+queue.length+(have[e.id]?'  |  من جهازك':'  |  من النت');
+    renderMy();
+    if('mediaSession' in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:l.t,artist:l.who||'الدروس الدينية'})}catch(x){}}
+  });
+}
+
+function adv(){if(!playing||qi<0||advGen===goGen)return;advGen=goGen;go(qi+1)}
+function nearEnd(a){var d=a.duration;return isFinite(d)&&d>1&&a.currentTime>=d-0.4}
+
+function startPlay(){
+  if(!sel.length){$('now').textContent='اختاري درس واحد على الأقل';return}
+  queue=buildQueue();
+  if(!queue.length){$('now').textContent='القائمة فاضية';return}
+  playing=true;finished=false;posId=null;go(0);
+}
+function stopAll(msg){playing=false;qi=-1;$('au').pause();$('now').textContent=msg||'تم الإيقاف';$('sub').textContent='';renderMy()}
+
+function jump(d){
+  if(qi<0)return;
+  var e=queue[qi],i=qi;
+  if(d>0){while(i<queue.length&&queue[i].id===e.id&&queue[i].r===e.r)i++;go(i)}
+  else{var s=qi;while(s>0&&queue[s-1].id===e.id&&queue[s-1].r===e.r)s--;if(s===qi&&s>0){var t=s-1,id2=queue[t].id,r2=queue[t].r;while(t>0&&queue[t-1].id===id2&&queue[t-1].r===r2)t--;s=t}go(s)}
+}
+
+function init(){
+  load();
+  buildLists();
+  $('play').onclick=startPlay;
+  $('playAll').onclick=startPlay;
+  $('stop').onclick=function(){stopAll('تم الإيقاف')};
+  $('next').onclick=function(){jump(1)};
+  $('prev').onclick=function(){jump(-1)};
+  $('clearAll').onclick=function(){if(!sel.length)return;if(!confirm('تفضي القائمة كلها؟ (الملفات المحفوظة على جهازك مش هتتمسح)'))return;sel=[];paintRows();renderMy();save()};
+  $('speed').onchange=function(){applySpeed();save()};
+  var au=$('au');
+  au.addEventListener('ended',function(){adv()});
+  au.addEventListener('timeupdate',function(){if(playing&&!au.paused&&nearEnd(au)&&au.currentTime>0)setTimeout(function(){if(playing&&(au.ended||au.paused||nearEnd(au)))adv()},700)});
+  au.addEventListener('pause',function(){if(playing&&(au.ended||nearEnd(au)))adv()});
+  au.addEventListener('error',function(){if(!playing||qi<0)return;var e=queue[qi];if(!have[e.id]){$('sub').textContent='الدرس مش محفوظ والنت مش سامح. نزّليه الأول.';stopAll('تعذّر التشغيل')}else{go(qi+1)}});
+  setInterval(function(){if(playing&&qi>=0&&(au.ended||(au.paused&&nearEnd(au))))adv()},1000);
+  document.addEventListener('visibilitychange',function(){if(playing&&qi>=0&&(au.ended||(au.paused&&nearEnd(au))))adv()});
+  applySpeed();
+  renderMy();renderStats();
+  if(window.caches)cacheHas();
+  if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){navigator.serviceWorker.register('sw.js').catch(function(){})}
+}
+init();
+</script>
+</body>
+</html>
