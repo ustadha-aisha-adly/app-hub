@@ -1,7 +1,7 @@
 /* App Hub — offline shell. Bump CACHE only when a shell file changes.
    apps.js is fetched network-first, so adding an app to apps.js shows up
    without touching this file. */
-var CACHE = 'apphub-v5';
+var CACHE = 'apphub-v6';
 var SHELL = [
     './',
     './index.html',
