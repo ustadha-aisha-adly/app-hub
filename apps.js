@@ -18,15 +18,9 @@ window.APPS = [
         name: 'قرآني',
         detail: 'مشغل القرآن وكنز أهل القرآن',
         icon: 'quran',
+        href: 'https://ustadha-aisha-adly.github.io/hizb-player/',
         status: 'live',
         children: [
-            {
-                name: 'مشغل القرآن',
-                detail: 'الورد والتسميع والبحث بالسورة',
-                icon: 'quran',
-                href: 'https://ustadha-aisha-adly.github.io/hizb-player/',
-                status: 'live',
-            },
             {
                 name: 'كنز أهل القرآن',
                 detail: '٣ سور بدون نت',
