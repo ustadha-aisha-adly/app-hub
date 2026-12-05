@@ -79,6 +79,14 @@ var ROSE = '<svg class="decor" viewBox="0 0 160 160" aria-hidden="true" focusabl
   '<circle r="4.5" fill="#f0a050"/></g>' +
   '<path d="M96 60C86 84 68 96 44 104" stroke="#9a4fd0" stroke-width="1.6" fill="none" opacity="0.5"/></svg>';
 
+/* ---------------- back to the hub ---------------- */
+var HUB = 'https://ustadha-aisha-adly.github.io/app-hub/';
+function hubChip(extra) {
+  return '<a class="hubchip' + (extra ? ' ' + extra : '') + '" href="' + HUB + '" aria-label="رجوع للهب">' +
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg>' +
+    '<span>الهب</span></a>';
+}
+
 /* ---------------- storage ---------------- */
 var DB_NAME = 'hagat', DB_VER = 1, dbp = null;
 function db() {
@@ -153,6 +161,7 @@ function renderHome() {
     var rxs = r[1].filter(function (d) { return d.kind === 'rx'; }).length;
     var counts = { numbers: r[0], papers: papers, rx: rxs, meds: r[2] };
     app.innerHTML =
+      '<div class="homebar">' + hubChip() + '</div>' +
       '<header class="hero">' + ROSE +
         '<h1>حاجات مهمة</h1>' +
         '<p>كل حاجة مش عارفة تحطيها فين، تروح هنا. اختاري القسم.</p>' +
@@ -205,6 +214,7 @@ function renderSection(key) {
       '<div class="topbar">' +
         '<button class="iconbtn" id="back" aria-label="رجوع">' + ic('back') + '</button>' +
         '<h2>' + esc(s.title) + '</h2>' +
+        hubChip() +
       '</div>' +
       '<div class="wrap">' +
         '<p class="sec-head">' + esc(s.sub) + '</p>' +
@@ -302,6 +312,7 @@ function renderDoc(id) {
         '<span class="nm">' + esc(d.title) + '</span>' +
         (isImg ? '<button class="iconbtn" id="vzoom" aria-label="تكبير">' + ic('zoom') + '</button>' : '') +
         '<button class="iconbtn" id="vdel" aria-label="مسح">' + ic('trash') + '</button>' +
+        hubChip() +
       '</div>' +
       '<div class="vbody">' + body + '</div>';
     document.body.appendChild(v);
