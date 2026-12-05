@@ -1,6 +1,6 @@
 /* حاجات مهمة — offline shell.
    Bump CACHE only when a shell file changes. Data lives in IndexedDB, not here. */
-var CACHE = 'hagat-v1';
+var CACHE = 'hagat-v2';
 var SHELL = [
   './',
   './index.html',
