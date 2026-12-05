@@ -1,6 +1,7 @@
 <!doctype html><html lang="ar" dir="rtl"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f5d76e"><title>كنوز أهل القرآن</title>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.json">
 <style>
 :root{--ground:#f4efec;--gold:#f5d76e;--purple:#3d1f52;--purple-2:#5b2a8c;--pink:#fde7ef;--pink-deep:#8a1f5c;--teal:#2db39a;--line:#ece0e8;--muted:#6b5d6f}
@@ -22,11 +23,12 @@ button{font:inherit;border:0;border-radius:12px;padding:12px 16px;min-height:46p
 button:disabled{opacity:.55}
 .bar{height:8px;background:#f0e7ee;border-radius:4px;overflow:hidden;margin:6px 0}
 .bar i{display:block;height:100%;background:var(--pink-deep);width:0;transition:width .15s}
-.soon{opacity:.55}
-#top,#top2{position:sticky;top:0;z-index:5;background:var(--gold);padding:8px 14px;box-shadow:0 2px 6px #3d1f5222}
-#top button,#top2 button{background:#fff;color:var(--purple);font-weight:700;font-size:18px;margin:0;border:1px solid var(--line)}
+#top,#top2,#top3{position:sticky;top:0;z-index:5;background:var(--gold);padding:calc(8px + env(safe-area-inset-top)) 14px 8px;box-shadow:0 2px 6px #3d1f5222}
+#top button,#top2 button,#top3 button{background:#fff;color:var(--purple);font-weight:700;font-size:18px;margin:0;min-height:50px;padding:12px 20px;border:1px solid var(--line);width:100%;text-align:center}
 h2{font-size:19px;margin:10px 2px 4px;color:var(--purple)}
+h3.grp{font-size:15px;margin:16px 2px 2px;color:var(--pink-deep);font-weight:700}
 .sum{color:var(--muted);font-size:13px;margin:0 2px 8px;line-height:1.6}
+.note{background:#fff;border:1px dashed #e3b3c9;border-radius:14px;padding:10px 12px;margin:8px 2px;color:var(--purple-2);font-size:13px;line-height:1.7}
 #act{margin:6px 0 10px}
 .fr{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin:8px 0}
 .fr .t{flex:1;min-width:0}
@@ -34,59 +36,102 @@ h2{font-size:19px;margin:10px 2px 4px;color:var(--purple)}
 .fr .t small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
 .fr .b{flex:0 0 auto;display:flex;gap:6px}
 .fr .b button{padding:10px 12px;min-height:44px;font-size:14px;margin:0}
-.ok{color:#1f9a84;font-weight:700}
-#view{display:none}#view img{width:100%}
+.ok{color:#5b2a8c;font-weight:700}
+#view img{width:100%}
 a.dl{display:inline-block;margin:8px 6px 8px 0;padding:12px 16px;background:var(--pink-deep);color:#fff;border-radius:12px;text-decoration:none}
 #msg{position:fixed;bottom:12px;inset-inline:12px;background:var(--purple);color:#fff;padding:10px 14px;border-radius:12px;display:none;z-index:9;font-size:14px;line-height:1.6}
 .foot{color:var(--muted);font-size:12px;text-align:center;margin:14px 4px}
+.bk{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin:18px 14px 8px;max-width:560px}
+.bk b{font-size:16px}
+.bk p{color:var(--muted);font-size:13px;line-height:1.75;margin:6px 0 10px}
+.bk .btns{display:flex;gap:8px;flex-wrap:wrap}
+.bk .btns button{flex:1 1 44%;margin:0}
+.shelfbtn{display:block;width:calc(100% - 28px);max-width:560px;margin:16px auto 0;background:var(--purple);color:#fff;font-weight:700;font-size:16px;min-height:56px}
+.hub{display:inline-block;color:var(--pink-deep);text-decoration:none;font-weight:700;padding:10px 14px}
 </style></head><body>
-<div id="home"><header><svg class="decor" viewBox="0 0 160 160" aria-hidden="true"><g transform="translate(96 54)"><path d="M0 0C10-14 30-14 44 0 30 14 10 14 0 0Z" transform="rotate(0) scale(0.62)" fill="#f8bfd4" opacity="0.9"/><path d="M0 0C10-14 30-14 44 0 30 14 10 14 0 0Z" transform="rotate(72) scale(0.62)" fill="#f8bfd4" opacity="0.9"/><path d="M0 0C10-14 30-14 44 0 30 14 10 14 0 0Z" transform="rotate(144) scale(0.62)" fill="#f8bfd4" opacity="0.9"/><path d="M0 0C10-14 30-14 44 0 30 14 10 14 0 0Z" transform="rotate(216) scale(0.62)" fill="#f8bfd4" opacity="0.9"/><path d="M0 0C10-14 30-14 44 0 30 14 10 14 0 0Z" transform="rotate(288) scale(0.62)" fill="#f8bfd4" opacity="0.9"/><circle r="6" fill="#f5d76e"/><circle r="2.4" fill="#d6408f"/></g><g transform="translate(44 104) scale(0.8)"><path d="M0 0C10-14 30-14 44 0 30 14 10 14 0 0Z" transform="rotate(20) scale(0.5)" fill="#fde7ef" opacity="0.95"/><path d="M0 0C10-14 30-14 44 0 30 14 10 14 0 0Z" transform="rotate(100) scale(0.5)" fill="#fde7ef" opacity="0.95"/><path d="M0 0C10-14 30-14 44 0 30 14 10 14 0 0Z" transform="rotate(180) scale(0.5)" fill="#fde7ef" opacity="0.95"/><path d="M0 0C10-14 30-14 44 0 30 14 10 14 0 0Z" transform="rotate(260) scale(0.5)" fill="#fde7ef" opacity="0.95"/><circle r="4.5" fill="#f0a050"/></g><path d="M96 60C86 84 68 96 44 104" stroke="#9a4fd0" stroke-width="1.6" fill="none" opacity="0.5"/></svg><h1>كنوز أهل القرآن</h1><p>افتحي السورة، ونزّلي الملف اللي تحتاجيه بس. كل ملف بينزل لوحده وبيتشال لوحده، وبيشتغل بعد كده بدون نت.</p></header><main id="list"></main><p class="foot" id="foot"></p></div>
-<div id="surah" style="display:none"><div id="top"><button id="back">→ رجوع</button></div><main id="files"></main></div>
+<div id="home"><header><svg class="decor" viewBox="0 0 160 160" aria-hidden="true"><g transform="translate(96 54)"><path d="M0 0C10-14 30-14 44 0 30 14 10 14 0 0Z" transform="rotate(0) scale(0.62)" fill="#f8bfd4" opacity="0.9"/><path d="M0 0C10-14 30-14 44 0 30 14 10 14 0 0Z" transform="rotate(72) scale(0.62)" fill="#f8bfd4" opacity="0.9"/><path d="M0 0C10-14 30-14 44 0 30 14 10 14 0 0Z" transform="rotate(144) scale(0.62)" fill="#f8bfd4" opacity="0.9"/><path d="M0 0C10-14 30-14 44 0 30 14 10 14 0 0Z" transform="rotate(216) scale(0.62)" fill="#f8bfd4" opacity="0.9"/><path d="M0 0C10-14 30-14 44 0 30 14 10 14 0 0Z" transform="rotate(288) scale(0.62)" fill="#f8bfd4" opacity="0.9"/><circle r="6" fill="#f5d76e"/><circle r="2.4" fill="#d6408f"/></g><g transform="translate(44 104) scale(0.8)"><path d="M0 0C10-14 30-14 44 0 30 14 10 14 0 0Z" transform="rotate(20) scale(0.5)" fill="#fde7ef" opacity="0.95"/><path d="M0 0C10-14 30-14 44 0 30 14 10 14 0 0Z" transform="rotate(100) scale(0.5)" fill="#fde7ef" opacity="0.95"/><path d="M0 0C10-14 30-14 44 0 30 14 10 14 0 0Z" transform="rotate(180) scale(0.5)" fill="#fde7ef" opacity="0.95"/><path d="M0 0C10-14 30-14 44 0 30 14 10 14 0 0Z" transform="rotate(260) scale(0.5)" fill="#fde7ef" opacity="0.95"/><circle r="4.5" fill="#f0a050"/></g><path d="M96 60C86 84 68 96 44 104" stroke="#9a4fd0" stroke-width="1.6" fill="none" opacity="0.5"/></svg><h1>كنوز أهل القرآن</h1><p>١١٤ سورة، وكل ملف لوحده: نزّلي اللي تحتاجيه بس، ويتشال لوحده، ويفتح بعد كده بدون نت.</p></header><main id="list"></main>
+<button class="shelfbtn" id="toshelf">الرفّ: مصاحف وكتب وجداول ←</button>
+<section class="bk"><b>نسخة احتياطية</b>
+<p>الملفات اللي بتنزّليها محفوظة على الموبايل نفسه. لو مسحتي بيانات المتصفح أو غيّرتي التليفون، النسخة دي بترجّعلك قايمة اللي كنتي منزّلاه وتنزّليه تاني.</p>
+<div class="btns"><button class="g" id="exp">⤓ احفظي نسخة</button><button class="r" id="imp">↺ رجّعي نسخة</button></div>
+<div class="bar" id="rbar" style="display:none"><i></i></div>
+<input type="file" id="impfile" accept="application/json,.json" hidden>
+</section>
+<p class="foot" id="foot"></p>
+<p class="foot"><a class="hub" href="https://ustadha-aisha-adly.github.io/app-hub/">→ رجوع للهب</a></p>
+<p class="foot" id="ver"></p></div>
+
+<div id="shelf" style="display:none"><div id="top3"><button id="back3">→ رجوع</button></div><main id="shlist"></main></div>
+<div id="card" style="display:none"><div id="top"><button id="back">→ رجوع</button></div><main id="files"></main></div>
 <div id="view" style="display:none"><div id="top2"><button id="back2">→ رجوع</button></div><main id="vc"></main></div>
 <div id="msg"></div>
 <script>
-const CN='kanz-files-v1',KEY='AIzaSyBND1N-AuFkAE-mTM1iEg6yogGMrY2x568',API='https://www.googleapis.com/drive/v3/files/';
+const VER='٦',CN='kanz-files-v1',KEY='AIzaSyBND1N-AuFkAE-mTM1iEg6yogGMrY2x568',API='https://www.googleapis.com/drive/v3/files/';
 const ck=f=>location.origin+'/__kanz__/'+f.id;
 const src=f=>API+f.id+(f.g?'/export?mimeType=application%2Fpdf&key=':'?alt=media&key=')+KEY;
 const $=i=>document.getElementById(i);
 const ar=n=>String(n).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const mb=b=>!b?'٠':b>=1e6?(b/1e6).toFixed(b>=1e8?0:1)+' ميجا':Math.max(1,Math.round(b/1e3))+' كيلو';
-const clean=n=>n.replace(/\.(pdf|docx|doc|jpg|jpeg|png|pptx?|xlsx?)$/i,'').replace(/_/g,' ').replace(/\s+/g,' ').trim();
+const clean=n=>n.replace(/\.(pdf|docx|doc|jpg|jpeg|png|pptx?|xlsx?|mp3|m4a|mp4|zip)$/i,'').replace(/_/g,' ').replace(/\s+/g,' ').trim();
+const dateStr=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 
 let D=[],C=null,KS=new Set(),PR={},ROWS={},curS=null,curFile=null,bulkStop=false;
 let chain=Promise.resolve();
 const enq=fn=>{const p=chain.then(fn);chain=p.catch(()=>{});return p};
 const cached=f=>KS.has('/__kanz__/'+f.id);
 async function snap(){C=await caches.open(CN);const ks=await C.keys();KS=new Set(ks.map(r=>new URL(r.url).pathname))}
-function msg(t,ms){const m=$('msg');m.textContent=t;m.style.display='block';clearTimeout(msg.t);msg.t=setTimeout(()=>{m.style.display='none'},ms||5000)}
+function msg(t,ms){const m=$('msg');m.textContent=t;m.style.display='block';clearTimeout(msg.t);msg.t=setTimeout(()=>{m.style.display='none'},ms||6000)}
 async function storageTxt(){try{const e=await navigator.storage.estimate();return 'المساحة اللي الملفات واخداها على الجهاز: '+ar(mb(e.usage||0))}catch(_){return ''}}
 async function paintFoot(){const f=$('foot');if(f)f.textContent=await storageTxt();const g=$('foot2');if(g)g.textContent=await storageTxt()}
 function mk(t,c,dis,fn){const b=document.createElement('button');if(c)b.className=c;b.textContent=t;if(dis)b.disabled=true;if(fn)b.onclick=fn;return b}
+function cardSub(s){
+ const tot=s.files.reduce((a,f)=>a+f.s,0),n=s.files.filter(cached).length;
+ return ar(s.files.length)+' ملف · '+ar(mb(tot))+' · '+(n?(n==s.files.length?'✓ كل الملفات منزّلة':ar(n)+' من '+ar(s.files.length)+' منزّل'):'مفيش حاجة منزّلة');
+}
 
 function renderHome(){
  const l=document.createDocumentFragment();
  for(const s of D){
-  const tot=s.files.reduce((a,f)=>a+f.s,0),n=s.files.filter(cached).length;
+  if(s.n>=300)continue;
   const d=document.createElement('div');d.className='s';
   const b=document.createElement('b');b.textContent=s.grp?s.name:ar(s.n)+'. سورة '+s.name;
-  const sm=document.createElement('small');
-  sm.textContent=ar(s.files.length)+' ملف · '+ar(mb(tot))+' · '+(n?(n==s.files.length?'✓ كل الملفات منزّلة':ar(n)+' من '+ar(s.files.length)+' منزّل'):'مفيش حاجة منزّلة');
-  const bt=mk('افتحي الملفات','g',false,()=>go('#/s/'+s.n));
-  d.append(b,sm,bt);l.appendChild(d);
+  const sm=document.createElement('small');sm.textContent=cardSub(s);
+  d.append(b,sm,mk('افتحي الملفات','g',false,()=>go('#/s/'+s.n)));
+  l.appendChild(d);
  }
- $('list').replaceChildren(l);paintFoot();
+ $('list').replaceChildren(l);
+ $('ver').textContent='الإصدار '+VER+' · '+ar(D.filter(x=>x.n<300).length)+' كارت سور · '+ar(D.filter(x=>x.n>=300).length)+' قسم في الرفّ';
+ paintFoot();
 }
 
-async function renderSurah(s){
+function renderShelf(){
+ const l=document.createDocumentFragment();
+ let g=null;
+ for(const s of D){
+  if(s.n<300)continue;
+  if(s.grp&&s.grp!==g){g=s.grp;const h=document.createElement('h3');h.className='grp';h.textContent=g;l.appendChild(h)}
+  const d=document.createElement('div');d.className='s';
+  const b=document.createElement('b');b.textContent=s.name;
+  const sm=document.createElement('small');sm.textContent=cardSub(s);
+  d.append(b,sm,mk('افتحي الملفات','g',false,()=>go('#/s/'+s.n)));
+  l.appendChild(d);
+ }
+ $('shlist').replaceChildren(l);
+}
+
+async function renderCard(s){
  await snap();curS=s;
  const wrap=document.createElement('div');
- const h=document.createElement('h2');h.textContent=s.grp?s.name:'سورة '+s.name;
+ const h=document.createElement('h2');h.textContent=s.grp?s.name:(s.n>=300?s.name:'سورة '+s.name);
  const sum=document.createElement('p');sum.className='sum';sum.id='sum';
+ wrap.append(h);
+ if(s.note){const nt=document.createElement('p');nt.className='note';nt.textContent=s.note;wrap.appendChild(nt)}
  const bb=document.createElement('div');bb.className='bar';bb.id='bbar';bb.style.display='none';bb.innerHTML='<i></i>';
  const act=document.createElement('div');act.id='act';
+ wrap.append(sum,bb,act);
  const fl=document.createElement('div');fl.id='fl';
  const ft=document.createElement('p');ft.className='foot';ft.id='foot2';
- wrap.append(h,sum,bb,act,fl,ft);
+ wrap.append(fl,ft);
  $('files').replaceChildren(wrap);
  ROWS={};
  for(const f of s.files)fl.appendChild(row(s,f));
@@ -188,7 +233,7 @@ async function all(s){
  }
  if(bar)setTimeout(()=>{bar.style.display='none'},800);
  const n=s.files.filter(cached).length;
- if(n===s.files.length)msg('تم تنزيل كل ملفات سورة '+s.name);
+ if(n===s.files.length)msg('تم تنزيل كل ملفات '+s.name);
  updTop(s);
 }
 
@@ -199,7 +244,7 @@ async function delOne(s,f){
 }
 
 async function delAll(s){
- if(!confirm('حذف كل ملفات سورة '+s.name+' من الجهاز؟'))return;
+ if(!confirm('حذف كل ملفات '+s.name+' من الجهاز؟'))return;
  for(const f of s.files){await C.delete(ck(f));KS.delete('/__kanz__/'+f.id);delete PR[f.id]}
  for(const f of s.files)paint(f);
  msg('اتحذفوا كلهم');updTop(s);
@@ -213,6 +258,7 @@ async function openFile(s,f){
  const h=document.createElement('h3');h.textContent=clean(f.n);o.appendChild(h);
  const sp=document.createElement('p');sp.className='sum';sp.textContent=ar(mb(bl.size));o.appendChild(sp);
  if(f.m.indexOf('image/')===0){const im=document.createElement('img');im.src=u;o.appendChild(im)}
+ else if(f.m.indexOf('audio/')===0||f.m.indexOf('video/')===0){const au=document.createElement('audio');au.controls=true;au.src=u;o.appendChild(au)}
  else{
   const a=document.createElement('a');a.className='dl';a.href=u;a.target='_blank';a.textContent='عرض';
   const b=document.createElement('a');b.className='dl';b.href=u;b.download=clean(f.n)+'.pdf';b.textContent='حفظ / فتح بتطبيق';
@@ -221,23 +267,79 @@ async function openFile(s,f){
  curFile={s:s,f:f};go('#/s/'+s.n+'/f');
 }
 
-function show(w){['home','surah','view'].forEach(x=>$(x).style.display=x==w?'block':'none');scrollTo(0,0)}
-let nav=0;function go(h){nav=1;location.hash=h}
+/* ---------- backup ---------- */
+function saveFile(blob,name){
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
+ document.body.appendChild(a);a.click();
+ setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);
+}
+async function exportBackup(){
+ await snap();
+ const seen=new Set(),items=[];
+ for(const s of D)for(const f of s.files){
+  if(!cached(f)||seen.has(f.id))continue;
+  seen.add(f.id);items.push({id:f.id,n:f.n,s:s.n,sn:s.name,sz:f.s,m:f.m,g:!!f.g});
+ }
+ if(!items.length){msg('مفيش حاجة منزّلة تحفظيها. نزّلي سورة الأول وبعدين احفظي نسخة.');return}
+ const out={app:'كنوز أهل القرآن',v:1,at:new Date().toISOString(),count:items.length,total:items.reduce((a,i)=>a+i.sz,0),files:items};
+ saveFile(new Blob([JSON.stringify(out)],{type:'application/json'}),'نسخة-كنوز-القرآن-'+dateStr()+'.json');
+ msg('النسخة جاهزة: '+ar(items.length)+' ملف ('+ar(mb(out.total))+'). اتنزلت على الجهاز.');
+}
+async function importBackup(file){
+ let o=null;
+ try{o=JSON.parse(await file.text())}catch(e){}
+ if(!o||!Array.isArray(o.files)){msg('الملف ده مش نسخة من التطبيق');return}
+ await snap();
+ const byId={};for(const s of D)for(const f of s.files)byId[f.id]=f;
+ const uniq=new Map();for(const x of o.files){if(x&&byId[x.id])uniq.set(x.id,byId[x.id])}
+ const want=[...uniq.values()];
+ if(!want.length){msg('مفيش ملفات من النسخة موجودة في التطبيق');return}
+ const missing=want.filter(f=>!cached(f));
+ if(!missing.length){msg('كل اللي في النسخة موجود على الجهاز بالفعل ('+ar(want.length)+' ملف)');return}
+ const tot=missing.reduce((a,f)=>a+f.s,0);
+ if(!confirm('النسخة فيها '+ar(want.length)+' ملف، '+ar(missing.length)+' منهم مش على الجهاز ('+mb(tot)+'). هرجّعهم من الدرايف، ومحتاجة نت. نكمّل؟'))return;
+ const bar=$('rbar');if(bar){bar.style.display='block';bar.firstChild.style.width='0%'}
+ let doneB=0,fails=0;
+ for(let i=0;i<missing.length;i++){
+  const f=missing[i];
+  try{await enq(()=>getFile(f));doneB+=f.s;fails=0;if(ROWS[f.id])paint(f)}
+  catch(e){fails++;if(fails>=2){msg('النت واقع. رجّعت '+ar(i-fails+1)+' ملف. جرّبي تاني بعدين.');break}}
+  if(bar)bar.firstChild.style.width=Math.min(100,(doneB/Math.max(tot,1))*100).toFixed(0)+'%';
+ }
+ if(bar)setTimeout(()=>{bar.style.display='none'},900);
+ const ok=missing.filter(cached).length;
+ msg('اترجّع '+ar(ok)+' من '+ar(missing.length)+' ملف.');
+ route();
+}
+
+/* ---------- routing ---------- */
+function show(w){['home','shelf','card','view'].forEach(x=>$(x).style.display=x==w?'block':'none');scrollTo(0,0)}
+let routedHash=null;
+function go(h){if(location.hash===h){route()}else{location.hash=h;route()}}
 function route(){
+ routedHash=location.hash;
  const m=location.hash.match(/^#\/s\/(\d+)(\/f)?/);
- if(!m||!D.length){show('home');renderHome();return}
+ if(!D.length){show('home');return}
+ if(location.hash==='#/sh'){show('shelf');renderShelf();return}
+ if(!m){show('home');renderHome();return}
  const s=D.find(x=>x.n==m[1]);if(!s){show('home');renderHome();return}
- if(m[2]){if(curFile&&curFile.s===s){show('view')}else{location.replace('#/s/'+s.n)}return}
- curS=s;show('surah');renderSurah(s);
+ if(m[2]){if(curFile&&curFile.s===s){show('view')}else{go('#/s/'+s.n)}return}
+ curS=s;show('card');renderCard(s);
 }
-function back(){
- if(nav){history.back();return}
+function backTarget(){
  const m=location.hash.match(/^#\/s\/(\d+)(\/f)?/);
- location.replace(m&&m[2]?'#/s/'+m[1]:'#');route();
+ if(m&&m[2])return '#/s/'+m[1];
+ if(m){const s=D.find(x=>x.n==m[1]);return (s&&s.n>=300)?'#/sh':'#'}
+ return '#';
 }
-$('back').onclick=back;$('back2').onclick=back;
-let lh=location.hash;function sync2(){if(location.hash!==lh){lh=location.hash;route()}}
-addEventListener('popstate',sync2);addEventListener('hashchange',sync2);
+function back(){const h=backTarget();if(location.hash===h){route()}else{go(h)}}
+$('back').onclick=back;$('back2').onclick=back;$('back3').onclick=back;
+$('toshelf').onclick=()=>go('#/sh');
+$('exp').onclick=exportBackup;
+$('imp').onclick=()=>$('impfile').click();
+$('impfile').onchange=e=>{const f=e.target.files&&e.target.files[0];if(f)importBackup(f);e.target.value=''};
+addEventListener('hashchange',()=>{if(location.hash!==routedHash)route()});
+addEventListener('popstate',()=>{if(location.hash!==routedHash)route()});
 fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(async d=>{D=d;await snap();route()}).catch(()=>msg('مش قادر أحمّل قايمة السور. افتحيها والنت شغال أول مرة.'));
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
 </script></body></html>
