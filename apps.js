@@ -15,14 +15,14 @@
    ============================================================ */
 window.APPS = [
     {
-        name: 'القرآن',
-        detail: 'قرآني وكنز أهل القرآن',
+        name: 'قرآني',
+        detail: 'مشغل القرآن وكنز أهل القرآن',
         icon: 'quran',
         status: 'live',
         children: [
             {
-                name: 'قرآني',
-                detail: 'الورد والتسميع',
+                name: 'مشغل القرآن',
+                detail: 'الورد والتسميع والبحث بالسورة',
                 icon: 'quran',
                 href: 'https://ustadha-aisha-adly.github.io/hizb-player/',
                 status: 'live',
@@ -32,6 +32,21 @@ window.APPS = [
                 detail: '٣ سور بدون نت',
                 icon: 'star',
                 href: 'https://ustadha-aisha-adly.github.io/app-hub/kanz/',
+                status: 'live',
+            },
+        ],
+    },
+    {
+        name: 'الدروس الدينية',
+        detail: 'أمسيات تربوية وحلقة جابر',
+        icon: 'book',
+        status: 'live',
+        children: [
+            {
+                name: 'الأمسيات التربوية',
+                detail: '٧٩ درس + حلقة جابر · تنزيل وأوفلاين',
+                icon: 'book',
+                href: 'https://ustadha-aisha-adly.github.io/app-hub/durus/',
                 status: 'live',
             },
         ],
