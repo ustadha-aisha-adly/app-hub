@@ -1,0 +1,12 @@
+{
+  "name": "الدروس الدينية",
+  "short_name": "الدروس",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fdf9f9",
+  "theme_color": "#f6c93a",
+  "description": "أمسيات تربوية وحلقة جابر: تسمعي وتنزّلي وتشتغل بدون إنترنت."
+}
