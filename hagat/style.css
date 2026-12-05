@@ -17,11 +17,22 @@ button,input,select,textarea{font-family:inherit}
 /* ---------- header ---------- */
 .hero{
   position:relative;overflow:hidden;background:var(--gold);color:var(--purple);
-  padding:20px 18px 22px;margin:calc(10px + env(safe-area-inset-top)) 14px 0;border-radius:24px;
+  padding:20px 18px 22px;margin:10px 14px 0;border-radius:24px;
 }
 .hero .decor{position:absolute;inset-inline-end:-26px;top:-30px;width:170px;height:170px;opacity:.6;pointer-events:none}
 .hero h1{position:relative;margin:0;font-size:28px;line-height:1.25;font-weight:700}
 .hero p{position:relative;margin:8px 0 0;font-size:14px;line-height:1.75;color:var(--purple-2)}
+
+.homebar{display:flex;justify-content:flex-start;padding:calc(10px + env(safe-area-inset-top)) 14px 0}
+.hubchip{
+  display:inline-flex;align-items:center;gap:5px;height:38px;padding:0 12px;border-radius:999px;
+  background:#fff;color:var(--pink-deep);border:1px solid var(--line);text-decoration:none;
+  font-size:13.5px;font-weight:700;white-space:nowrap;flex:0 0 auto;
+}
+.hubchip svg{width:17px;height:17px}
+.hubchip:active{background:var(--pink)}
+.topbar .hubchip,.viewer .hubchip{border-color:#e6cf9d;background:#fffdf5}
+.viewer .hubchip{background:#fff;border-color:#e6cf9d}
 
 /* ---------- home tiles ---------- */
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
