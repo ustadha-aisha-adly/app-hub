@@ -1,7 +1,7 @@
 /* App Hub — offline shell. Bump CACHE only when a shell file changes.
-   apps.js is fetched network-first, so adding an app to apps.js shows up
-   without touching this file. */
-var CACHE = 'apphub-v6';
+   Strategy: network-first for every same-origin GET (so a new apps.js,
+   app.js or index.html shows up immediately), cache as offline fallback. */
+var CACHE = 'apphub-v7';
 var SHELL = [
     './',
     './index.html',
@@ -37,26 +37,18 @@ self.addEventListener('fetch', function (event) {
     var url = new URL(req.url);
     if (url.origin !== self.location.origin) return;
 
-    if (url.pathname.endsWith('/apps.js')) {
-        event.respondWith(fetch(req).then(function (res) {
-            var copy = res.clone();
-            caches.open(CACHE).then(function (c) { c.put(req, copy); });
-            return res;
-        }).catch(function () {
-            return caches.match(req);
-        }));
-        return;
-    }
-
-    event.respondWith(caches.match(req).then(function (hit) {
-        return hit || fetch(req).then(function (res) {
-            if (res && res.ok && url.origin === self.location.origin) {
+    event.respondWith(
+        fetch(req, {cache: 'no-store'}).then(function (res) {
+            if (res && res.ok) {
                 var copy = res.clone();
                 caches.open(CACHE).then(function (c) { c.put(req, copy); });
             }
             return res;
-        });
-    }).catch(function () {
-        if (req.mode === 'navigate') return caches.match('./index.html');
-    }));
+        }).catch(function () {
+            return caches.match(req, {ignoreSearch: true}).then(function (hit) {
+                if (hit) return hit;
+                if (req.mode === 'navigate') return caches.match('./index.html');
+            });
+        })
+    );
 });
