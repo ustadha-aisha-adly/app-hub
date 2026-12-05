@@ -1,7 +1,7 @@
 /* App Hub — offline shell. Bump CACHE only when a shell file changes.
    Strategy: network-first for every same-origin GET (so a new apps.js,
    app.js or index.html shows up immediately), cache as offline fallback. */
-var CACHE = 'apphub-v7';
+var CACHE = 'apphub-v8';
 var SHELL = [
     './',
     './index.html',
