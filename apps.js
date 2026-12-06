@@ -31,10 +31,10 @@ window.APPS = [
         ],
     },
     {
-        name: 'الدروس الدينية',
-        detail: 'دروس وحلقة جابر',
+        name: 'دروسي',
+        detail: 'دروس صوتية ومقاطع مختارة',
         icon: 'book',
-        href: 'https://ustadha-aisha-adly.github.io/app-hub/durus/',
+        href: 'https://duroos-religious.surge.sh',
         status: 'live',
     },
     {
