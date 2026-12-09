@@ -31,6 +31,13 @@ window.APPS = [
         ],
     },
     {
+        name: 'اورادي من الكتاب والسنة',
+        detail: 'جدول الراسخات ومقرر السماع — صوت وصفحات بدون نت',
+        icon: 'quran',
+        href: 'https://ustadha-aisha-adly.github.io/app-hub/awradi-kitab-wasunnah/',
+        status: 'live',
+    },
+    {
         name: 'دروسي',
         detail: 'دروس صوتية ومقاطع مختارة',
         icon: 'book',
