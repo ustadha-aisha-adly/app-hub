@@ -41,6 +41,15 @@
             '</svg>';
     }
 
+    function isStandalone() {
+        try {
+            if (window.navigator.standalone) return true;
+            if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return true;
+            if (window.matchMedia && window.matchMedia('(display-mode: fullscreen)').matches) return true;
+        } catch (e) {}
+        return false;
+    }
+
     function rowHTML(app, key, openKey) {
         var isGroup = Array.isArray(app.children);
         var kids = app.children || [];
@@ -59,12 +68,17 @@
         if (isGroup) {
             body = '<button type="button" class="hub-row" data-key="' + key + '"' + (app.href ? ' data-href="' + esc(app.href) + '"' : '') + ' aria-expanded="' + (open ? 'true' : 'false') + '">' + inner + '</button>';
         } else if (live && app.href) {
-            body = '<a class="hub-row" href="' + esc(app.href) + '" target="_blank" rel="noopener noreferrer">' + inner + '</a>';
+            var tgt = isStandalone() ? '' : ' target="_blank" rel="noopener noreferrer"';
+            body = '<a class="hub-row" href="' + esc(app.href) + '"' + tgt + '>' + inner + '</a>';
         } else {
             body = '<div class="hub-row is-soon">' + inner + '</div>';
         }
 
         var sub = '';
+        if (!isGroup && live && app.href && app.openInBrowser) {
+            sub = '<p class="hub-note hub-note-open">بتفتح في المتصفح — لو ظهرت فاضية افتحيها من كروم أو سفاري.' +
+                  ' <button type="button" class="hub-copy" data-copy="' + esc(app.href) + '">نسخ الرابط</button></p>';
+        }
         if (isGroup && open) {
             if (kids.length) {
                 sub = '<ul class="hub-sub">' + kids.map(function (kid, i) {
@@ -91,6 +105,17 @@
             '<h2 class="hub-label">تطبيقاتك</h2>' +
             '<ul class="hub-list">' + apps.map(function (app, i) { return rowHTML(app, String(i), openKey); }).join('') + '</ul>' +
             '<footer class="hub-footer">اللينكات الجاهزة فتحت النهاردة، الجمعة ٤ ديسمبر ٢٠٢٦. اللي عليه «قريب» لسه ما اتنشرش.</footer>';
+
+        Array.prototype.forEach.call(root.querySelectorAll('[data-copy]'), function (el) {
+            el.addEventListener('click', function (ev) {
+                ev.preventDefault(); ev.stopPropagation();
+                var url = el.getAttribute('data-copy');
+                var done = function () { el.textContent = 'اتنسخ'; setTimeout(function () { el.textContent = 'نسخ الرابط' }, 1800) };
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(url).then(done).catch(function () { window.prompt('انسخي الرابط:', url) });
+                } else { window.prompt('انسخي الرابط:', url) }
+            });
+        });
 
         Array.prototype.forEach.call(root.querySelectorAll('[data-key]'), function (el) {
             el.addEventListener('click', function (ev) {
