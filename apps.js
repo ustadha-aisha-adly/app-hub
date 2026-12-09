@@ -78,5 +78,6 @@ window.APPS = [
         icon: 'layers',
         href: 'https://files.instinct.com/dnijvhriglsq',
         status: 'live',
+        openInBrowser: true,
     },
 ];
