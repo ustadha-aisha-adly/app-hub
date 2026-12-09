@@ -45,6 +45,13 @@ h2 small{font-weight:400;font-size:15px;color:var(--mute)}
 .li button.rm{color:#b23b5e}
 .li .rp{width:52px;min-height:36px;text-align:center;border:2px solid var(--pink);border-radius:10px;padding:2px}
 .li.st-play{border-color:var(--rose);background:var(--pinkbg)}
+.vid{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--pink);border-radius:16px;padding:8px 10px;min-height:62px;text-decoration:none;color:inherit}
+.vid:active{border-color:var(--rose);background:var(--pinkbg)}
+.vid .n{background:var(--gold);color:#5a3a00;border-radius:99px;min-width:38px;height:38px;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
+.vid .tx{flex:1;min-width:0}
+.vid .tx b{display:block;font-size:17px;font-weight:800;color:var(--ink)}
+.vid .tx small{display:block;color:var(--mute);font-size:13.5px}
+.vid .go{flex:none;min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;background:var(--cream);color:var(--rose2);border:2px solid var(--pink);border-radius:12px;font-size:18px}
 .prog{background:#fff;border:2px dashed var(--pink);border-radius:14px;padding:6px 12px;margin:8px 0 0;color:var(--pur);font-weight:700;font-size:15px}
 .prog:empty{display:none}
 #bar{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:3px solid var(--gold);border-radius:22px 22px 0 0;padding:8px 12px 10px;box-shadow:0 -6px 18px rgba(0,0,0,.12);z-index:20}
@@ -73,6 +80,16 @@ audio{width:100%;height:34px;margin:2px 0}
 <div id="myList"></div>
 <div class="prog" id="progLine"></div>
 <div class="row" style="display:flex;gap:8px;margin-top:8px"><button id="playAll" style="flex:1">▶ تشغيل القائمة</button><button id="clearAll" class="sec" style="flex:0 0 auto">مسح</button></div>
+</section>
+
+<section class="card">
+<h2>🎬 بريف فرغيف <small>(3 فيديوهات)</small></h2>
+<p class="note">بتفتح على يوتيوب في تاب جديد · مفيش تنزيل ولا تخزين.</p>
+<div class="lst">
+<a class="vid" href="https://youtu.be/cVqJs0tndtU" target="_blank" rel="noopener"><span class="n">1</span><div class="tx"><b>مراجعة كتاب ذكي ولكن مشتت</b><small>33:13 · يوتيوب</small></div><span class="go">↗</span></a>
+<a class="vid" href="https://youtu.be/KdDmwKFaoQU" target="_blank" rel="noopener"><span class="n">2</span><div class="tx"><b>روتين المذاكرة .. smart but scattered</b><small>8:49 · يوتيوب</small></div><span class="go">↗</span></a>
+<a class="vid" href="https://youtu.be/tE5IK3_u-B4" target="_blank" rel="noopener"><span class="n">3</span><div class="tx"><b>روتين الواجب.. smart but scattered</b><small>5:07 · يوتيوب</small></div><span class="go">↗</span></a>
+</div>
 </section>
 
 <section class="card">
