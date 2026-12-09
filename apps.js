@@ -31,13 +31,6 @@ window.APPS = [
         ],
     },
     {
-        name: 'وردي',
-        detail: 'الورد اليومي — صوت وصفحات بدون نت',
-        icon: 'quran',
-        href: 'https://ustadha-aisha-adly.github.io/wird-player/',
-        status: 'live',
-    },
-    {
         name: 'دروسي',
         detail: 'دروس صوتية ومقاطع مختارة',
         icon: 'book',
