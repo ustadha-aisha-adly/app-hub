@@ -15,7 +15,7 @@ if(!A.getItem('hizbLang'))A.setItem('hizbLang','ar');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6c93a">
-<meta name="build" content="b37">
+<meta name="build" content="b38">
 <link rel="manifest" href="manifest.webmanifest">
 <title>اورادي من الكتاب والسنة</title>
 <style>
@@ -2801,116 +2801,201 @@ main{padding:10px 12px 90px}
 })();
 </script>
 <script>
-/* ===== يوم الهمة — الخميس: جلسات ٣ أنصاف × ٣٠ دقيقة ===== */
+/* ===== يوم الهمة — الخميس (نسخة فيها شكلين: تايمر واحد / مقاطع) ===== */
 (function(){
-  var KEY='himma.v1';
-  var D={target:2.5, done:0, half:0, endAt:null, left:1800, day:''};
-  function A(n){ return String(n).replace(/[0-9]/g,function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d] }) }
+  var KEY='himma.v2';
+  var D={mode:'A', target:2.5, done:0, day:'',
+         A:{left:4500, endAt:null},
+         B:{segs:[], active:-1, endAt:null}};
+  function ar2(n){ return String(n).replace(/[0-9]/g,function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d] }) }
   function today(){ var d=new Date(); return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2) }
-  function load(){ try{ var j=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; if(j.target===5||j.target===2.5) D.target=j.target; if(j && j.day===today()){ D.done=+j.done||0; D.half=+j.half||0; D.left=+j.left||1800; D.endAt=j.endAt||null } }catch(e){} D.day=today() }
+  function totalSec(){ return (D.target===5?150:75)*60 }
+  function segList(){ return D.target===5?[30,30,30,30,30]:[30,30,15] }
+  function fmt(s){ s=Math.max(0,Math.round(s)); var h=Math.floor(s/3600), m=Math.floor((s%3600)/60), r=s%60;
+    return ar2(h>0 ? (h+':'+('0'+m).slice(-2)+':'+('0'+r).slice(-2)) : (m+':'+('0'+r).slice(-2))) }
+  function toast2(m){ try{ if(typeof toast==='function') toast(m) }catch(e){} }
+  function beep(n){ try{ var C=window.AudioContext||window.webkitAudioContext; if(!C) return; var c=new C(); var t=c.currentTime;
+      for(var i=0;i<(n||1);i++){ var o=c.createOscillator(), g=c.createGain(); o.type='sine'; o.frequency.value=880;
+        o.connect(g); g.connect(c.destination); var s=t+i*0.35; o.start(s);
+        g.gain.setValueAtTime(0.0001,s); g.gain.exponentialRampToValueAtTime(0.25,s+0.02); g.gain.exponentialRampToValueAtTime(0.0001,s+0.28); o.stop(s+0.3) }
+      setTimeout(function(){ try{ c.close() }catch(e){} },1400) }catch(e){} }
+
+  function freshSegs(){ return segList().map(function(m){ return {min:m, left:m*60, done:false} }) }
+  function ensureSegs(){ if(!D.B.segs || D.B.segs.length!==segList().length){ D.B.segs=freshSegs(); D.B.active=-1; D.B.endAt=null } }
+
+  function load(){
+    try{
+      var j=JSON.parse(localStorage.getItem(KEY)||'{}')||{};
+      if(j.mode==='A'||j.mode==='B') D.mode=j.mode;
+      if(j.target===5||j.target===2.5) D.target=j.target;
+      if(j.day===today()){
+        D.done=+j.done||0;
+        if(j.A){ D.A.left=+j.A.left||totalSec(); D.A.endAt=j.A.endAt||null }
+        if(j.B && j.B.segs){ D.B.segs=j.B.segs.map(function(s){ return {min:+s.min, left:+s.left, done:!!s.done} }); D.B.active=(typeof j.B.active==='number'?j.B.active:-1); D.B.endAt=j.B.endAt||null }
+      }
+    }catch(e){}
+    D.day=today(); ensureSegs();
+    if(!D.A.left) D.A.left=totalSec();
+  }
   function save(){ try{ D.day=today(); localStorage.setItem(KEY,JSON.stringify(D)) }catch(e){} }
-  function mmss(s){ s=Math.max(0,Math.round(s)); var m=Math.floor(s/60), r=s%60; return A(m+':'+('0'+r).slice(-2)) }
-  function beep(n){ try{ var C=window.AudioContext||window.webkitAudioContext; if(!C) return; var c=new C(); var t=c.currentTime; for(var i=0;i<(n||1);i++){ var o=c.createOscillator(), g=c.createGain(); o.type='sine'; o.frequency.value=880; g.gain.value=0.0001; o.connect(g); g.connect(c.destination); var s=t+i*0.35; o.start(s); g.gain.setValueAtTime(0.0001,s); g.gain.exponentialRampToValueAtTime(0.25,s+0.02); g.gain.exponentialRampToValueAtTime(0.0001,s+0.28); o.stop(s+0.3) } setTimeout(function(){ try{ c.close() }catch(e){} },1400) }catch(e){} }
-  var HTML='<div class="part himma" id="hmPanel">'
-    +'<div class="ptop"><span class="pnum">☀</span><span class="pname">يوم الهمة</span></div>'
-    +'<div class="phizb">الخميس · كل جلسة ٣ أنصاف × ٣٠ دقيقة</div>'
+
+  function resetTimers(){ D.A.left=totalSec(); D.A.endAt=null; D.B.segs=freshSegs(); D.B.active=-1; D.B.endAt=null; save() }
+
+  var HTML_HEAD='<div class="ptop"><span class="pnum">☀</span><span class="pname">يوم الهمة</span></div>'
+    +'<div class="phizb">الخميس · الجزء حزبين · الحزب ١٥ دقيقة</div>'
     +'<div class="hmgoal"><span class="hmlab">الهدف</span>'
     +'<button type="button" class="hmg" data-t="2.5">٢٫٥ جزء</button>'
     +'<button type="button" class="hmg" data-t="5">٥ أجزاء</button></div>'
-    +'<div class="hmcount"><b id="hmDone">٠</b> جلسة مكتملة</div>'
-    +'<div class="hmclock" id="hmClock">٣٠:٠٠</div>'
-    +'<div class="hmhalf" id="hmHalf">النصف ١ من ٣</div>'
-    +'<div class="hmbtns"><button type="button" id="hmStart">▶ ابدئي الجلسة</button>'
-    +'<button type="button" id="hmStop">⏸ وقف</button>'
-    +'<button type="button" id="hmReset">↺ تصفير</button></div>'
-    +'</div>';
+    +'<div class="hmmode"><span class="hmlab">الشكل</span>'
+    +'<button type="button" class="hmm" data-m="A">تايمر واحد</button>'
+    +'<button type="button" class="hmm" data-m="B">مقاطع</button></div>'
+    +'<div id="hmBody"></div>'
+    +'<div class="hmcount"><b id="hmDone">٠</b> جلسة مكتملة</div>';
+
   function css(){
     if(document.getElementById('hmcss')) return;
     var s=document.createElement('style'); s.id='hmcss';
     s.textContent='#hmPanel{display:block;border:2px solid var(--pink);background:#fffdf6}#hmPanel>*{width:100%}'
-      +'#hmPanel .hmgoal{display:flex;gap:8px;align-items:center;justify-content:center;margin:10px 0 6px;flex-wrap:wrap}'
+      +'#hmPanel .hmgoal,#hmPanel .hmmode{display:flex;gap:8px;align-items:center;justify-content:center;margin:8px 0 0;flex-wrap:wrap}'
       +'#hmPanel .hmlab{font-weight:900;color:#5a2b8c;font-size:13px}'
-      +'#hmPanel .hmg{min-height:40px;padding:0 14px;border-radius:12px;border:2px solid var(--pink);background:#fff;color:var(--pur);font-family:inherit;font-weight:900;font-size:14px}'
-      +'#hmPanel .hmg.on{background:var(--teal);border-color:var(--teal);color:#fff}'
-      +'#hmPanel .hmcount{text-align:center;font-weight:900;color:#5a2b8c;font-size:15px;margin:6px 0 2px}'
+      +'#hmPanel .hmg,#hmPanel .hmm{min-height:40px;padding:0 12px;border-radius:12px;border:2px solid var(--pink);background:#fff;color:var(--pur);font-family:inherit;font-weight:900;font-size:14px}'
+      +'#hmPanel .hmg.on,#hmPanel .hmm.on{background:var(--teal);border-color:var(--teal);color:#fff}'
+      +'#hmPanel .hmcount{text-align:center;font-weight:900;color:#5a2b8c;font-size:15px;margin:10px 0 4px}'
       +'#hmPanel .hmcount b{font-size:19px;color:var(--pur)}'
-      +'#hmPanel .hmclock{text-align:center;font-weight:900;font-size:46px;line-height:1.1;color:#5a2b8c;font-variant-numeric:tabular-nums;margin:8px 0 0;letter-spacing:1px}'
-      +'#hmPanel .hmhalf{text-align:center;font-weight:900;color:#8a7aa5;font-size:13px;margin:0 0 10px}'
+      +'#hmPanel .hmclock{text-align:center;font-weight:900;font-size:44px;line-height:1.1;color:#5a2b8c;font-variant-numeric:tabular-nums;margin:12px 0 4px;letter-spacing:1px}'
+      +'#hmPanel .hmsub{text-align:center;font-weight:900;color:#8a7aa5;font-size:13px;margin:0 0 10px}'
       +'#hmPanel .hmbtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding-bottom:6px}'
       +'#hmPanel .hmbtns button{min-height:46px;padding:0 16px;border-radius:14px;border:0;font-family:inherit;font-weight:900;font-size:15px}'
       +'#hmPanel #hmStart{background:var(--teal);color:#fff}'
       +'#hmPanel #hmStop{background:#eee7f7;color:#5a2b8c}'
-      +'#hmPanel #hmReset{background:#f7f3ec;color:#8a7aa5}';
+      +'#hmPanel #hmReset{background:#f7f3ec;color:#8a7aa5}'
+      +'#hmPanel .hmsegs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0 8px}'
+      +'#hmPanel .hmseg{min-width:92px;flex:0 1 auto;min-height:66px;padding:6px 10px;border-radius:14px;border:2px solid var(--pink);background:#fff;font-family:inherit;color:var(--pur);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}'
+      +'#hmPanel .hmseg .n{font-size:12px;font-weight:900;color:#8a7aa5}'
+      +'#hmPanel .hmseg .t{font-size:20px;font-weight:900;font-variant-numeric:tabular-nums}'
+      +'#hmPanel .hmseg.on{background:var(--teal);border-color:var(--teal)}'
+      +'#hmPanel .hmseg.on .n,#hmPanel .hmseg.on .t{color:#fff}'
+      +'#hmPanel .hmseg.done{background:#eafaf6;border-color:#bfe9df}'
+      +'#hmPanel .hmseg.done .t{color:#2db39a}';
     document.head.appendChild(s);
   }
-  var el=null, tick=null;
+
+  var el=null, tick=null, lastK=null;
+
   function q(id){ return document.getElementById(id) }
+  function remainingA(){ return D.A.endAt?Math.max(0,(D.A.endAt-Date.now())/1000):D.A.left }
+  function remainingSeg(i){ var s=D.B.segs[i]; if(!s) return 0; return (D.B.active===i && D.B.endAt)?Math.max(0,(D.B.endAt-Date.now())/1000):s.left }
+
+  function buildBody(){
+    if(!el) return;
+    var b=q('hmBody'); if(!b) return;
+    if(D.mode==='A'){
+      b.innerHTML='<div class="hmclock" id="hmClock">'+fmt(remainingA())+'</div>'
+        +'<div class="hmsub">إجمالي هدف اليوم</div>'
+        +'<div class="hmbtns"><button type="button" id="hmStart">▶ ابدئي</button>'
+        +'<button type="button" id="hmStop">⏸ وقف</button>'
+        +'<button type="button" id="hmReset">↺ تصفير</button></div>';
+      var st=q('hmStart'); if(st) st.onclick=function(){ if(D.A.endAt){ D.A.left=Math.max(0,(D.A.endAt-Date.now())/1000); D.A.endAt=null } else { D.A.endAt=Date.now()+Math.max(1,D.A.left)*1000 } save(); paint() };
+      var sp=q('hmStop'); if(sp) sp.onclick=function(){ if(D.A.endAt){ D.A.left=Math.max(0,(D.A.endAt-Date.now())/1000); D.A.endAt=null; save(); paint() } };
+      var rs=q('hmReset'); if(rs) rs.onclick=function(){ D.A.left=totalSec(); D.A.endAt=null; save(); paint() };
+    } else {
+      ensureSegs();
+      var html='<div class="hmsegs" id="hmSegs">';
+      for(var i=0;i<D.B.segs.length;i++){
+        var s=D.B.segs[i];
+        html+='<button type="button" class="hmseg'+(D.B.active===i?' on':'')+(s.done?' done':'')+'" data-i="'+i+'">'
+          +'<span class="n">'+(s.done?'✓':ar2(i+1))+'</span><span class="t">'+fmt(remainingSeg(i))+'</span></button>';
+      }
+      html+='</div><div class="hmbtns"><button type="button" id="hmReset">↺ تصفير</button></div>';
+      b.innerHTML=html;
+      [].forEach.call(b.querySelectorAll('.hmseg'),function(btn){
+        btn.onclick=function(){
+          var i=+btn.getAttribute('data-i'); var s=D.B.segs[i]; if(!s||s.done) return;
+          if(D.B.active===i){ s.left=Math.max(0,(D.B.endAt-Date.now())/1000); D.B.active=-1; D.B.endAt=null }
+          else {
+            if(D.B.active>=0 && D.B.endAt){ D.B.segs[D.B.active].left=Math.max(0,(D.B.endAt-Date.now())/1000) }
+            D.B.active=i; D.B.endAt=Date.now()+Math.max(1,s.left)*1000;
+          }
+          save(); buildBody(); paint();
+        }
+      });
+      var rs2=q('hmReset'); if(rs2) rs2.onclick=function(){ D.B.segs=freshSegs(); D.B.active=-1; D.B.endAt=null; save(); buildBody(); paint() };
+    }
+  }
+
   function paint(){
     if(!el) return;
-    var left=D.endAt?Math.max(0,(D.endAt-Date.now())/1000):D.left;
-    var c=q('hmClock'); if(c) c.textContent=mmss(left);
-    var h=q('hmHalf'); if(h) h.textContent='النصف '+A(D.half+1)+' من ٣';
-    var dn=q('hmDone'); if(dn) dn.textContent=A(D.done);
-    var b=q('hmStart'); if(b) b.textContent=D.endAt?'شغالة…':'▶ ابدئي الجلسة';
-    var gs=el.querySelectorAll('.hmg'); for(var i=0;i<gs.length;i++){ gs[i].classList.toggle('on', +gs[i].getAttribute('data-t')===D.target) }
+    var dn=q('hmDone'); if(dn) dn.textContent=ar2(D.done);
+    var gs=el.querySelectorAll('.hmg'); for(var i=0;i<gs.length;i++) gs[i].classList.toggle('on', +gs[i].getAttribute('data-t')===D.target);
+    var ms=el.querySelectorAll('.hmm'); for(var j=0;j<ms.length;j++) ms[j].classList.toggle('on', ms[j].getAttribute('data-m')===D.mode);
+    if(D.mode==='A'){
+      var c=q('hmClock'); if(c) c.textContent=fmt(remainingA());
+      var b1=q('hmStart'); if(b1) b1.textContent=D.A.endAt?'▶ شغال':'▶ ابدئي';
+    } else {
+      var segs=el.querySelectorAll('.hmseg');
+      for(var k=0;k<segs.length;k++){
+        var t=segs[k].querySelector('.t'); if(t) t.textContent=fmt(remainingSeg(k));
+        segs[k].classList.toggle('on', D.B.active===k);
+        segs[k].classList.toggle('done', !!D.B.segs[k].done);
+        var n=segs[k].querySelector('.n'); if(n) n.textContent=D.B.segs[k].done?'✓':ar2(k+1);
+      }
+    }
   }
-  function advanceAt(boundary){
-    if(D.half<2){ D.half++; D.endAt=boundary+1800000; D.left=1800; }
-    else { D.done++; D.half=0; D.endAt=null; D.left=1800; }
-    save();
-  }
+
   function catchUp(){
-    if(!D.endAt) return false;
-    var now=Date.now(), changed=false, n=0;
-    while(D.endAt && now>=D.endAt){ advanceAt(D.endAt); changed=true; n++; if(n>12) break }
-    if(changed){ beep(D.half?2:3); try{ toast(D.half?('خلصت النصف '+A(D.half)+' من ٣'):('خلصت جلسة ✓ — جلسات النهاردة '+A(D.done))) }catch(e){} paint() }
+    var changed=false;
+    if(D.mode==='A'){
+      if(D.A.endAt && Date.now()>=D.A.endAt){ D.A.endAt=null; D.A.left=totalSec(); D.done++; changed=true; save() }
+    } else {
+      if(D.B.active>=0 && D.B.endAt && Date.now()>=D.B.endAt){
+        var s=D.B.segs[D.B.active]; if(s){ s.left=0; s.done=true }
+        D.B.active=-1; D.B.endAt=null; D.done++; changed=true; save();
+      }
+    }
+    if(changed){ beep(2); toast2('خلصت جلسة ✓ — جلسات النهاردة '+ar2(D.done)); paint() }
     return changed;
   }
+
   function run(){
     if(tick) return;
-    tick=setInterval(function(){
-      if(!D.endAt) return;
-      catchUp();
-      paint();
-    },500);
+    tick=setInterval(function(){ catchUp(); paint() },500);
   }
-  function bind(){
-    if(!el) return;
-    el.querySelectorAll('.hmg').forEach(function(b){ b.onclick=function(){ D.target=(+b.getAttribute('data-t')===5?5:2.5); save(); paint(); try{ toast('الهدف: '+(D.target===5?'٥ أجزاء':'٢٫٥ جزء')) }catch(e){} } });
-    var st=q('hmStart'); if(st) st.onclick=function(){ if(D.endAt){ return } D.endAt=Date.now()+Math.max(1,D.left)*1000; save(); paint(); run() };
-    var sp=q('hmStop'); if(sp) sp.onclick=function(){ if(D.endAt){ D.left=Math.max(0,(D.endAt-Date.now())/1000); D.endAt=null; save(); paint() } };
-    var rs=q('hmReset'); if(rs) rs.onclick=function(){ D.done=0; D.half=0; D.left=1800; D.endAt=null; save(); paint() };
-    document.addEventListener('visibilitychange',function(){ if(!document.hidden){ catchUp(); paint() } });
-    window.addEventListener('focus',function(){ catchUp(); paint() });
-  }
-  function isThu(){ try{ return (location.hash||'').replace('#','')==='thu' }catch(e){ return false } }
-  function syncVis(){ try{ if(isThu()){ mount(); var p1=document.getElementById('hmPanel'); if(p1) p1.style.display='' } else { var ps=document.querySelectorAll('#hmPanel'); for(var i=0;i<ps.length;i++){ ps[i].style.display='none' } } }catch(e){} }
+
   function mount(){
     try{
       if(!isThu()){ var ps0=document.querySelectorAll('#hmPanel'); for(var j=0;j<ps0.length;j++){ ps0[j].style.display='none' } return }
       var box=document.getElementById('parts'); if(!box) return;
       css();
-      var old=document.getElementById('hmPanel'); if(old){ el=old; paint(); return }
-      var t=document.createElement('div'); t.innerHTML=HTML; el=t.firstChild;
-      box.insertBefore(el, box.firstChild);
-      bind(); paint(); run(); catchUp(); paint();
+      var old=document.getElementById('hmPanel');
+      if(old){ el=old; if(!q('hmBody')){ old.innerHTML=HTML_HEAD; } bind(); buildBody(); paint(); return }
+      var t=document.createElement('div'); t.innerHTML='<div class="part himma" id="hmPanel">'+HTML_HEAD+'</div>';
+      el=t.firstChild; box.insertBefore(el, box.firstChild);
+      bind(); buildBody(); paint(); run(); catchUp(); paint();
     }catch(e){}
   }
+
+  function bind(){
+    if(!el) return;
+    [].forEach.call(el.querySelectorAll('.hmg'),function(b){
+      b.onclick=function(){ var t=+b.getAttribute('data-t'); if(t===D.target) return; D.target=(t===5?5:2.5); resetTimers(); buildBody(); paint(); toast2('الهدف: '+(D.target===5?'٥ أجزاء':'٢٫٥ جزء')) }
+    });
+    [].forEach.call(el.querySelectorAll('.hmm'),function(b){
+      b.onclick=function(){ var m=b.getAttribute('data-m'); if(m===D.mode) return; D.mode=m; save(); buildBody(); paint() }
+    });
+  }
+
+  function isThu(){ try{ if((location.hash||'').replace('#','')==='thu') return true }catch(e){}; try{ return (typeof CURK!=='undefined' && CURK==='thu') }catch(e){ return false } }
+  function syncVis(){ try{ if(isThu()){ mount(); var p1=document.getElementById('hmPanel'); if(p1) p1.style.display='' } else { var ps=document.querySelectorAll('#hmPanel'); for(var i=0;i<ps.length;i++){ ps[i].style.display='none' } } }catch(e){} }
+
   load();
   var rp=window.renderParts; if(typeof rp==='function'){ window.renderParts=function(){ var r=rp.apply(this,arguments); try{ el=null; mount() }catch(e){} return r } }
   var sd=window.showDay; if(typeof sd==='function'){ window.showDay=function(){ var r=sd.apply(this,arguments); try{ el=null; mount() }catch(e){} return r } }
   setTimeout(function(){ try{ mount() }catch(e){} },700);
   setTimeout(function(){ try{ mount() }catch(e){} },2000);
-  var lastK=null;
-  setInterval(function(){
-    try{
-      var k=(location.hash||'');
-      if(k===lastK) return;
-      lastK=k;
-      syncVis();
-    }catch(e){}
-  },700);
+  setInterval(function(){ try{ var k=(location.hash||''); if(k===lastK) return; lastK=k; syncVis() }catch(e){} },700);
   window.addEventListener('hashchange',function(){ try{ syncVis() }catch(e){} });
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden){ catchUp(); paint() } });
+  window.addEventListener('focus',function(){ catchUp(); paint() });
   window.HIMMA={state:function(){ return D },mount:mount,sync:syncVis};
 })();
 </script>
