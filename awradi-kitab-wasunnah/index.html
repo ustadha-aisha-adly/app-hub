@@ -15,7 +15,7 @@ if(!A.getItem('hizbLang'))A.setItem('hizbLang','ar');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6c93a">
-<meta name="build" content="b33">
+<meta name="build" content="b34">
 <link rel="manifest" href="manifest.webmanifest">
 <title>اورادي من الكتاب والسنة</title>
 <style>
@@ -2877,9 +2877,11 @@ main{padding:10px 12px 90px}
     var rs=q('hmReset'); if(rs) rs.onclick=function(){ D.done=0; D.half=0; D.left=1800; D.endAt=null; save(); paint() };
     document.addEventListener('visibilitychange',function(){ if(!document.hidden && D.endAt && Date.now()>=D.endAt){ advance(); paint() } });
   }
+  function isThu(){ try{ return (location.hash||'').replace('#','')==='thu' }catch(e){ return false } }
+  function syncVis(){ try{ if(isThu()){ mount(); if(el) el.style.display='' } else if(el){ el.style.display='none' } }catch(e){} }
   function mount(){
     try{
-      if(typeof CURK==='undefined' || CURK!=='thu'){ if(el) el.style.display='none'; return }
+      if(!isThu()){ if(el) el.style.display='none'; return }
       var box=document.getElementById('parts'); if(!box) return;
       css();
       var old=document.getElementById('hmPanel'); if(old){ el=old; paint(); return }
@@ -2896,14 +2898,14 @@ main{padding:10px 12px 90px}
   var lastK=null;
   setInterval(function(){
     try{
-      var k=(typeof CURK!=='undefined'?CURK:'');
+      var k=(location.hash||'');
       if(k===lastK) return;
       lastK=k;
-      if(k==='thu'){ mount(); if(el) el.style.display=''; }
-      else if(el){ el.style.display='none'; }
+      syncVis();
     }catch(e){}
   },700);
-  window.HIMMA={state:function(){ return D },mount:mount};
+  window.addEventListener('hashchange',function(){ try{ syncVis() }catch(e){} });
+  window.HIMMA={state:function(){ return D },mount:mount,sync:syncVis};
 })();
 </script>
 
