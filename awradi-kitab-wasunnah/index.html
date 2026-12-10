@@ -15,7 +15,7 @@ if(!A.getItem('hizbLang'))A.setItem('hizbLang','ar');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6c93a">
-<meta name="build" content="b23">
+<meta name="build" content="b24">
 <link rel="manifest" href="manifest.webmanifest">
 <title>اورادي من الكتاب والسنة</title>
 <style>
@@ -1039,7 +1039,7 @@ function openImages(p){
     ov.appendChild(im);
   });
   try{ hzMask(p,ov) }catch(e){}
-  ov.classList.add('open'); document.body.classList.add('imgopen'); document.getElementById('imgClose').hidden=true;
+  ov.classList.add('open'); document.body.classList.add('imgopen'); document.getElementById('imgClose').hidden=true; try{ ov.scrollTop=0 }catch(e){}
   document.getElementById('back').textContent='✕ إغلاق';
   imgDay = p.key.split('.')[0];
   try{ history.pushState({day:imgDay,img:1},'','#'+imgDay) }catch(e){}
@@ -2425,6 +2425,7 @@ main{padding:10px 12px 90px}
     var im=document.createElement('img'); im.setAttribute('data-p',String(pg)); im.alt='صفحة '+pg; im.src=window.imgUrl(pg);
     ov.appendChild(im);
     ov.classList.add('open'); document.body.classList.add('imgopen');
+    try{ ov.scrollTop=0 }catch(e){}
     var ic=document.getElementById('imgClose'); if(ic) ic.hidden=true;
     var bk=document.getElementById('back'); if(bk) bk.textContent='✕ إغلاق';
   }
@@ -2459,6 +2460,7 @@ main{padding:10px 12px 90px}
     });
     if(list&&list.length) markChips(list[0]);
     ov.classList.add('open'); document.body.classList.add('imgopen');
+    try{ ov.scrollTop=0 }catch(e){}
     var ic=document.getElementById('imgClose'); if(ic) ic.hidden=true;
     var bk=document.getElementById('back'); if(bk) bk.textContent='✕ إغلاق';
   }
