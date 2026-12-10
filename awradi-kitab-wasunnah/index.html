@@ -15,7 +15,7 @@ if(!A.getItem('hizbLang'))A.setItem('hizbLang','ar');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6c93a">
-<meta name="build" content="b10">
+<meta name="build" content="b11">
 <link rel="manifest" href="manifest.webmanifest">
 <title>اورادي من الكتاب والسنة</title>
 <style>
@@ -740,6 +740,72 @@ function renderParts(){
     box.appendChild(d);
   });
 }
+
+/* ==== بطاقة السماع في صفحة اليوم ==== */
+var SMSPD_LIST=[0.75,1,1.25,1.5], SMSPD=1, SMREP=1, SMPGS=null;
+function smNum(n){ return String(n).replace(/[0-9]/g,function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d] }) }
+function samaPlay(){
+  if(!SMPGS || !window.AWSM) return;
+  var left=SMREP||1, guard=0;
+  (function go(){
+    try{ window.AWSM.playPages(SMPGS.slice()) }catch(e){ return }
+    var seen=false;
+    var t=setInterval(function(){
+      guard++;
+      if(window.playing){ seen=true; return }
+      if(seen || guard>900){
+        clearInterval(t);
+        if(seen && left>1){ left--; go() }
+      }
+    },1000);
+  })();
+}
+function renderSamaa(){
+  var box=document.getElementById('parts'); if(!box) return;
+  var old=document.getElementById('smcard'); if(old && old.parentNode) old.parentNode.removeChild(old);
+  if(!window.AWSM) return;
+  var wk=null; try{ wk=(typeof WEEK!=='undefined'&&WEEK!=null)?WEEK:((typeof WEEKS!=='undefined'&&WEEKS)?WEEKS.current:null) }catch(e){}
+  var dk='sat'; try{ dk=(typeof CURK!=='undefined'&&CURK)?CURK:(typeof TODAYK!=='undefined'?TODAYK:'sat') }catch(e){}
+  var pgs=null; try{ pgs=window.AWSM.pagesForWeekDay(wk,dk) }catch(e){}
+  var d=document.createElement('div'); d.className='part'; d.id='smcard';
+  if(!pgs){
+    d.innerHTML='<div class="ptop"><span class="pnum">'+smNum(4)+'</span><span class="pname">السماع</span></div>'
+      +'<div class="phizb">مفيش مقرر سماع في اليوم ده</div>';
+    box.appendChild(d); SMPGS=null; return;
+  }
+  SMPGS=pgs;
+  d.innerHTML='<div class="ptop"><span class="pnum">'+smNum(4)+'</span><span class="pname">السماع</span></div>'
+    +'<div class="phizb">صفحة \u2066'+pgs[0]+'–'+pgs[1]+'\u2067</div>'
+    +'<div class="pacts">'
+    +'<button type="button" class="img" title="صفحات المقرر">📖</button>'
+    +'<button type="button" class="aud" title="تشغيل">▶</button>'
+    +'<button type="button" class="pspd" title="السرعة"><small>سرعة</small><b>⏱ '+SMSPD+'×</b></button>'
+    +'<button type="button" class="prpt" title="التكرار"><small>تكرار</small><b>🔁 ×'+smNum(SMREP)+'</b></button>'
+    +'</div>';
+  d.querySelector('.aud').onclick=function(){ samaPlay() };
+  d.querySelector('.img').onclick=function(){ try{ window.AWSM.showPage(pgs[0]) }catch(e){} };
+  d.querySelector('.pspd').onclick=function(){
+    var i=SMSPD_LIST.indexOf(SMSPD); SMSPD=SMSPD_LIST[(i+1)%SMSPD_LIST.length];
+    try{ window.speed=SMSPD; audio.playbackRate=SMSPD }catch(e){}
+    renderSamaa();
+  };
+  d.querySelector('.prpt').onclick=function(){
+    var seq=[1,2,3,5], i=seq.indexOf(SMREP); SMREP=seq[(i+1)%seq.length];
+    renderSamaa();
+  };
+  box.appendChild(d);
+}
+(function(){
+  var rp=window.renderParts;
+  if(typeof rp==='function'){
+    window.renderParts=function(){ var r=rp.apply(this,arguments); try{ renderSamaa() }catch(e){} return r };
+  }
+  var sd=window.showDay;
+  if(typeof sd==='function'){
+    window.showDay=function(){ var r=sd.apply(this,arguments); try{ renderSamaa() }catch(e){} return r };
+  }
+  setTimeout(function(){ try{ renderSamaa() }catch(e){} },1200);
+})();
 
 function repOpts(sel){
   var o='';
@@ -2329,6 +2395,7 @@ main{padding:10px 12px 90px}
   setTimeout(function(){ try{ render() }catch(e){} },3200);
   var _rw=window.renderWeek;
   if(typeof _rw==='function'){ window.renderWeek=function(){ var r=_rw.apply(this,arguments); try{ smCol() }catch(e){} return r } }
+  window.AWSM={pagesFor:pagesFor, pagesForWeekDay:pagesForWeekDay, playPages:playPages, showPage:showPage, isDone:isDone, toggleDone:toggleDone};
   setTimeout(smCol,900);
 
   if(isUnlocked()){ tabs.hidden=false; showTab(2) } else { lockUI() }
