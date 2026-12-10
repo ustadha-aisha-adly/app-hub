@@ -15,7 +15,7 @@ if(!A.getItem('hizbLang'))A.setItem('hizbLang','ar');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6c93a">
-<meta name="build" content="b7">
+<meta name="build" content="b9">
 <link rel="manifest" href="manifest.webmanifest">
 <title>اورادي من الكتاب والسنة</title>
 <style>
@@ -270,6 +270,25 @@ body.hasupd{padding-bottom:96px}
 .awempty{background:#fff;border:2px dashed var(--pink);border-radius:18px;padding:24px 16px;text-align:center;color:var(--pur)}
 .awempty b{display:block;font-size:17px;margin-bottom:8px}
 .awempty p{margin:0;color:var(--mute);font-size:13px;line-height:1.8}
+#hdTabs{display:flex;gap:8px;margin:0 0 10px}
+#hdTabs button{flex:1;padding:9px 6px;border-radius:999px;border:2px solid var(--pink);background:#fff;color:var(--pur);font-family:inherit;font-weight:900;font-size:14px}
+#hdTabs button.on{background:var(--pur);color:#fff;border-color:var(--pur)}
+#hdBar{display:flex;gap:6px;align-items:center;margin:0 0 6px}
+#hdAll{flex:1;background:var(--teal);color:#fff;border:0;border-radius:14px;font-family:inherit;font-weight:900;font-size:15px;min-height:44px;box-shadow:0 3px 0 #1d8a76}
+#hdCnt{background:#fff;border:2px solid var(--pink);border-radius:999px;padding:6px 9px;font-weight:900;color:var(--pur);font-size:12px;white-space:nowrap}
+.hdc{background:#fff;border:2px solid var(--pink);border-radius:18px;padding:10px 10px 8px;margin:0 0 10px}
+.hdc.dn{border-color:#bfe9e0;background:#f6fdfb}
+.hdch{display:flex;align-items:center;gap:7px;margin-bottom:6px}
+.hdnum{width:24px;height:24px;border-radius:50%;background:var(--teal);color:#fff;font-weight:900;font-size:12px;display:flex;align-items:center;justify-content:center;flex:0 0 24px}
+.hdhn{flex:1;font-weight:900;color:var(--teal2);font-size:14.5px}
+.hdtx{font-size:15px;line-height:1.95;color:#3b3145;margin:0 0 7px}
+.hdmean{background:var(--pinkbg);border:1.5px dashed var(--pink);border-radius:12px;padding:6px 9px;font-size:12.5px;color:var(--mute);line-height:1.85;margin:0 0 7px}
+.hdex{font-size:13px;line-height:1.85;color:var(--mute);margin:0 0 8px}
+.hdacts{display:flex;gap:6px}
+.hdacts button{flex:1;min-height:40px;border-radius:11px;font-family:inherit;font-weight:900;font-size:14px;border:2px solid var(--teal)}
+.hdplay{background:var(--teal);color:#fff}
+.hdok{background:#e6f7f3;color:var(--teal2);border-color:#bfe9e0}
+.hdok.on{background:var(--teal);color:#fff}
 #awSoon{position:fixed;inset:0;z-index:300;background:linear-gradient(180deg,#fff7fb,#fdeef6);display:flex;align-items:center;justify-content:center;padding:18px}
 #awSoon[hidden]{display:none !important}
 .awh-card{width:100%;max-width:480px;text-align:center;font-family:inherit}
@@ -358,8 +377,11 @@ body.hasupd{padding-bottom:96px}
   <p class="sub" id="hits" style="text-align:center;margin-top:2px;font-size:12px;opacity:.7"></p>
   </div>
   <div class="awpg" id="awPgHadith">
-    <h1 style="text-align:center;font-size:22px;color:var(--pur);margin:6px 0 12px">أوراد الحديث</h1>
-    <div class="awempty"><b>لسه فاضي</b><p>مفيش أي ورد حديث اتحط هنا، ومفيش أي حاجة مكتوبة من عندي. أول ما تحددي أوراد الحديث هتظهر هنا لوحدها، والجدول الكامل بتاعها هيفتح من القائمة الجانبية.</p></div>
+    <h1 style="text-align:center;font-size:22px;color:var(--pur);margin:4px 0 10px">أوراد الحديث</h1>
+    <div id="hdTabs"><button type="button" class="on" data-k="new">جديد</button><button type="button" data-k="rev">مراجعة</button></div>
+    <div id="hdBar"><button type="button" id="hdAll">▶ شغّل الكل</button><span id="hdCnt">٠ من ٠</span></div>
+    <p class="sub" id="hdMsg" style="text-align:center;min-height:16px;margin:0 0 4px"></p>
+    <div id="hdList"></div>
   </div>
   <div class="awpg" id="awPgDhikr">
     <h1 style="text-align:center;font-size:22px;color:var(--pur);margin:6px 0 12px">أوراد الذكر</h1>
@@ -2291,6 +2313,7 @@ main{padding:10px 12px 90px}
 
 
 
+
 <div id="awSoon" hidden>
   <div class="awh-card">
     <h2 id="awSoonTitle">—</h2>
@@ -2321,6 +2344,80 @@ main{padding:10px 12px 90px}
   window.awGoPage=function(i){ tabs[i].click() };
   window.awPage=function(){ return idx() };
   setOn(idx());
+})();
+</script>
+<script>
+(function(){
+  var KEY='aw_hadith_done_v1', KIND='new', DATA=[];
+  var list=document.getElementById('hdList'), cnt=document.getElementById('hdCnt'), msg=document.getElementById('hdMsg');
+  if(!list) return;
+  function ar(n){ return String(n).replace(/[0-9]/g,function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d] }) }
+  function esc(t){ return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;') }
+  function doneSet(){ try{ var a=JSON.parse(localStorage.getItem(KEY)||'[]'); return Object.prototype.toString.call(a)==='[object Array]'?a:[] }catch(e){ return [] } }
+  function setDone(a){ try{ localStorage.setItem(KEY,JSON.stringify(a)) }catch(e){} }
+  function say(t){ if(!msg) return; msg.textContent=t; clearTimeout(say._t); say._t=setTimeout(function(){ msg.textContent='' },4500) }
+  var AU=null;
+  function playIt(it){
+    if(it && it.audio){ try{ if(AU){ AU.pause() } AU=new Audio(it.audio); AU.play(); return }catch(e){} }
+    say('الصوت لسه مش متسجل للحديث ده — أول ما يبقى فيه تسجيل هيتشغل من هنا.');
+  }
+  function render(){
+    var items=DATA.filter(function(h){ return (h.kind||'new')===KIND });
+    var done=doneSet();
+    var c=items.filter(function(h){ return done.indexOf(h.id)>=0 }).length;
+    if(cnt) cnt.textContent=ar(c)+' من '+ar(items.length);
+    if(!items.length){
+      list.innerHTML='<div class="awempty"><b>لسه فاضي</b><p>مفيش أي حديث هنا لسه. الأحاديث بتيجي منك بالكلام وأنا بحطها هنا، ومفيش أي حاجة مكتوبة من عندي.</p></div>';
+      return;
+    }
+    list.innerHTML=items.map(function(h,i){
+      var on=done.indexOf(h.id)>=0;
+      return '<div class="hdc'+(on?' dn':'')+'">'
+        +'<div class="hdch"><div class="hdnum">'+ar(i+1)+'</div><div class="hdhn">'+esc(h.title||('حديث '+ar(i+1)))+'</div></div>'
+        +(h.text?'<p class="hdtx">'+esc(h.text)+'</p>':'')
+        +(h.mean?'<div class="hdmean"><b>معاني الكلمات:</b> '+esc(h.mean)+'</div>':'')
+        +(h.expl?'<p class="hdex">'+esc(h.expl)+'</p>':'')
+        +'<div class="hdacts"><button type="button" class="hdplay" data-act="play" data-id="'+esc(h.id)+'">▶</button>'
+        +'<button type="button" class="hdok'+(on?' on':'')+'" data-act="done" data-id="'+esc(h.id)+'">✓</button></div></div>';
+    }).join('');
+  }
+  list.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('[data-act]'):null; if(!b) return;
+    var act=b.getAttribute('data-act'), id=b.getAttribute('data-id'), i=-1;
+    for(var k=0;k<DATA.length;k++){ if(DATA[k].id===id){ i=k; break } }
+    if(act==='play'){ playIt(i>=0?DATA[i]:null); return }
+    if(act==='done'){
+      var d=doneSet(), p=d.indexOf(id);
+      if(p>=0){ d.splice(p,1) } else { d.push(id) }
+      setDone(d); render(); return;
+    }
+  });
+  [].forEach.call(document.querySelectorAll('#hdTabs button'),function(b){
+    b.onclick=function(){
+      KIND=b.getAttribute('data-k');
+      [].forEach.call(document.querySelectorAll('#hdTabs button'),function(x){ x.classList.toggle('on',x===b) });
+      render();
+    };
+  });
+  document.getElementById('hdAll').onclick=function(){
+    var items=DATA.filter(function(h){ return (h.kind||'new')===KIND });
+    if(!items.length){ say('مفيش أحاديث في القسم ده لسه.'); return }
+    var withAudio=items.filter(function(h){ return h.audio });
+    if(!withAudio.length){ say('الصوت لسه مش متسجل — أول ما يبقى فيه تسجيل هيتشغل من هنا.'); return }
+    playIt(withAudio[0]);
+  };
+  function loadData(){
+    var b=(document.querySelector('meta[name="build"]')||{}).content||'';
+    try{
+      fetch('hadith.json?b='+encodeURIComponent(b),{cache:'no-store'})
+        .then(function(r){ return r.json() })
+        .then(function(j){ DATA=(j&&j.items)||[]; render() })
+        .catch(function(){ DATA=[]; render() });
+    }catch(e){ render() }
+  }
+  var sh=document.getElementById('awSecHadith');
+  if(sh) sh.onclick=function(){ try{ closeWeeks() }catch(e){} try{ awGoPage(1) }catch(e){} };
+  render(); loadData();
 })();
 </script>
 </body>
