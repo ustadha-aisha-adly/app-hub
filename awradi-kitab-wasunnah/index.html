@@ -15,7 +15,7 @@ if(!A.getItem('hizbLang'))A.setItem('hizbLang','ar');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6c93a">
-<meta name="build" content="b18">
+<meta name="build" content="b19">
 <link rel="manifest" href="manifest.webmanifest">
 <title>اورادي من الكتاب والسنة</title>
 <style>
@@ -751,7 +751,12 @@ function smRepGet(){ try{ var v=localStorage.getItem('rep.samaa'); var n=v?+v:1;
 function smRepSet(n){ try{ localStorage.setItem('rep.samaa',String(n)) }catch(e){} }
 function smKeyOf(){ return SMPGS?SMPGS.join(','):'' }
 function smPlaying(){ try{ return !!(SMPGS && window.SMSRC===smKeyOf() && window.playing && window.audio && !window.audio.paused) }catch(e){ return false } }
-function smSync(){ var b=document.querySelector('#smcard .aud'); if(b) b.textContent = smPlaying()?'⏸':'▶' }
+function smSync(){
+  var on=smPlaying(), c=document.getElementById('smcard');
+  if(c) c.classList.toggle('on',on);
+  var b=document.querySelector('#smcard .aud'); if(b) b.textContent=on?'⏸':'▶';
+  try{ if(window.AWTR) window.AWTR.place() }catch(e){}
+}
 function smRepLabel(v){ var n=String(v||'1').replace(/[٠-٩]/g,function(c){ return String(c.charCodeAt(0)-0x660) }); return n==='1'?'1 مرة':n+' مرات' }
 function partsRelabel(){
   document.querySelectorAll('#parts .pspd').forEach(function(b){ var v=b.textContent.replace(/[^0-9.×]/g,'')||'1×'; b.innerHTML='<small>سرعة</small><b>⏱ '+v+'</b>' });
@@ -2177,12 +2182,14 @@ main{padding:10px 12px 90px}
         var acts=card.querySelector('.pacts');
         var tb=trMake(true); tb.style.cssText='width:100%;max-width:100%;min-width:0;margin:0;box-sizing:border-box;justify-self:stretch;align-self:stretch;grid-column:1 / -1';
         var im0=card.querySelector('.pacts .img'); if(im0) im0.style.display='none';
+        var au0=card.querySelector('.pacts .aud'); if(au0) au0.style.display='none';
         if(acts){ acts.parentNode.insertBefore(tb, acts) } else { card.appendChild(tb) }
       }
     }
     trSync();
   }
 
+  window.AWTR={make:trMake,place:trPlace,sync:trSync};
   var pickEl=null;
   window.addEventListener('scroll',function(){ closePick() },{passive:true});
   window.addEventListener('resize',function(){ closePick() });
@@ -2520,12 +2527,31 @@ main{padding:10px 12px 90px}
   function hdRepSet(id,n){ try{ localStorage.setItem('rep.hd.'+id,String(n)) }catch(e){} }
   function hdSpd(){ try{ return (window.speed||1) }catch(e){ return 1 } }
   function hdIsPlaying(id){ try{ return !!(HDP===id && window.playing && window.audio && !window.audio.paused) }catch(e){ return false } }
-  function hdSyncBtns(){ [].forEach.call(document.querySelectorAll('#hdList [data-act="play"]'),function(b){ b.textContent = hdIsPlaying(b.getAttribute('data-id'))?'⏸':'▶' }) }
+  function hdSyncBtns(){
+    [].forEach.call(document.querySelectorAll('#hdList [data-act="play"]'),function(b){ b.textContent = hdIsPlaying(b.getAttribute('data-id'))?'⏸':'▶' });
+    try{ hdTr() }catch(e){}
+  }
+  function hdTr(){
+    if(!window.AWTR) return;
+    var cards=[].slice.call(document.querySelectorAll('#hdList .hdc'));
+    cards.forEach(function(c){ var o=c.querySelector('#trbar'); if(o) o.remove() });
+    if(!HDP || !hdIsPlaying(HDP)) return;
+    var card=null;
+    for(var i=0;i<cards.length;i++){ if(cards[i].querySelector('[data-act="play"][data-id="'+HDP+'"]')){ card=cards[i]; break } }
+    if(!card) return;
+    var bar=window.AWTR.make(false);
+    bar.style.cssText='width:100%;max-width:100%;min-width:0;margin:8px 0 0;box-sizing:border-box';
+    var acts=card.querySelector('.hdacts');
+    if(acts&&acts.parentNode){ acts.parentNode.insertBefore(bar,acts) } else { card.appendChild(bar) }
+    try{ window.AWTR.sync() }catch(e){}
+  }
   function hdStopSeq(){ HDSEQ=null; var b=document.getElementById('hdAll'); if(b) b.textContent='▶ شغّل الكل' }
   function hdPlay(it){
     if(!it||!it.audio){ say('الصوت لسه مش متسجل للحديث ده — أول ما يبقى فيه تسجيل هيتشغل من هنا.'); return }
     if(hdIsPlaying(it.id)){ try{ window.audio.pause() }catch(e){} return }
     try{ window.audio.pause() }catch(e){}
+    [].forEach.call(document.querySelectorAll('#parts .part'),function(c){ c.classList.remove('on') });
+    try{ if(window.AWTR) window.AWTR.place() }catch(e){}
     try{
       window.SMSRC=''; window.segs=[]; window.single=true; window.singleSrc=it.audio;
       window.verses=[{k:'hd',t:0}]; window.idx=0;
