@@ -15,7 +15,7 @@ if(!A.getItem('hizbLang'))A.setItem('hizbLang','ar');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6c93a">
-<meta name="build" content="b22">
+<meta name="build" content="b23">
 <link rel="manifest" href="manifest.webmanifest">
 <title>اورادي من الكتاب والسنة</title>
 <style>
@@ -659,7 +659,7 @@ function loadSeg(play){
 audio.addEventListener('ended',function(){
   if(single && segs.length && segIdx+1<segs.length && idx+1>=verses.length){ segIdx++; chainOn(); loadSeg(true); return }
   if(repLeft>1){ repLeft--; chainOn(); playVerse(idx); return }
-  if(idx+1<verses.length){ repLeft=rep; chainOn(); playVerse(idx+1); return }
+  if(idx+1<verses.length){ repLeft=(window.SMSRC?(+window.SMREPV||1):rep); chainOn(); playVerse(idx+1); return }
   if(cyclesLeft>1){ cyclesLeft--; repLeft=rep; chainOn(); if(single&&segs.length>1){ segIdx=0; loadSeg(true); return } playVerse(0); return }
   if(seqOn && seqNext()){ chainOn(); return }
   playing=false; seqOn=false; syncBtn(); stopTick(); updateTimes();
@@ -930,7 +930,9 @@ var seekEl=document.getElementById('seek'), seekTxt=document.getElementById('see
 function updSeek(){
   var d=audio.duration||0, c=audio.currentTime||0;
   seekEl.value = d?Math.round(c/d*1000):0;
-  seekTxt.textContent = mmss(c)+' / '+mmss(d);
+  var _t=mmss(c)+' / '+mmss(d);
+  try{ if(window.SMSRC && verses && verses.length>1){ _t+=' · آية '+ar(idx+1)+'/'+ar(verses.length) } }catch(e){}
+  seekTxt.textContent = _t;
 }
 seekEl.oninput=function(){ var d=audio.duration||0; if(d){ seeking=true; audio.currentTime=(+this.value/1000)*d; updSeek() } };
 seekEl.onchange=function(){ seeking=false };
@@ -2402,13 +2404,14 @@ main{padding:10px 12px 90px}
         PVC[pg]=out; try{ LS.setItem(k, JSON.stringify(out)) }catch(e){}; return out;
       });
   }
-  function playPages(pgs,cycles){
+  function playPages(pgs,repN){
     Promise.all(pgs.map(pageVerses)).then(function(a){
       var vs=[]; a.forEach(function(list){ (list||[]).forEach(function(x){ vs.push(x) }) });
       if(!vs.length) throw 0;
       window.audio.pause();
+      var _rp=+repN||1; if(_rp<1) _rp=1;
       window.verses=vs; window.single=false; window.singleSrc=''; window.segs=[];
-      window.idx=0; window.repLeft=(window.rep||1); window.cyclesLeft=(cycles||1); window.seqOn=false;
+      window.SMREPV=_rp; window.idx=0; window.repLeft=_rp; window.cyclesLeft=1; window.seqOn=false;
       window.SMSRC=(pgs||[]).join(','); window.NPLABEL='السماع · صفحة '+(pgs||[]).join('–');
       try{ mediaMeta(window.NPLABEL); wlOn() }catch(e){}
       try{ var _tb1=document.getElementById('tbTitle'); if(_tb1) _tb1.textContent=window.NPLABEL }catch(e){}
@@ -2425,18 +2428,53 @@ main{padding:10px 12px 90px}
     var ic=document.getElementById('imgClose'); if(ic) ic.hidden=true;
     var bk=document.getElementById('back'); if(bk) bk.textContent='✕ إغلاق';
   }
+  var _fpg=0;
+  function markChips(pg){
+    var b=document.getElementById('smchips'); if(!b) return;
+    [].forEach.call(b.children,function(c){
+      var on=c.getAttribute('data-chip')===String(pg);
+      c.style.background=on?'#5a2b8c':'#fff'; c.style.color=on?'#fff':'#5a2b8c';
+    });
+  }
   function showPages(list){
     var ov=document.getElementById('imgov'); if(!ov) return;
-    ov.innerHTML='';
+    ov.innerHTML=''; _fpg=0;
+    var bar=document.createElement('div'); bar.id='smchips';
+    bar.style.cssText='display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:0 0 10px';
+    (list||[]).forEach(function(pg){
+      var ch=document.createElement('button'); ch.type='button'; ch.setAttribute('data-chip',String(pg));
+      ch.textContent='صفحة '+ar(pg);
+      ch.style.cssText='font:900 12px/1 inherit;border:1px solid #d9c9ee;background:#fff;color:#5a2b8c;border-radius:999px;padding:7px 14px';
+      ch.onclick=function(){ var im=ov.querySelector('img[data-p="'+pg+'"]'); if(im){ try{ im.scrollIntoView({block:'start',behavior:'smooth'}) }catch(e){} } markChips(pg) };
+      bar.appendChild(ch);
+    });
+    ov.appendChild(bar);
     (list||[]).forEach(function(pg){
       var cap=document.createElement('div');
       cap.style.cssText='text-align:center;font-weight:900;color:#5a2b8c;font-size:13px;margin:4px 0 6px';
-      cap.textContent='صفحة '+pg; ov.appendChild(cap);
-      var im=document.createElement('img'); im.setAttribute('data-p',String(pg)); im.alt='صفحة '+pg; im.src=window.imgUrl(pg); ov.appendChild(im);
+      cap.textContent='صفحة '+ar(pg); ov.appendChild(cap);
+      var im=document.createElement('img'); im.setAttribute('data-p',String(pg)); im.alt='صفحة '+ar(pg); im.src=window.imgUrl(pg);
+      im.onerror=function(){ var el=this; if(el.dataset.retry){ var d=document.createElement('div'); d.style.cssText='text-align:center;font-weight:900;color:#b3261e;font-size:13px;padding:20px 8px'; d.textContent='صفحة '+ar(pg)+' مش بتحمّل — اتأكدي من النت'; if(el.parentNode) el.parentNode.replaceChild(d,el); return } el.dataset.retry='1'; setTimeout(function(){ el.src=window.imgUrl(pg)+'?r='+Date.now() },700) };
+      ov.appendChild(im);
     });
+    if(list&&list.length) markChips(list[0]);
     ov.classList.add('open'); document.body.classList.add('imgopen');
     var ic=document.getElementById('imgClose'); if(ic) ic.hidden=true;
     var bk=document.getElementById('back'); if(bk) bk.textContent='✕ إغلاق';
+  }
+  try{ window.audio.addEventListener('timeupdate',function(){
+    try{
+      var ov=document.getElementById('imgov'); if(!ov||!ov.classList.contains('open')) return;
+      var v=window.verses&&window.verses[window.idx]; if(!v||!v.p) return;
+      if(+v.p===_fpg) return; _fpg=+v.p;
+      var im=ov.querySelector('img[data-p="'+v.p+'"]'); if(im){ try{ im.scrollIntoView({block:'start',behavior:'smooth'}) }catch(e){} }
+      markChips(v.p);
+    }catch(e){}
+  }) }catch(e){}
+
+  function openImgAttr(v){
+    var l=String(v||'').split(',').map(Number).filter(function(n){ return n>0 });
+    if(l.length>1) showPages(l); else if(l.length) showPage(l[0]);
   }
 
   /* ---- الجدول ---- */
@@ -2457,7 +2495,7 @@ main{padding:10px 12px 90px}
         var dn=isDone(pgs[0]);
         last='<td data-sm="'+dk+'"><span class="smpg">\u2066'+pgs[0]+'–'+pgs[1]+'\u2067</span>'
           +'<div class="smbtns"><button type="button" data-play="'+pgs.join(',')+'" title="تشغيل">▶</button>'
-          +'<button type="button" data-img="'+pgs[0]+'" title="الصفحة">📖</button>'
+          +'<button type="button" data-img="'+pgs.join(',')+'" title="الصفحتين">📖</button>'
           +'<button type="button" data-done="'+pgs[0]+'" class="'+(dn?'ok':'')+'" title="تم">✓</button></div></td>';
       } else { last='<td>—</td>' }
       html+='<tr'+(i===ti?' class="smtoday"':'')+'><td class="smday">'+(DAYAR[dk]||dk)+'</td><td>'+cell(dd.hifz)+'</td><td>'+cell(dd.qareeb)+'</td><td>'+cell(dd.baaeed)+'</td>'+last+'</tr>';
@@ -2465,7 +2503,7 @@ main{padding:10px 12px 90px}
     html+='</tbody></table>';
     w.innerHTML=html;
     w.querySelectorAll('[data-play]').forEach(function(b){ b.onclick=function(){ playPages(b.getAttribute('data-play').split(',').map(Number)) } });
-    w.querySelectorAll('[data-img]').forEach(function(b){ b.onclick=function(){ showPage(+b.getAttribute('data-img')) } });
+    w.querySelectorAll('[data-img]').forEach(function(b){ b.onclick=function(){ openImgAttr(b.getAttribute('data-img')) } });
     w.querySelectorAll('[data-done]').forEach(function(b){ b.onclick=function(){ var p=b.getAttribute('data-done'); toggleDone(p); b.classList.toggle('ok', isDone(p)) } });
   }
 
@@ -2507,7 +2545,7 @@ main{padding:10px 12px 90px}
   /* ---- عمود السماع في جدول الأسبوع الرئيسي (نفس الجدول + عمود واحد) ---- */
   function smBind(root){
     root.querySelectorAll('[data-play]').forEach(function(b){ b.onclick=function(ev){ ev.stopPropagation(); playPages(b.getAttribute('data-play').split(',').map(Number)) } });
-    root.querySelectorAll('[data-img]').forEach(function(b){ b.onclick=function(ev){ ev.stopPropagation(); showPage(+b.getAttribute('data-img')) } });
+    root.querySelectorAll('[data-img]').forEach(function(b){ b.onclick=function(ev){ ev.stopPropagation(); openImgAttr(b.getAttribute('data-img')) } });
     root.querySelectorAll('[data-done]').forEach(function(b){ b.onclick=function(ev){ ev.stopPropagation(); var p=b.getAttribute('data-done'); toggleDone(p); b.classList.toggle('ok', isDone(p)) } });
   }
   function smCol(){
@@ -2521,7 +2559,7 @@ main{padding:10px 12px 90px}
       var dk=DAYKEYS[i]; var td=document.createElement('td'); td.className='smc';
       var pgs=dk?pagesForWeekDay(wk,dk):null;
       if(pgs){ var dn=isDone(pgs[0]);
-        td.innerHTML='<span class="smpg">\u2066'+pgs[0]+'–'+pgs[1]+'\u2067</span><div class="smbtns"><button type="button" data-play="'+pgs.join(',')+'">▶</button><button type="button" data-img="'+pgs[0]+'">📖</button><button type="button" data-done="'+pgs[0]+'" class="'+(dn?'ok':'')+'">✓</button></div>';
+        td.innerHTML='<span class="smpg">\u2066'+pgs[0]+'–'+pgs[1]+'\u2067</span><div class="smbtns"><button type="button" data-play="'+pgs.join(',')+'">▶</button><button type="button" data-img="'+pgs.join(',')+'">📖</button><button type="button" data-done="'+pgs[0]+'" class="'+(dn?'ok':'')+'">✓</button></div>';
       } else { td.textContent='—' }
       tr.appendChild(td);
     }
