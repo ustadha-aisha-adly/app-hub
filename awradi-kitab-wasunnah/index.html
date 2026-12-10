@@ -15,7 +15,7 @@ if(!A.getItem('hizbLang'))A.setItem('hizbLang','ar');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6c93a">
-<meta name="build" content="b21">
+<meta name="build" content="b22">
 <link rel="manifest" href="manifest.webmanifest">
 <title>اورادي من الكتاب والسنة</title>
 <style>
@@ -695,11 +695,35 @@ audio.addEventListener('waiting',function(){ freeze(); stopTick() });
 audio.addEventListener('stalled',function(){ freeze(); stopTick() });
 window.addEventListener('pagehide',function(){ freeze(); stopTick() });
 document.addEventListener('visibilitychange',function(){
-  if(document.hidden){ freeze(); stopTick() }
-  else if(playing && tmKey && left>0){ tickStart() }
+  if(document.hidden){ freeze(); stopTick(); return }
+  if(playing && tmKey && left>0){ tickStart() }
+  try{ if(playing && audio && audio.paused && !audio.ended){ audio.play().catch(function(){}); wlOn() } }catch(e){}
 });
+/* ---- جلسة وسائط + منع قفل الشاشة وقت التشغيل ---- */
+var wl=null;
+function wlOn(){ try{ if('wakeLock' in navigator && !wl){ navigator.wakeLock.request('screen').then(function(w){ wl=w; w.addEventListener('release',function(){ wl=null }) }).catch(function(){}) } }catch(e){} }
+function wlOff(){ try{ if(wl){ wl.release(); wl=null } }catch(e){} }
+function mediaMeta(t){
+  try{
+    if(!('mediaSession' in navigator)) return;
+    if(window.MediaMetadata){ navigator.mediaSession.metadata=new MediaMetadata({title:(t||'اورادي من الكتاب والسنة'),artist:'الشيخ محمود خليل الحصري',album:'اورادي من الكتاب والسنة'}) }
+    navigator.mediaSession.playbackState = playing?'playing':'paused';
+  }catch(e){}
+}
+try{
+  if('mediaSession' in navigator){
+    navigator.mediaSession.setActionHandler('play',function(){ try{ if(!playing){ var b=document.getElementById('play'); if(b) b.click() } }catch(e){} });
+    navigator.mediaSession.setActionHandler('pause',function(){ try{ if(playing){ var b=document.getElementById('play'); if(b) b.click() } }catch(e){} });
+    navigator.mediaSession.setActionHandler('nexttrack',function(){ try{ var n=document.getElementById('next'); if(n) n.click() }catch(e){} });
+    navigator.mediaSession.setActionHandler('previoustrack',function(){ try{ var pv=document.getElementById('prev'); if(pv) pv.click() }catch(e){} });
+  }
+}catch(e){}
 
-function syncBtn(){ document.getElementById('play').textContent = playing?'⏸ إيقاف':'▶ تشغيل' }
+function syncBtn(){
+  document.getElementById('play').textContent = playing?'⏸ إيقاف':'▶ تشغيل';
+  try{ if('mediaSession' in navigator) navigator.mediaSession.playbackState = playing?'playing':'paused' }catch(e){}
+  try{ if(playing){ wlOn(); mediaMeta(window.NPLABEL) } else { wlOff() } }catch(e){}
+}
 
 function startPart(i,playNow){
   cur=i; var p=parts[i];
@@ -2386,6 +2410,7 @@ main{padding:10px 12px 90px}
       window.verses=vs; window.single=false; window.singleSrc=''; window.segs=[];
       window.idx=0; window.repLeft=(window.rep||1); window.cyclesLeft=(cycles||1); window.seqOn=false;
       window.SMSRC=(pgs||[]).join(','); window.NPLABEL='السماع · صفحة '+(pgs||[]).join('–');
+      try{ mediaMeta(window.NPLABEL); wlOn() }catch(e){}
       try{ var _tb1=document.getElementById('tbTitle'); if(_tb1) _tb1.textContent=window.NPLABEL }catch(e){}
       window.playing=true; try{ window.syncBtn() }catch(e){}
       window.playVerse(0);
