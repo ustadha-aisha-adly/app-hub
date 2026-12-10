@@ -15,7 +15,7 @@ if(!A.getItem('hizbLang'))A.setItem('hizbLang','ar');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6c93a">
-<meta name="build" content="b36">
+<meta name="build" content="b37">
 <link rel="manifest" href="manifest.webmanifest">
 <title>اورادي من الكتاب والسنة</title>
 <style>
@@ -2854,16 +2854,23 @@ main{padding:10px 12px 90px}
     var b=q('hmStart'); if(b) b.textContent=D.endAt?'شغالة…':'▶ ابدئي الجلسة';
     var gs=el.querySelectorAll('.hmg'); for(var i=0;i<gs.length;i++){ gs[i].classList.toggle('on', +gs[i].getAttribute('data-t')===D.target) }
   }
-  function advance(){
-    if(D.half<2){ D.half++; D.endAt=Date.now()+1800000; D.left=1800; beep(2); try{ toast('خلصت النصف '+A(D.half)+' من ٣') }catch(e){} }
-    else { D.done++; D.half=0; D.endAt=null; D.left=1800; beep(3); try{ toast('خلصت جلسة ✓ — جلسات النهاردة '+A(D.done)) }catch(e){} }
+  function advanceAt(boundary){
+    if(D.half<2){ D.half++; D.endAt=boundary+1800000; D.left=1800; }
+    else { D.done++; D.half=0; D.endAt=null; D.left=1800; }
     save();
+  }
+  function catchUp(){
+    if(!D.endAt) return false;
+    var now=Date.now(), changed=false, n=0;
+    while(D.endAt && now>=D.endAt){ advanceAt(D.endAt); changed=true; n++; if(n>12) break }
+    if(changed){ beep(D.half?2:3); try{ toast(D.half?('خلصت النصف '+A(D.half)+' من ٣'):('خلصت جلسة ✓ — جلسات النهاردة '+A(D.done))) }catch(e){} paint() }
+    return changed;
   }
   function run(){
     if(tick) return;
     tick=setInterval(function(){
       if(!D.endAt) return;
-      if(Date.now()>=D.endAt) advance();
+      catchUp();
       paint();
     },500);
   }
@@ -2873,7 +2880,8 @@ main{padding:10px 12px 90px}
     var st=q('hmStart'); if(st) st.onclick=function(){ if(D.endAt){ return } D.endAt=Date.now()+Math.max(1,D.left)*1000; save(); paint(); run() };
     var sp=q('hmStop'); if(sp) sp.onclick=function(){ if(D.endAt){ D.left=Math.max(0,(D.endAt-Date.now())/1000); D.endAt=null; save(); paint() } };
     var rs=q('hmReset'); if(rs) rs.onclick=function(){ D.done=0; D.half=0; D.left=1800; D.endAt=null; save(); paint() };
-    document.addEventListener('visibilitychange',function(){ if(!document.hidden && D.endAt && Date.now()>=D.endAt){ advance(); paint() } });
+    document.addEventListener('visibilitychange',function(){ if(!document.hidden){ catchUp(); paint() } });
+    window.addEventListener('focus',function(){ catchUp(); paint() });
   }
   function isThu(){ try{ return (location.hash||'').replace('#','')==='thu' }catch(e){ return false } }
   function syncVis(){ try{ if(isThu()){ mount(); var p1=document.getElementById('hmPanel'); if(p1) p1.style.display='' } else { var ps=document.querySelectorAll('#hmPanel'); for(var i=0;i<ps.length;i++){ ps[i].style.display='none' } } }catch(e){} }
@@ -2885,7 +2893,7 @@ main{padding:10px 12px 90px}
       var old=document.getElementById('hmPanel'); if(old){ el=old; paint(); return }
       var t=document.createElement('div'); t.innerHTML=HTML; el=t.firstChild;
       box.insertBefore(el, box.firstChild);
-      bind(); paint(); run();
+      bind(); paint(); run(); catchUp(); paint();
     }catch(e){}
   }
   load();
