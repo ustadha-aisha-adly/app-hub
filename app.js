@@ -104,7 +104,7 @@
             '</section>' +
             '<h2 class="hub-label">تطبيقاتك</h2>' +
             '<ul class="hub-list">' + apps.map(function (app, i) { return rowHTML(app, String(i), openKey); }).join('') + '</ul>' +
-            '<footer class="hub-footer">اللينكات الجاهزة فتحت النهاردة، الجمعة ٤ ديسمبر ٢٠٢٦. اللي عليه «قريب» لسه ما اتنشرش.</footer>';
+            '<footer class="hub-footer">آخر تحديث: الخميس ١٠ ديسمبر ٢٠٢٦ · نسخة 20261210 — لو مش شايفة آخر تطبيق، اقفلي الصفحة وافتحيها تاني.</footer>';
 
         Array.prototype.forEach.call(root.querySelectorAll('[data-copy]'), function (el) {
             el.addEventListener('click', function (ev) {
