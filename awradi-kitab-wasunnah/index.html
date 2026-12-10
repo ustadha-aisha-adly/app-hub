@@ -15,7 +15,7 @@ if(!A.getItem('hizbLang'))A.setItem('hizbLang','ar');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6c93a">
-<meta name="build" content="b11">
+<meta name="build" content="b12">
 <link rel="manifest" href="manifest.webmanifest">
 <title>اورادي من الكتاب والسنة</title>
 <style>
@@ -783,7 +783,7 @@ function renderSamaa(){
     +'<button type="button" class="prpt" title="التكرار"><small>تكرار</small><b>🔁 ×'+smNum(SMREP)+'</b></button>'
     +'</div>';
   d.querySelector('.aud').onclick=function(){ samaPlay() };
-  d.querySelector('.img').onclick=function(){ try{ window.AWSM.showPage(pgs[0]) }catch(e){} };
+  d.querySelector('.img').onclick=function(){ try{ (window.AWSM.showPages||window.AWSM.showPage)(pgs.slice()) }catch(e){} };
   d.querySelector('.pspd').onclick=function(){
     var i=SMSPD_LIST.indexOf(SMSPD); SMSPD=SMSPD_LIST[(i+1)%SMSPD_LIST.length];
     try{ window.speed=SMSPD; audio.playbackRate=SMSPD }catch(e){}
@@ -2302,6 +2302,19 @@ main{padding:10px 12px 90px}
     var ic=document.getElementById('imgClose'); if(ic) ic.hidden=true;
     var bk=document.getElementById('back'); if(bk) bk.textContent='✕ إغلاق';
   }
+  function showPages(list){
+    var ov=document.getElementById('imgov'); if(!ov) return;
+    ov.innerHTML='';
+    (list||[]).forEach(function(pg){
+      var cap=document.createElement('div');
+      cap.style.cssText='text-align:center;font-weight:900;color:#5a2b8c;font-size:13px;margin:4px 0 6px';
+      cap.textContent='صفحة '+pg; ov.appendChild(cap);
+      var im=document.createElement('img'); im.setAttribute('data-p',String(pg)); im.alt='صفحة '+pg; im.src=window.imgUrl(pg); ov.appendChild(im);
+    });
+    ov.classList.add('open'); document.body.classList.add('imgopen');
+    var ic=document.getElementById('imgClose'); if(ic) ic.hidden=true;
+    var bk=document.getElementById('back'); if(bk) bk.textContent='✕ إغلاق';
+  }
 
   /* ---- الجدول ---- */
   function render(){
@@ -2395,7 +2408,7 @@ main{padding:10px 12px 90px}
   setTimeout(function(){ try{ render() }catch(e){} },3200);
   var _rw=window.renderWeek;
   if(typeof _rw==='function'){ window.renderWeek=function(){ var r=_rw.apply(this,arguments); try{ smCol() }catch(e){} return r } }
-  window.AWSM={pagesFor:pagesFor, pagesForWeekDay:pagesForWeekDay, playPages:playPages, showPage:showPage, isDone:isDone, toggleDone:toggleDone};
+  window.AWSM={pagesFor:pagesFor, pagesForWeekDay:pagesForWeekDay, playPages:playPages, showPage:showPage, showPages:showPages, isDone:isDone, toggleDone:toggleDone};
   setTimeout(smCol,900);
 
   if(isUnlocked()){ tabs.hidden=false; showTab(2) } else { lockUI() }
