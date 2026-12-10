@@ -15,7 +15,7 @@ if(!A.getItem('hizbLang'))A.setItem('hizbLang','ar');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6c93a">
-<meta name="build" content="b15">
+<meta name="build" content="b16">
 <link rel="manifest" href="manifest.webmanifest">
 <title>اورادي من الكتاب والسنة</title>
 <style>
@@ -752,6 +752,11 @@ function smRepSet(n){ try{ localStorage.setItem('rep.samaa',String(n)) }catch(e)
 function smKeyOf(){ return SMPGS?SMPGS.join(','):'' }
 function smPlaying(){ try{ return !!(SMPGS && window.SMSRC===smKeyOf() && window.playing && window.audio && !window.audio.paused) }catch(e){ return false } }
 function smSync(){ var b=document.querySelector('#smcard .aud'); if(b) b.textContent = smPlaying()?'⏸':'▶' }
+function smRepLabel(v){ var n=String(v||'1').replace(/[٠-٩]/g,function(c){ return String(c.charCodeAt(0)-0x660) }); return n==='1'?'1 مرة':n+' مرات' }
+function partsRelabel(){
+  document.querySelectorAll('#parts .pspd').forEach(function(b){ var v=b.textContent.replace(/[^0-9.×]/g,'')||'1×'; b.innerHTML='<small>سرعة</small><b>⏱ '+v+'</b>' });
+  document.querySelectorAll('#parts .prpt').forEach(function(b){ var m=b.textContent.match(/[0-9٠-٩]+/); b.innerHTML='<small>تكرار</small><b>🔁 '+smRepLabel(m?m[0]:'1')+'</b>' });
+}
 function samaPlay(){
   if(!SMPGS || !window.AWSM) return;
   if(smPlaying()){ try{ window.audio.pause() }catch(e){} return }
@@ -827,11 +832,11 @@ function renderSamaa(){
 (function(){
   var rp=window.renderParts;
   if(typeof rp==='function'){
-    window.renderParts=function(){ var r=rp.apply(this,arguments); try{ renderSamaa() }catch(e){} return r };
+    window.renderParts=function(){ var r=rp.apply(this,arguments); try{ renderSamaa() }catch(e){} try{ partsRelabel() }catch(e){} return r };
   }
   var sd=window.showDay;
   if(typeof sd==='function'){
-    window.showDay=function(){ var r=sd.apply(this,arguments); try{ renderSamaa() }catch(e){} return r };
+    window.showDay=function(){ var r=sd.apply(this,arguments); try{ renderSamaa() }catch(e){} try{ partsRelabel() }catch(e){} return r };
   }
   var spt=window.startPart;
   if(typeof spt==='function'){
