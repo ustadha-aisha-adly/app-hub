@@ -15,7 +15,7 @@ if(!A.getItem('hizbLang'))A.setItem('hizbLang','ar');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6c93a">
-<meta name="build" content="b20">
+<meta name="build" content="b21">
 <link rel="manifest" href="manifest.webmanifest">
 <title>اورادي من الكتاب والسنة</title>
 <style>
@@ -606,15 +606,44 @@ function playVerse(i){
   var vv=verses[idx], vk=(vv&&vv.k)?vv.k:vv;
   fellBack=false;
   var remote=evUrl(vk);
+  var pf=PP[remote];
+  if(pf && pf.src){
+    if(audio.dataset.blob){ try{ URL.revokeObjectURL(audio.dataset.blob) }catch(e){} }
+    audio.dataset.blob='';
+    try{ if(audio.src!==pf.src) audio.src=pf.src }catch(e){}
+    audio.playbackRate=speed;
+    var q0=audio.play();
+    if(q0&&q0.catch){ q0.catch(function(){ softStart(remote) }) }
+    prefetchV(verses[idx+1]); prefetchV(verses[idx+2]);
+    return;
+  }
   cachedUrl(remote).then(function(src){
     if(audio.dataset.blob){ try{ URL.revokeObjectURL(audio.dataset.blob) }catch(e){} }
     audio.dataset.blob = (src===remote) ? '' : src;
     audio.src=src; audio.playbackRate=speed;
     var pr=audio.play();
-    if(pr&&pr.catch) pr.catch(function(){ playing=false; syncBtn() });
+    if(pr&&pr.catch) pr.catch(function(){ softStart(remote) });
     prefetchV(verses[idx+1]); prefetchV(verses[idx+2]);
   });
 }
+function softStart(remote){
+  cachedUrl(remote).then(function(src){
+    if(audio.dataset.blob){ try{ URL.revokeObjectURL(audio.dataset.blob) }catch(e){} }
+    audio.dataset.blob=(src===remote)?'':src;
+    audio.src=src; audio.playbackRate=speed;
+    var pr=audio.play();
+    if(pr&&pr.catch) pr.catch(function(){ playing=false; syncBtn(); try{ toast('الصوت وقف — دوسي تشغيل تاني') }catch(e){} });
+    prefetchV(verses[idx+1]); prefetchV(verses[idx+2]);
+  }).catch(function(){ playing=false; syncBtn(); try{ toast('الصوت وقف — دوسي تشغيل تاني') }catch(e){} });
+}
+setInterval(function(){
+  try{
+    if(!playing || !verses || !verses.length) return;
+    if(!audio || audio.ended) return;
+    if(!audio.paused) return;
+    audio.play().catch(function(){});
+  }catch(e){}
+},1500);
 var fellBack=false;
 audio.addEventListener('error',function(){
   if(!verses.length) return;
