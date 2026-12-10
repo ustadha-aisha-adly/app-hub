@@ -15,7 +15,7 @@ if(!A.getItem('hizbLang'))A.setItem('hizbLang','ar');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6c93a">
-<meta name="build" content="b6">
+<meta name="build" content="b7">
 <link rel="manifest" href="manifest.webmanifest">
 <title>اورادي من الكتاب والسنة</title>
 <style>
@@ -261,6 +261,15 @@ body.hasupd{padding-bottom:96px}
 .awsec{display:flex;align-items:center;gap:10px;width:100%;text-align:right;background:#fff;border:2px solid var(--pink);border-radius:14px;padding:10px 12px;font-family:inherit;font-weight:900;font-size:15px;color:var(--pur)}
 .awsec.soon{background:#fbf7fd;border-style:dashed;border-color:#d9c7ea;color:#7a5b96}
 .awsec small{margin-right:auto;font-size:11.5px;font-weight:800;color:#9a8fb0}
+#awTabs{display:flex;gap:6px;justify-content:center;margin:2px 0 8px}
+#awTabs button{flex:1;padding:8px 4px;border-radius:999px;border:2px solid var(--pink);background:#fff;color:var(--pur);font-family:inherit;font-weight:900;font-size:12.5px}
+#awTabs button.on{background:var(--pur);color:#fff;border-color:var(--pur)}
+#awPager{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none;gap:0}
+#awPager::-webkit-scrollbar{display:none}
+.awpg{flex:0 0 100%;min-width:100%;max-width:100%;scroll-snap-align:start;padding-bottom:4px}
+.awempty{background:#fff;border:2px dashed var(--pink);border-radius:18px;padding:24px 16px;text-align:center;color:var(--pur)}
+.awempty b{display:block;font-size:17px;margin-bottom:8px}
+.awempty p{margin:0;color:var(--mute);font-size:13px;line-height:1.8}
 #awSoon{position:fixed;inset:0;z-index:300;background:linear-gradient(180deg,#fff7fb,#fdeef6);display:flex;align-items:center;justify-content:center;padding:18px}
 #awSoon[hidden]{display:none !important}
 .awh-card{width:100%;max-width:480px;text-align:center;font-family:inherit}
@@ -312,6 +321,9 @@ body.hasupd{padding-bottom:96px}
     <button class="ibtn" id="instBtn" type="button">تثبيت</button>
     <button class="ix" id="instX" type="button" aria-label="إخفاء">×</button>
   </div>
+  <div id="awTabs"><button type="button" class="on">أوراد القرآن</button><button type="button">أوراد الحديث</button><button type="button">أوراد الذكر</button></div>
+  <div id="awPager">
+  <div class="awpg" id="awPgQuran">
   <div class="daynav">
     <span id="dayCount">1/7</span>
     <button class="dbtn" id="backToday" type="button" hidden title="رجوع لورد اليوم" aria-label="رجوع لورد اليوم">↩</button>
@@ -344,6 +356,16 @@ body.hasupd{padding-bottom:96px}
 
   <p class="sub" id="cacheline" style="text-align:center;margin-top:10px"></p>
   <p class="sub" id="hits" style="text-align:center;margin-top:2px;font-size:12px;opacity:.7"></p>
+  </div>
+  <div class="awpg" id="awPgHadith">
+    <h1 style="text-align:center;font-size:22px;color:var(--pur);margin:6px 0 12px">أوراد الحديث</h1>
+    <div class="awempty"><b>لسه فاضي</b><p>مفيش أي ورد حديث اتحط هنا، ومفيش أي حاجة مكتوبة من عندي. أول ما تحددي أوراد الحديث هتظهر هنا لوحدها، والجدول الكامل بتاعها هيفتح من القائمة الجانبية.</p></div>
+  </div>
+  <div class="awpg" id="awPgDhikr">
+    <h1 style="text-align:center;font-size:22px;color:var(--pur);margin:6px 0 12px">أوراد الذكر</h1>
+    <div class="awempty"><b>لسه فاضي</b><p>مفيش أي ورد ذكر اتحط هنا، ومفيش أي حاجة مكتوبة من عندي. أول ما تحددي أوراد الذكر هتظهر هنا لوحدها، والجدول الكامل بتاعها هيفتح من القائمة الجانبية.</p></div>
+  </div>
+  </div>
 </main>
 
 <div id="dl"><div class="dlbox">
@@ -2280,10 +2302,25 @@ main{padding:10px 12px 90px}
 (function(){
   var soon=document.getElementById('awSoon'), st=document.getElementById('awSoonTitle');
   function openSoon(t){ st.textContent=t; soon.hidden=false }
-  document.getElementById('awSecQuran').onclick=function(){ try{ closeWeeks() }catch(e){} };
+  document.getElementById('awSecQuran').onclick=function(){ try{ MENUW=WEEK; useWeek(WEEK); drawWeeks(); openWeeks(); }catch(e){} };
   document.getElementById('awSecHadith').onclick=function(){ openSoon('أوراد الحديث') };
   document.getElementById('awSecDhikr').onclick=function(){ openSoon('أوراد الذكر') };
   document.getElementById('awSoonBack').onclick=function(){ soon.hidden=true };
+})();
+</script>
+<script>
+(function(){
+  var pager=document.getElementById('awPager');
+  var tabs=[].slice.call(document.querySelectorAll('#awTabs button'));
+  if(!pager||!tabs.length) return;
+  function w(){ return pager.clientWidth||1 }
+  function idx(){ return Math.min(tabs.length-1,Math.max(0,Math.round(Math.abs(pager.scrollLeft)/w()))) }
+  function setOn(i){ tabs.forEach(function(b,n){ b.classList.toggle('on',n===i) }) }
+  pager.addEventListener('scroll',function(){ setOn(idx()) },{passive:true});
+  tabs.forEach(function(b,i){ b.onclick=function(){ pager.scrollTo({left:-i*w(),behavior:'smooth'}) } });
+  window.awGoPage=function(i){ tabs[i].click() };
+  window.awPage=function(){ return idx() };
+  setOn(idx());
 })();
 </script>
 </body>
