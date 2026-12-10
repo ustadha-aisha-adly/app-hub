@@ -15,7 +15,7 @@ if(!A.getItem('hizbLang'))A.setItem('hizbLang','ar');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6c93a">
-<meta name="build" content="b16">
+<meta name="build" content="b17">
 <link rel="manifest" href="manifest.webmanifest">
 <title>اورادي من الكتاب والسنة</title>
 <style>
@@ -2353,6 +2353,7 @@ main{padding:10px 12px 90px}
       window.verses=vs; window.single=false; window.singleSrc=''; window.segs=[];
       window.idx=0; window.repLeft=(window.rep||1); window.cyclesLeft=(cycles||1); window.seqOn=false;
       window.SMSRC=(pgs||[]).join(','); window.NPLABEL='السماع · صفحة '+(pgs||[]).join('–');
+      try{ var _tb1=document.getElementById('tbTitle'); if(_tb1) _tb1.textContent=window.NPLABEL }catch(e){}
       window.playing=true; try{ window.syncBtn() }catch(e){}
       window.playVerse(0);
     }).catch(function(){ try{ window.toast('مش قادر أجيب الصفحة — اتأكدي من النت') }catch(e){} });
@@ -2535,6 +2536,7 @@ main{padding:10px 12px 90px}
       window.verses=[{k:'hd',t:0}]; window.idx=0;
       var r=hdRepGet(it.id); window.rep=r; window.repLeft=r; window.cyclesLeft=1; window.seqOn=false;
       window.NPLABEL=(it.title||'حديث');
+      try{ var _tb2=document.getElementById('tbTitle'); if(_tb2) _tb2.textContent=window.NPLABEL }catch(e){}
       window.audio.dataset.src='';
       window.playing=true; try{ window.syncBtn() }catch(e){}
       HDP=it.id; window.playVerse(0);
