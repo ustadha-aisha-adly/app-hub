@@ -15,7 +15,7 @@ if(!A.getItem('hizbLang'))A.setItem('hizbLang','ar');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6c93a">
-<meta name="build" content="b31">
+<meta name="build" content="b32">
 <link rel="manifest" href="manifest.webmanifest">
 <title>اورادي من الكتاب والسنة</title>
 <style>
@@ -2893,6 +2893,16 @@ main{padding:10px 12px 90px}
   var sd=window.showDay; if(typeof sd==='function'){ window.showDay=function(){ var r=sd.apply(this,arguments); try{ el=null; mount() }catch(e){} return r } }
   setTimeout(function(){ try{ mount() }catch(e){} },700);
   setTimeout(function(){ try{ mount() }catch(e){} },2000);
+  var lastK=null;
+  setInterval(function(){
+    try{
+      var k=(typeof CURK!=='undefined'?CURK:'');
+      if(k===lastK) return;
+      lastK=k;
+      if(k==='thu'){ mount(); if(el) el.style.display=''; }
+      else if(el){ el.style.display='none'; }
+    }catch(e){}
+  },700);
   window.HIMMA={state:function(){ return D },mount:mount};
 })();
 </script>
