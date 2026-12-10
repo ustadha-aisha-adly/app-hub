@@ -15,7 +15,7 @@ if(!A.getItem('hizbLang'))A.setItem('hizbLang','ar');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6c93a">
-<meta name="build" content="b12">
+<meta name="build" content="b13">
 <link rel="manifest" href="manifest.webmanifest">
 <title>اورادي من الكتاب والسنة</title>
 <style>
@@ -294,6 +294,9 @@ body.hasupd{padding-bottom:96px}
 .hdaudio button{flex:0 0 52px;min-height:42px;border-radius:11px;border:2px solid var(--teal);background:var(--teal);color:#fff;font-size:16px;font-weight:900;font-family:inherit}
 .hdaudio select{width:100%;min-height:42px;border-radius:11px;border:2px solid var(--pink);background:#fff;color:var(--pur);font-family:inherit;font-weight:900;font-size:12.5px;padding:0 6px}
 .hdaudio label{font-size:11px;font-weight:900;color:var(--mute);display:flex;flex-direction:column;gap:2px;flex:1}
+.hdaudio .pspd,.hdaudio .prpt{flex:1;min-height:42px;border-radius:11px;border:2px solid var(--pink);background:#fff;color:var(--pur);font-family:inherit;font-weight:900;font-size:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.hdaudio .pspd small,.hdaudio .prpt small{font-size:10px;font-weight:800;color:var(--mute)}
+#hdAllRep{min-height:44px;border-radius:14px;border:2px solid var(--pink);background:#fff;color:var(--pur);font-family:inherit;font-weight:900;font-size:13px;padding:0 6px}
 #hdTabs{display:flex;gap:8px;margin:0 0 10px}
 #hdTabs button{flex:1;padding:9px 6px;border-radius:999px;border:2px solid var(--pink);background:#fff;color:var(--pur);font-family:inherit;font-weight:900;font-size:14px}
 #hdTabs button.on{background:var(--pur);color:#fff;border-color:var(--pur)}
@@ -403,7 +406,7 @@ body.hasupd{padding-bottom:96px}
   <div class="awpg" id="awPgHadith">
     <h1 style="text-align:center;font-size:22px;color:var(--pur);margin:4px 0 10px">أوراد الحديث</h1>
     <div id="hdTabs"><button type="button" class="on" data-k="new">جديد</button><button type="button" data-k="rev">مراجعة</button></div>
-    <div id="hdBar"><button type="button" id="hdAll">▶ شغّل الكل</button><span id="hdCnt">٠ من ٠</span></div>
+    <div id="hdBar"><button type="button" id="hdAll">▶ شغّل الكل</button><select id="hdAllRep" aria-label="تكرار الكل"></select><span id="hdCnt">٠ من ٠</span></div>
     <p class="sub" id="hdMsg" style="text-align:center;min-height:16px;margin:0 0 4px"></p>
     <div id="hdList"></div>
   </div>
@@ -741,25 +744,28 @@ function renderParts(){
   });
 }
 
-/* ==== بطاقة السماع في صفحة اليوم ==== */
-var SMSPD_LIST=[0.75,1,1.25,1.5], SMSPD=1, SMREP=1, SMPGS=null;
+/* ==== بطاقة السماع في صفحة اليوم (نفس بلاير الراسخات) ==== */
+var SMREP=1, SMPGS=null;
 function smNum(n){ return String(n).replace(/[0-9]/g,function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d] }) }
+function smRepGet(){ try{ var v=localStorage.getItem('rep.samaa'); var n=v?+v:1; return (isNaN(n)||n<1)?1:n }catch(e){ return 1 } }
+function smRepSet(n){ try{ localStorage.setItem('rep.samaa',String(n)) }catch(e){} }
+function smKeyOf(){ return SMPGS?SMPGS.join(','):'' }
+function smPlaying(){ try{ return !!(SMPGS && window.SMSRC===smKeyOf() && window.playing && window.audio && !window.audio.paused) }catch(e){ return false } }
+function smSync(){ var b=document.querySelector('#smcard .aud'); if(b) b.textContent = smPlaying()?'⏸':'▶' }
 function samaPlay(){
   if(!SMPGS || !window.AWSM) return;
-  var left=SMREP||1, guard=0;
-  (function go(){
-    try{ window.AWSM.playPages(SMPGS.slice()) }catch(e){ return }
-    var seen=false;
-    var t=setInterval(function(){
-      guard++;
-      if(window.playing){ seen=true; return }
-      if(seen || guard>900){
-        clearInterval(t);
-        if(seen && left>1){ left--; go() }
-      }
-    },1000);
-  })();
+  if(smPlaying()){ try{ window.audio.pause() }catch(e){} return }
+  SMREP=smRepGet();
+  try{ window.AWSM.playPages(SMPGS.slice(), SMREP) }catch(e){}
 }
+function samaDone(){
+  try{ var p=SMPGS&&SMPGS[0]; if(p==null) return;
+    var d=localStorage.getItem('sm.done.'+p)==='1';
+    if(d){ localStorage.removeItem('sm.done.'+p) } else { localStorage.setItem('sm.done.'+p,'1') }
+  }catch(e){}
+  renderSamaa();
+}
+function samaDoneOn(){ try{ return !!(SMPGS && localStorage.getItem('sm.done.'+SMPGS[0])==='1') }catch(e){ return false } }
 function renderSamaa(){
   var box=document.getElementById('parts'); if(!box) return;
   var old=document.getElementById('smcard'); if(old && old.parentNode) old.parentNode.removeChild(old);
@@ -774,26 +780,49 @@ function renderSamaa(){
     box.appendChild(d); SMPGS=null; return;
   }
   SMPGS=pgs;
+  var dn=samaDoneOn();
+  var sp=(typeof window.speed!=='undefined'&&window.speed)?window.speed:1;
   d.innerHTML='<div class="ptop"><span class="pnum">'+smNum(4)+'</span><span class="pname">السماع</span></div>'
     +'<div class="phizb">صفحة \u2066'+pgs[0]+'–'+pgs[1]+'\u2067</div>'
     +'<div class="pacts">'
     +'<button type="button" class="img" title="صفحات المقرر">📖</button>'
     +'<button type="button" class="aud" title="تشغيل">▶</button>'
-    +'<button type="button" class="pspd" title="السرعة"><small>سرعة</small><b>⏱ '+SMSPD+'×</b></button>'
-    +'<button type="button" class="prpt" title="التكرار"><small>تكرار</small><b>🔁 ×'+smNum(SMREP)+'</b></button>'
-    +'</div>';
+    +'<button type="button" class="pspd" title="السرعة"><small>سرعة</small><b>⏱ '+sp+'×</b></button>'
+    +'<button type="button" class="prpt" title="التكرار"><small>تكرار</small><b>🔁 ×'+smNum(smRepGet())+'</b></button>'
+    +'</div>'
+    +'<div class="cntrow"><button type="button" class="cntbtn'+(dn?' max':'')+'" title="خلصت السماع">✓</button>'
+    +'<span class="cntnum'+(dn?' ok':'')+'">'+(dn?'خلصت':'لسه')+'</span></div>';
   d.querySelector('.aud').onclick=function(){ samaPlay() };
   d.querySelector('.img').onclick=function(){ try{ (window.AWSM.showPages||window.AWSM.showPage)(pgs.slice()) }catch(e){} };
   d.querySelector('.pspd').onclick=function(){
-    var i=SMSPD_LIST.indexOf(SMSPD); SMSPD=SMSPD_LIST[(i+1)%SMSPD_LIST.length];
-    try{ window.speed=SMSPD; audio.playbackRate=SMSPD }catch(e){}
+    var i=SPDL.indexOf(window.speed), v=SPDL[(i+1)%SPDL.length];
+    try{ window.speed=v; window.audio.playbackRate=v }catch(e){}
+    try{ localStorage.setItem('speed',String(v)) }catch(e){}
+    try{ var sel=document.getElementById('speed'); if(sel) sel.value=String(v) }catch(e){}
+    try{ window.toast('السرعة '+v+'×') }catch(e){}
     renderSamaa();
   };
   d.querySelector('.prpt').onclick=function(){
-    var seq=[1,2,3,5], i=seq.indexOf(SMREP); SMREP=seq[(i+1)%seq.length];
+    var n=smRepGet()%10+1; smRepSet(n);
+    try{ window.toast('تكرار السماع: ×'+smNum(n)) }catch(e){}
     renderSamaa();
   };
+  d.querySelector('.cntbtn').onclick=function(ev){ ev.stopPropagation(); samaDone() };
+  d.querySelector('.cntnum').onclick=function(ev){ ev.stopPropagation(); samaDone() };
   box.appendChild(d);
+  smSync();
+  /* شارة «متاح أوفلاين» زي الراسخات */
+  try{
+    if(window.caches && window.imgUrl){
+      mcache().then(function(c){
+        Promise.all(pgs.map(function(pg){ return c.match(window.imgUrl(pg)) })).then(function(rs){
+          var all=rs.every(function(r){ return !!r });
+          var card=document.getElementById('smcard'); if(!card || card.querySelector('.off')) return;
+          if(all){ var b=document.createElement('div'); b.className='off'; b.textContent='✓ متاح أوفلاين'; card.appendChild(b) }
+        }).catch(function(){});
+      }).catch(function(){});
+    }
+  }catch(e){}
 }
 (function(){
   var rp=window.renderParts;
@@ -804,6 +833,13 @@ function renderSamaa(){
   if(typeof sd==='function'){
     window.showDay=function(){ var r=sd.apply(this,arguments); try{ renderSamaa() }catch(e){} return r };
   }
+  var spt=window.startPart;
+  if(typeof spt==='function'){
+    window.startPart=function(i,pl){ try{ window.SMSRC=''; window.NPLABEL=(parts[i]&&parts[i].name)||'' }catch(e){} var r=spt.apply(this,arguments); try{ smSync() }catch(e){} return r };
+  }
+  try{
+    ['playing','pause','ended'].forEach(function(ev){ window.audio.addEventListener(ev,function(){ setTimeout(function(){ try{ smSync() }catch(e){} },60) }) });
+  }catch(e){}
   setTimeout(function(){ try{ renderSamaa() }catch(e){} },1200);
 })();
 
@@ -955,6 +991,7 @@ function closeImgNow(){
   var ov=document.getElementById('imgov'); ov.classList.remove('open'); document.body.classList.remove('imgopen');
   document.getElementById('imgClose').hidden=true; ov.scrollTop=0;
   document.getElementById('back').textContent='رجوع';
+  try{ imgExitT=0 }catch(e){}
 }
 
 function dlUI(show,title,sub,pct){
@@ -1048,11 +1085,24 @@ document.getElementById('dlcancel').onclick=function(){
   dlUI(false);
 };
 document.getElementById('dlretry').onclick=function(){ if(dlPart){ var q=dlPart; ensurePart(q).then(function(){}) } };
-document.getElementById('imgClose').onclick=function(){
-  if(history.state && history.state.img){ history.back(); } else { closeImgNow(); }
-};
+var imgExitT=0;
+function imgExit(){
+  var now=Date.now(), ov=document.getElementById('imgov');
+  if(!ov || !ov.classList.contains('open')) return;
+  if(now-imgExitT<3500){ imgExitT=0; closeImgNow(); try{ if(history.state && history.state.img){ history.replaceState({view:'day',day:(imgDay||CURK),week:WEEK},'','#'+(imgDay||CURK)) } }catch(e){} return }
+  imgExitT=now;
+  var b=document.getElementById('back'); if(b) b.textContent='دوسي تاني للإغلاق';
+  try{ window.toast('دوسي تاني عشان تقفلي الصفحات') }catch(e){}
+  setTimeout(function(){
+    if(Date.now()-imgExitT>=3400){ imgExitT=0; var bb=document.getElementById('back'); var o=document.getElementById('imgov');
+      if(bb && o && o.classList.contains('open')) bb.textContent='✕ إغلاق' }
+  },3600);
+}
+document.getElementById('imgClose').onclick=function(){ imgExit() };
 
 document.getElementById('play').onclick=function(){
+  if(playing && audio && !audio.paused){ audio.pause(); return }
+  if(cur<0 && verses && verses.length){ playing=true; playVerse(idx); return }
   if(cur<0){ if(parts.length) startPart(0,true); return }
   if(playing){ audio.pause() } else {
     pausedByTimer=false;
@@ -1060,8 +1110,8 @@ document.getElementById('play').onclick=function(){
     playVerse(idx)
   }
 };
-document.getElementById('prev').onclick=function(){ if(cur>=0){ repLeft=rep; playVerse(idx-1) } };
-document.getElementById('next').onclick=function(){ if(cur>=0){ repLeft=rep; playVerse(idx+1) } };
+document.getElementById('prev').onclick=function(){ if(verses && verses.length){ repLeft=rep; playVerse(idx-1) } };
+document.getElementById('next').onclick=function(){ if(verses && verses.length){ repLeft=rep; playVerse(idx+1) } };
 document.getElementById('speed').onchange=function(){ speed=+this.value; audio.playbackRate=speed; localStorage.setItem('speed',String(speed)) };
 document.getElementById('rep').onchange=function(){ rep=+this.value; repLeft=rep; localStorage.setItem('rep',String(rep)) };
 function stepDay(delta){
@@ -1089,10 +1139,7 @@ document.getElementById('pallrep').onchange=function(){ localStorage.setItem('re
 document.getElementById('prevDay').onclick=function(){ stepDay(-1) };
 document.getElementById('nextDay').onclick=function(){ stepDay(1) };
 document.getElementById('back').onclick=function(){
-  if(document.getElementById('imgov').classList.contains('open')){
-    if(history.state && history.state.img){ history.back(); } else { closeImgNow(); }
-    return;
-  }
+  if(document.getElementById('imgov').classList.contains('open')){ imgExit(); return; }
   var stb=history.state||{};
   if((stb.view && stb.view!=='day') || (stb.day && stb.day!==TODAYK)){ history.back(); return }
   window.scrollTo({top:0,behavior:'smooth'});
@@ -1103,7 +1150,7 @@ window.addEventListener('popstate',function(e){
   if(!e.state && LASTSUB){ LASTSUB=false; closeWeeks(true); showDay(CURK,false); pushView({view:'day',day:CURK,week:WEEK}); return }
   LASTSUB=false;
   var ov=document.getElementById('imgov');
-  if(ov && ov.classList.contains('open')){ closeImgNow(); if(!st.day || st.day===imgDay) return; }
+  if(ov && ov.classList.contains('open')){ closeImgNow(); return; }
   if(st.view==='weeks'){ MENUW=null; openWeeks(true); return }
   if(st.view==='week'){ MENUW=(st.week!=null?st.week:WEEK); try{ useWeek(MENUW) }catch(x){} openWeeks(true); return }
   MENUW=null; closeWeeks(true);
@@ -1141,7 +1188,10 @@ function showDay(k,push){
   var pa=partOf(k+'.hifz','الحفظ الجديد',d.hifz); if(pa) list.push(pa);
   var pb=partOf(k+'.qareeb','حزب القريب',d.qareeb); if(pb) list.push(pb);
   var pc=partOf(k+'.baaeed',(unitOf(d.baaeed)==='juz'?'المراجعة البعيد':'حزب البعيد'),d.baaeed); if(pc) list.push(pc);
-  saveLeft(); freeze(); stopTick(); parts=list; cur=-1; verses=[]; if(!keepAudio){ audio.pause(); playing=false } syncBtn(); left=900; tmDeadline=0; tmKey=null
+  saveLeft(); freeze(); stopTick();
+  var _live=!!(audio && (audio.currentSrc||audio.src) && (!audio.paused || audio.currentTime>0));
+  var _snap=_live?{cur:cur,verses:verses,idx:idx,single:single,singleSrc:singleSrc,segs:segs,segIdx:segIdx,repLeft:repLeft,cyclesLeft:cyclesLeft,seqOn:seqOn,playing:playing,key:((cur>=0&&parts[cur])?parts[cur].key:null),name:((cur>=0&&parts[cur])?parts[cur].name:(window.NPLABEL||''))}:null;
+  parts=list; cur=-1; verses=[]; if(!keepAudio && !_live){ audio.pause(); playing=false } syncBtn(); left=900; tmDeadline=0; tmKey=null
   var t=new Date(), ex='';
   if(k===TODAYK) ex=' · '+ar(t.getDate())+'/'+ar(t.getMonth()+1);
   var wkNum=null;
@@ -1157,6 +1207,13 @@ function showDay(k,push){
   document.getElementById('daySub').textContent = parts.length ? 'بصوت الشيخ محمود خليل الحصري · قصر المنفصل' : (d.msg||d.special||'مفيش ورد في اليوم ده');
   renderParts(); setBar();
   document.querySelectorAll('#wk tbody tr').forEach(function(tr){ tr.classList.toggle('sel', tr.getAttribute('data-d')===k) });
+  if(_snap){
+    verses=_snap.verses; idx=_snap.idx; single=_snap.single; singleSrc=_snap.singleSrc; segs=_snap.segs; segIdx=_snap.segIdx;
+    repLeft=_snap.repLeft; cyclesLeft=_snap.cyclesLeft; seqOn=_snap.seqOn; playing=_snap.playing;
+    cur=-1; for(var _z=0;_z<parts.length;_z++){ if(parts[_z].key===_snap.key){ cur=_z; break } }
+    if(_snap.name){ var _tb=document.getElementById('tbTitle'); if(_tb) _tb.textContent=_snap.name }
+    try{ syncBtn() }catch(e){}
+  }
   CURK=k;
   if(push!==false && ((history.state&&history.state.day)!==k)){ pushView({view:'day',day:k,week:WEEK}) }
 }
@@ -2283,12 +2340,14 @@ main{padding:10px 12px 90px}
         PVC[pg]=out; try{ LS.setItem(k, JSON.stringify(out)) }catch(e){}; return out;
       });
   }
-  function playPages(pgs){
+  function playPages(pgs,cycles){
     Promise.all(pgs.map(pageVerses)).then(function(a){
       var vs=[]; a.forEach(function(list){ (list||[]).forEach(function(x){ vs.push(x) }) });
       if(!vs.length) throw 0;
+      window.audio.pause();
       window.verses=vs; window.single=false; window.singleSrc=''; window.segs=[];
-      window.idx=0; window.repLeft=1; window.rep=1; window.cyclesLeft=1; window.seqOn=false;
+      window.idx=0; window.repLeft=(window.rep||1); window.cyclesLeft=(cycles||1); window.seqOn=false;
+      window.SMSRC=(pgs||[]).join(','); window.NPLABEL='السماع · صفحة '+(pgs||[]).join('–');
       window.playing=true; try{ window.syncBtn() }catch(e){}
       window.playVerse(0);
     }).catch(function(){ try{ window.toast('مش قادر أجيب الصفحة — اتأكدي من النت') }catch(e){} });
@@ -2455,7 +2514,43 @@ main{padding:10px 12px 90px}
   var KEY='aw_hadith_done_v1', KIND='new', DATA=[], OPEN={};
   var list=document.getElementById('hdList'), cnt=document.getElementById('hdCnt'), msg=document.getElementById('hdMsg');
   if(!list) return;
-  var AU=null, REP=0, SPK=1;
+  var AU=null, REP=0, SPK=1, HDP=null, HDSEQ=null;
+  function hdRepGet(id){ try{ var v=localStorage.getItem('rep.hd.'+id); var n=v?+v:1; return (isNaN(n)||n<1)?1:n }catch(e){ return 1 } }
+  function hdRepSet(id,n){ try{ localStorage.setItem('rep.hd.'+id,String(n)) }catch(e){} }
+  function hdSpd(){ try{ return (window.speed||1) }catch(e){ return 1 } }
+  function hdIsPlaying(id){ try{ return !!(HDP===id && window.playing && window.audio && !window.audio.paused) }catch(e){ return false } }
+  function hdSyncBtns(){ [].forEach.call(document.querySelectorAll('#hdList [data-act="play"]'),function(b){ b.textContent = hdIsPlaying(b.getAttribute('data-id'))?'⏸':'▶' }) }
+  function hdStopSeq(){ HDSEQ=null; var b=document.getElementById('hdAll'); if(b) b.textContent='▶ شغّل الكل' }
+  function hdPlay(it){
+    if(!it||!it.audio){ say('الصوت لسه مش متسجل للحديث ده — أول ما يبقى فيه تسجيل هيتشغل من هنا.'); return }
+    if(hdIsPlaying(it.id)){ try{ window.audio.pause() }catch(e){} return }
+    try{ window.audio.pause() }catch(e){}
+    try{
+      window.SMSRC=''; window.segs=[]; window.single=true; window.singleSrc=it.audio;
+      window.verses=[{k:'hd',t:0}]; window.idx=0;
+      var r=hdRepGet(it.id); window.rep=r; window.repLeft=r; window.cyclesLeft=1; window.seqOn=false;
+      window.NPLABEL=(it.title||'حديث');
+      window.audio.dataset.src='';
+      window.playing=true; try{ window.syncBtn() }catch(e){}
+      HDP=it.id; window.playVerse(0);
+    }catch(e){ say('مش قادر أشغّل الصوت ده.') }
+  }
+  try{
+    ['playing','pause','ended'].forEach(function(ev){ window.audio.addEventListener(ev,function(){ setTimeout(function(){ try{ hdSyncBtns() }catch(e){} },60) }) });
+    window.audio.addEventListener('ended',function(){
+      if(!HDSEQ) return;
+      setTimeout(function(){
+        if(!HDSEQ) return;
+        if(window.audio && !window.audio.paused) return;
+        HDSEQ.i++;
+        if(HDSEQ.i>=HDSEQ.items.length){
+          HDSEQ.cycles--;
+          if(HDSEQ.cycles>0){ HDSEQ.i=0 } else { hdStopSeq(); return }
+        }
+        var nx=HDSEQ.items[HDSEQ.i]; if(nx) hdPlay(nx);
+      },200);
+    });
+  }catch(e){}
   function ar(n){ return String(n).replace(/[0-9]/g,function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d] }) }
   function esc(t){ return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;') }
   function doneSet(){ try{ var a=JSON.parse(localStorage.getItem(KEY)||'[]'); return Object.prototype.toString.call(a)==='[object Array]'?a:[] }catch(e){ return [] } }
@@ -2496,9 +2591,9 @@ main{padding:10px 12px 90px}
         +'</div>'
         +'<button type="button" class="hdsec'+(o3?' open':'')+'" data-act="tog" data-id="'+id+'" data-sec="audio">🎧 السماع <small>تشغيل · تكرار · سرعة</small><span class="car">'+(o3?'▴':'▾')+'</span></button>'
         +'<div class="hdpane" data-pane="'+id+'|audio"'+(o3?'':' hidden')+'>'
-          +'<div class="hdaudio"><button type="button" data-act="play" data-id="'+id+'">▶</button>'
-          +'<label>تكرار<select data-act="rep" data-id="'+id+'"><option value="1">١ مرة</option><option value="2">٢</option><option value="3">٣</option><option value="5">٥</option><option value="10">١٠</option></select></label>'
-          +'<label>سرعة<select data-act="spd" data-id="'+id+'"><option value="0.75">٠٫٧٥×</option><option value="1" selected>١×</option><option value="1.25">١٫٢٥×</option><option value="1.5">١٫٥×</option></select></label>'
+          +'<div class="hdaudio"><button type="button" data-act="play" data-id="'+id+'">'+(hdIsPlaying(id)?'⏸':'▶')+'</button>'
+          +'<button type="button" class="pspd" data-act="spd" data-id="'+id+'"><small>سرعة</small><b>⏱ '+hdSpd()+'×</b></button>'
+          +'<button type="button" class="prpt" data-act="rep" data-id="'+id+'"><small>تكرار</small><b>🔁 ×'+ar(hdRepGet(id))+'</b></button>'
           +'</div></div>'
         +'</div>'
         +'<div class="hdacts"><button type="button" class="hdok'+(on?' on':'')+'" data-act="done" data-id="'+id+'">✓ خلص</button></div>'
@@ -2521,7 +2616,14 @@ main{padding:10px 12px 90px}
     var b=e.target.closest?e.target.closest('[data-act]'):null; if(!b) return;
     var act=b.getAttribute('data-act'), id=b.getAttribute('data-id');
     if(act==='tog'){ var k=id+'|'+b.getAttribute('data-sec'); OPEN[k]=!OPEN[k]; render(); return }
-    if(act==='play'){ playIt(find(id)); return }
+    if(act==='play'){ hdPlay(find(id)); return }
+    if(act==='spd'){
+      var L=[1,1.5,2,2.5,3], i=L.indexOf(hdSpd()), v=L[(i+1)%L.length];
+      try{ window.speed=v; window.audio.playbackRate=v; localStorage.setItem('speed',String(v)); var sel=document.getElementById('speed'); if(sel) sel.value=String(v) }catch(e){}
+      try{ window.toast('السرعة '+v+'×') }catch(e){}
+      render(); return;
+    }
+    if(act==='rep'){ var nn=hdRepGet(id)%10+1; hdRepSet(id,nn); try{ window.toast('تكرار الحديث: ×'+ar(nn)) }catch(e){} render(); return }
     if(act==='done'){
       var d=doneSet(), p=d.indexOf(id);
       if(p>=0){ d.splice(p,1) } else { d.push(id) }
@@ -2541,12 +2643,17 @@ main{padding:10px 12px 90px}
       render();
     };
   });
+  var allRep=document.getElementById('hdAllRep');
+  if(allRep){ var _o=''; for(var _n=1;_n<=10;_n++){ _o+='<option value="'+_n+'">×'+ar(_n)+'</option>' } allRep.innerHTML=_o; allRep.value='1' }
   document.getElementById('hdAll').onclick=function(){
+    if(HDSEQ){ hdStopSeq(); try{ window.audio.pause() }catch(e){} return }
     var items=DATA.filter(function(h){ return (h.kind||'new')===KIND });
     if(!items.length){ say('مفيش أحاديث في القسم ده لسه.'); return }
     var withAudio=items.filter(function(h){ return h.audio });
     if(!withAudio.length){ say('الصوت لسه مش متسجل — أول ما يبقى فيه تسجيل هيتشغل من هنا.'); return }
-    REP=1; playIt(withAudio[0]);
+    HDSEQ={items:withAudio,i:0,cycles:Math.max(1,parseInt(allRep&&allRep.value,10)||1)};
+    this.textContent='⏸ وقف الكل';
+    hdPlay(withAudio[0]);
   };
   function loadData(){
     var b=(document.querySelector('meta[name="build"]')||{}).content||'';
