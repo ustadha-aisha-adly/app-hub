@@ -6,7 +6,8 @@
         pen: '<path d="M4 20l1-4.2L15.6 5.2a2 2 0 012.8 0l.4.4a2 2 0 010 2.8L8.2 19z"/><path d="M14.4 6.4l3.2 3.2"/>',
         book: '<path d="M4.5 5h6.2a2 2 0 012 2v12a2.4 2.4 0 00-2.4-2.4H4.5z"/><path d="M19.5 5h-6.2a2 2 0 00-2 2v12a2.4 2.4 0 012.4-2.4h5.8z"/>',
         star: '<path d="M12 4l2.5 5.1 5.6.8-4 3.9.9 5.5-5-2.6-5 2.6.9-5.5-4-3.9 5.6-.8z"/>',
-        grid: '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>'
+        grid: '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+        brain: '<path d="M11 4.6a2.7 2.7 0 00-2.7 2.7 2.5 2.5 0 00-1.5 4 2.6 2.6 0 00.2 3.8 2.7 2.7 0 002.6 3.4 2.6 2.6 0 001.4 1.1V4.6z"/><path d="M13 4.6a2.7 2.7 0 012.7 2.7 2.5 2.5 0 011.5 4 2.6 2.6 0 01-.2 3.8 2.7 2.7 0 01-2.6 3.4 2.6 2.6 0 01-1.4 1.1V4.6z"/>'
     };
 
     var CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg>';
