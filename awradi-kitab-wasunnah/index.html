@@ -15,7 +15,7 @@ if(!A.getItem('hizbLang'))A.setItem('hizbLang','ar');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6c93a">
-<meta name="build" content="b25">
+<meta name="build" content="b26">
 <link rel="manifest" href="manifest.webmanifest">
 <title>اورادي من الكتاب والسنة</title>
 <style>
@@ -788,8 +788,8 @@ function renderParts(){
     }
     d.querySelector('.aud').onclick=function(){ if(cur===i&&playing){ audio.pause(); return } startPart(i,true); bgCache(p); };
     var ag=d.querySelector('.again'); if(ag) ag.onclick=function(){ restartPart(i) };
-    d.querySelector('.pspd').onclick=function(){ cycleSpeed() };
-    d.querySelector('.prpt').onclick=function(){ cycleRep(p) };
+    d.querySelector('.pspd').onclick=function(){ try{ window.AWTR.openPick('speed',i,this) }catch(e){ cycleSpeed() } };
+    d.querySelector('.prpt').onclick=function(){ try{ window.AWTR.openPick('rep',i,this) }catch(e){ cycleRep(p) } };
     d.querySelector('.cntbtn').onclick=function(ev){ ev.stopPropagation(); cntBump(p,1); renderParts() };
     d.querySelector('.cntnum').onclick=function(ev){ ev.stopPropagation(); cntBump(p,-1); renderParts() };
     d.querySelector('.img').onclick=function(){ openImages(p); bgCache(p) };
@@ -860,6 +860,7 @@ function renderSamaa(){
   d.querySelector('.aud').onclick=function(){ samaPlay() };
   d.querySelector('.img').onclick=function(){ try{ (window.AWSM.showPages||window.AWSM.showPage)(pgs.slice()) }catch(e){} };
   d.querySelector('.pspd').onclick=function(){
+    try{ window.AWTR.openPick('speed',-1,this); return }catch(e){}
     var i=SPDL.indexOf(window.speed), v=SPDL[(i+1)%SPDL.length];
     try{ window.speed=v; window.audio.playbackRate=v }catch(e){}
     try{ localStorage.setItem('speed',String(v)) }catch(e){}
@@ -868,6 +869,7 @@ function renderSamaa(){
     renderSamaa();
   };
   d.querySelector('.prpt').onclick=function(){
+    try{ window.AWTR.openPick('smrep',-1,this); return }catch(e){}
     var n=smRepGet()%10+1; smRepSet(n);
     try{ window.toast('تكرار الصفحتين: ×'+smNum(n)) }catch(e){}
     renderSamaa();
@@ -1956,6 +1958,8 @@ main{padding:10px 12px 90px}
 #pickmenu .pmbox{position:absolute;left:0;top:0;width:290px;max-width:calc(100vw - 16px);background:#fffdf6;border:2px solid var(--pink);border-radius:16px;padding:10px;box-shadow:0 10px 24px rgba(40,20,60,.30)}
 #pickmenu .pmtitle{font-size:15px;font-weight:900;color:#5a2b8c;text-align:center;margin-bottom:10px}
 #pickmenu .pmgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+#pickmenu .pmgrid.vert{grid-template-columns:1fr;max-height:min(58vh,430px);overflow:auto;gap:6px}
+#pickmenu .pmgrid.vert .pmopt{min-height:40px}
 #pickmenu .pmopt{min-height:46px;border-radius:12px;border:2px solid var(--pink);background:#fff;color:var(--pur);font-family:inherit;font-weight:900;font-size:14px}
 #pickmenu .pmopt.on{background:var(--teal);border-color:var(--teal);color:#fff}
 #pickmenu .pmclose{display:block;width:100%;margin-top:10px;min-height:42px;border-radius:12px;border:0;background:#eee7f7;color:#5a2b8c;font-family:inherit;font-weight:900;font-size:14px}
@@ -2246,7 +2250,7 @@ main{padding:10px 12px 90px}
     trSync();
   }
 
-  window.AWTR={make:trMake,place:trPlace,sync:trSync};
+  window.AWTR={make:trMake,place:trPlace,sync:trSync,openPick:function(k,i,a){ openPick(k,i,a) }};
   var pickEl=null;
   window.addEventListener('scroll',function(){ closePick() },{passive:true});
   window.addEventListener('resize',function(){ closePick() });
@@ -2257,10 +2261,11 @@ main{padding:10px 12px 90px}
     var spd=(window.SPDL&&window.SPDL.length)?window.SPDL:[1,1.5,2,2.5,3];
     var curS=(typeof window.speed!=='undefined')?window.speed:1;
     var curR=(pp&&typeof partRep==='function')?partRep(pp):1;
+    if(kind==='smrep'){ try{ curR=smRepGet() }catch(e){ curR=1 } }
     pickEl=document.createElement('div'); pickEl.id='pickmenu';
     var vals=[], html='';
-    if(kind==='speed'){ vals=spd; html='<div class="pmtitle">السرعة</div><div class="pmgrid">' }
-    else { for(var n=1;n<=10;n++){ vals.push(n) } html='<div class="pmtitle">التكرار</div><div class="pmgrid">' }
+    if(kind==='speed'){ vals=spd; html='<div class="pmtitle">السرعة</div><div class="pmgrid vert">' }
+    else { for(var n=1;n<=10;n++){ vals.push(n) } html='<div class="pmtitle">'+(kind==='smrep'?'تكرار الصفحتين':'التكرار')+'</div><div class="pmgrid vert">' }
     for(var i=0;i<vals.length;i++){
       var v=vals[i], on=(kind==='speed')?(v===curS):(v===curR);
       html+='<button type="button" class="pmopt'+(on?' on':'')+'" data-v="'+v+'">'+(kind==='speed'?(v+'×'):('×'+v))+'</button>';
@@ -2274,6 +2279,8 @@ main{padding:10px 12px 90px}
         if(kind==='speed'){
           try{ window.speed=v; audio.playbackRate=v; localStorage.setItem('speed',String(v)); var sel=g('speed'); if(sel) sel.value=String(v) }catch(e){}
           try{ renderParts() }catch(e){}
+        } else if(kind==='smrep'){
+          try{ smRepSet(v); renderSamaa(); toast('تكرار الصفحتين: ×'+smNum(v)) }catch(e){}
         } else {
           try{ var parr2=window.parts||[], p2=parr2[idx]; setPartRep(p2,v); localStorage.setItem('rep.'+p2.key,String(v)) }catch(e){}
           try{ renderParts() }catch(e){}
@@ -2293,7 +2300,7 @@ main{padding:10px 12px 90px}
     top=Math.max(M,Math.min(top,innerHeight-bh-M));
     box.style.left=left+'px'; box.style.top=top+'px';
   }
-  /* أزرار السرعة والتكرار بتلف زي الراسخات — مفيش قائمة منبثقة */
+  /* أزرار السرعة والتكرار بتفتح قائمة قصيرة فوق الزرار — مش بتلف على الضغطة */
 
   document.addEventListener('click',function(e){
     var t=e.target.closest?e.target.closest('.trplay,.tprev,.tnext,.trimg'):null; if(!t) return;
