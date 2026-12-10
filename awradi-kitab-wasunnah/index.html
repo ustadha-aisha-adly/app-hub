@@ -15,7 +15,7 @@ if(!A.getItem('hizbLang'))A.setItem('hizbLang','ar');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6c93a">
-<meta name="build" content="b14">
+<meta name="build" content="b15">
 <link rel="manifest" href="manifest.webmanifest">
 <title>اورادي من الكتاب والسنة</title>
 <style>
@@ -975,7 +975,7 @@ function openImages(p){
   ov.classList.add('open'); document.body.classList.add('imgopen'); document.getElementById('imgClose').hidden=true;
   document.getElementById('back').textContent='✕ إغلاق';
   imgDay = p.key.split('.')[0];
-  imgPush();
+  try{ history.pushState({day:imgDay,img:1},'','#'+imgDay) }catch(e){}
 }
 var imgDay=null;
 var followPage=0;
@@ -986,13 +986,6 @@ function syncPages(){
   followPage=pg;
   var im=document.querySelector('#imgov img[data-p="'+pg+'"]');
   if(im){ try{ im.scrollIntoView({block:'start',behavior:'smooth'}) }catch(e){ window.scrollTo(0,im.offsetTop) } }
-}
-function imgPush(){
-  var d=(imgDay||CURK||'');
-  try{
-    if(history.state && history.state.img){ history.replaceState({day:d,img:1},'','#'+d) }
-    else { history.pushState({day:d,img:1},'','#'+d) }
-  }catch(e){}
 }
 function closeImgNow(){
   var ov=document.getElementById('imgov'); ov.classList.remove('open'); document.body.classList.remove('imgopen');
@@ -2367,7 +2360,6 @@ main{padding:10px 12px 90px}
     ov.classList.add('open'); document.body.classList.add('imgopen');
     var ic=document.getElementById('imgClose'); if(ic) ic.hidden=true;
     var bk=document.getElementById('back'); if(bk) bk.textContent='✕ إغلاق';
-    imgDay=String(pg); imgPush();
   }
   function showPages(list){
     var ov=document.getElementById('imgov'); if(!ov) return;
@@ -2381,7 +2373,6 @@ main{padding:10px 12px 90px}
     ov.classList.add('open'); document.body.classList.add('imgopen');
     var ic=document.getElementById('imgClose'); if(ic) ic.hidden=true;
     var bk=document.getElementById('back'); if(bk) bk.textContent='✕ إغلاق';
-    imgDay=String((list&&list[0])||''); imgPush();
   }
 
   /* ---- الجدول ---- */
