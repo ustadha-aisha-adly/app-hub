@@ -15,7 +15,7 @@ if(!A.getItem('hizbLang'))A.setItem('hizbLang','ar');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6c93a">
-<meta name="build" content="b24">
+<meta name="build" content="b25">
 <link rel="manifest" href="manifest.webmanifest">
 <title>اورادي من الكتاب والسنة</title>
 <style>
@@ -658,9 +658,9 @@ function loadSeg(play){
 }
 audio.addEventListener('ended',function(){
   if(single && segs.length && segIdx+1<segs.length && idx+1>=verses.length){ segIdx++; chainOn(); loadSeg(true); return }
-  if(repLeft>1){ repLeft--; chainOn(); playVerse(idx); return }
-  if(idx+1<verses.length){ repLeft=(window.SMSRC?(+window.SMREPV||1):rep); chainOn(); playVerse(idx+1); return }
-  if(cyclesLeft>1){ cyclesLeft--; repLeft=rep; chainOn(); if(single&&segs.length>1){ segIdx=0; loadSeg(true); return } playVerse(0); return }
+  if(repLeft>1 && !window.SMSRC){ repLeft--; chainOn(); playVerse(idx); return }
+  if(idx+1<verses.length){ repLeft=(window.SMSRC?1:rep); chainOn(); playVerse(idx+1); return }
+  if(cyclesLeft>1){ cyclesLeft--; repLeft=(window.SMSRC?1:rep); chainOn(); if(single&&segs.length>1){ segIdx=0; loadSeg(true); return } playVerse(0); return }
   if(seqOn && seqNext()){ chainOn(); return }
   playing=false; seqOn=false; syncBtn(); stopTick(); updateTimes();
 });
@@ -869,7 +869,7 @@ function renderSamaa(){
   };
   d.querySelector('.prpt').onclick=function(){
     var n=smRepGet()%10+1; smRepSet(n);
-    try{ window.toast('تكرار السماع: ×'+smNum(n)) }catch(e){}
+    try{ window.toast('تكرار الصفحتين: ×'+smNum(n)) }catch(e){}
     renderSamaa();
   };
   d.querySelector('.cntbtn').onclick=function(ev){ ev.stopPropagation(); samaDone() };
@@ -1177,10 +1177,10 @@ document.getElementById('play').onclick=function(){
     playVerse(idx)
   }
 };
-document.getElementById('prev').onclick=function(){ if(verses && verses.length){ repLeft=rep; playVerse(idx-1) } };
-document.getElementById('next').onclick=function(){ if(verses && verses.length){ repLeft=rep; playVerse(idx+1) } };
+document.getElementById('prev').onclick=function(){ if(verses && verses.length){ repLeft=(window.SMSRC?1:rep); playVerse(idx-1) } };
+document.getElementById('next').onclick=function(){ if(verses && verses.length){ repLeft=(window.SMSRC?1:rep); playVerse(idx+1) } };
 document.getElementById('speed').onchange=function(){ speed=+this.value; audio.playbackRate=speed; localStorage.setItem('speed',String(speed)) };
-document.getElementById('rep').onchange=function(){ rep=+this.value; repLeft=rep; localStorage.setItem('rep',String(rep)) };
+document.getElementById('rep').onchange=function(){ rep=+this.value; repLeft=(window.SMSRC?1:rep); localStorage.setItem('rep',String(rep)) };
 function stepDay(delta){
   var i=DAYKEYS.indexOf(CURK); if(i<0) i=DAYKEYS.indexOf(TODAYK);
   var n=(i+delta+7)%7; showDay(DAYKEYS[n],true);
@@ -2411,7 +2411,7 @@ main{padding:10px 12px 90px}
       window.audio.pause();
       var _rp=+repN||1; if(_rp<1) _rp=1;
       window.verses=vs; window.single=false; window.singleSrc=''; window.segs=[];
-      window.SMREPV=_rp; window.idx=0; window.repLeft=_rp; window.cyclesLeft=1; window.seqOn=false;
+      window.SMREPV=1; window.idx=0; window.repLeft=1; window.cyclesLeft=_rp; window.seqOn=false;
       window.SMSRC=(pgs||[]).join(','); window.NPLABEL='السماع · صفحة '+(pgs||[]).join('–');
       try{ mediaMeta(window.NPLABEL); wlOn() }catch(e){}
       try{ var _tb1=document.getElementById('tbTitle'); if(_tb1) _tb1.textContent=window.NPLABEL }catch(e){}
