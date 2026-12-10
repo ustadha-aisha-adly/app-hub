@@ -15,7 +15,7 @@ if(!A.getItem('hizbLang'))A.setItem('hizbLang','ar');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6c93a">
-<meta name="build" content="b2">
+<meta name="build" content="b3">
 <link rel="manifest" href="manifest.webmanifest">
 <title>اورادي من الكتاب والسنة</title>
 <style>
@@ -1626,6 +1626,7 @@ function drawWeeks(){
   var cur=(WEEKS&&WEEKS.current)||1;
   var ORD=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر','الحادي عشر','الثاني عشر'];
   for(var i=1;i<=12;i++){
+    if(!weekData(i)) continue;                 /* الأسابيع اللي مش في البيانات مش بتتعرض */
     var b=document.createElement('button');
     var has=!!weekData(i);
     b.className='wkrow'+(has?'':' empty');
