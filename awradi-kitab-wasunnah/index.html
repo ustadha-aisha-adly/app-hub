@@ -15,7 +15,7 @@ if(!A.getItem('hizbLang'))A.setItem('hizbLang','ar');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6c93a">
-<meta name="build" content="b3">
+<meta name="build" content="b4">
 <link rel="manifest" href="manifest.webmanifest">
 <title>اورادي من الكتاب والسنة</title>
 <style>
@@ -2245,6 +2245,58 @@ main{padding:10px 12px 90px}
   setTimeout(smCol,900);
 
   if(isUnlocked()){ tabs.hidden=false; showTab(2) } else { lockUI() }
+})();
+</script>
+
+<!-- ===== شاشة الأقسام: أوراد القرآن / الحديث / الذكر ===== -->
+<style>
+#awHome,#awSoon{position:fixed;inset:0;z-index:300;background:linear-gradient(180deg,#fff7fb,#fdeef6);display:flex;align-items:center;justify-content:center;padding:18px;overflow:auto}
+#awHome[hidden],#awSoon[hidden]{display:none !important}
+.awh-card{width:100%;max-width:520px;text-align:center}
+.awh-card h1{margin:0 0 4px;font-size:23px;color:#5a2b8c;font-family:Tajawal,system-ui,sans-serif}
+.awh-card h2{margin:0 0 6px;font-size:22px;color:#5a2b8c;font-family:Tajawal,system-ui,sans-serif}
+.awh-sub{margin:0 0 16px;font-size:14px;color:#8b7f95;font-family:Tajawal,system-ui,sans-serif}
+.awh-tiles{display:flex;flex-direction:column;gap:12px}
+.awh-tile{display:flex;align-items:center;gap:12px;text-align:right;background:#fff;border:2px solid #f7c9e2;border-radius:18px;padding:16px 18px;box-shadow:0 6px 18px rgba(90,43,140,.10);font-family:Tajawal,system-ui,sans-serif;font-size:17px;color:#3d2b4d;cursor:pointer}
+.awh-tile b{display:block;font-size:19px;color:#5a2b8c;font-weight:900}
+.awh-tile small{display:block;font-size:12.5px;color:#8b7f95;font-weight:700;margin-top:2px}
+.awh-tile.soon{background:#fbf7fd;border-style:dashed;border-color:#d9c7ea}
+.awh-tile.soon b{color:#7a5b96}
+#awHomeBtn{position:fixed;left:10px;bottom:10px;z-index:250;width:44px;height:44px;border-radius:14px;border:2px solid #f7c9e2;background:#fff;color:#5a2b8c;font-size:20px;font-weight:900;box-shadow:0 4px 12px rgba(90,43,140,.16)}
+#awSoon button{margin-top:8px;padding:12px 22px;border-radius:14px;border:2px solid #5a2b8c;background:#5a2b8c;color:#fff;font-family:Tajawal,system-ui,sans-serif;font-weight:900;font-size:16px}
+</style>
+<div id="awHome" hidden>
+  <div class="awh-card">
+    <h1>اورادي من الكتاب والسنة</h1>
+    <p class="awh-sub">اختاري القسم</p>
+    <div class="awh-tiles">
+      <button type="button" class="awh-tile" id="awhQuran"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#5a2b8c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.5 5 8.5 4.5 4 4.5v13c4.5 0 6.5.5 8 2 1.5-1.5 3.5-2 8-2v-13c-4.5 0-6.5.5-8 2z"/><path d="M12 6.5v13"/></svg><span><b>أوراد القرآن</b><small>جدول الراسخات ومقرر السماع</small></span></button>
+      <button type="button" class="awh-tile soon" id="awhHadith"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#7a5b96" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h11a2 2 0 0 1 2 2v1H7"/><path d="M5 7h12v11a2 2 0 0 0 2 2H7a2 2 0 0 1-2-2z"/><path d="M9 11h6M9 14h6"/></svg><span><b>أوراد الحديث</b><small>لسه فاضي — مستني اللي تحبيه</small></span></button>
+      <button type="button" class="awh-tile soon" id="awhDhikr"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#7a5b96" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="5" r="1.6"/><circle cx="18" cy="8" r="1.6"/><circle cx="20" cy="14" r="1.6"/><circle cx="16" cy="19" r="1.6"/><circle cx="8" cy="19" r="1.6"/><circle cx="4" cy="14" r="1.6"/><circle cx="6" cy="8" r="1.6"/><circle cx="12" cy="12" r="2.2"/></svg><span><b>أوراد الذكر</b><small>لسه فاضي — مستني اللي تحبيه</small></span></button>
+    </div>
+  </div>
+</div>
+<div id="awSoon" hidden>
+  <div class="awh-card">
+    <h2 id="awSoonTitle">—</h2>
+    <p class="awh-sub">القسم ده لسه فاضي — مستني اللي تحبيه يتحط فيه. مفيش أي حاجة اتحطت من عندي.</p>
+    <button type="button" id="awSoonBack">رجوع للأقسام</button>
+  </div>
+</div>
+<button type="button" id="awHomeBtn" hidden title="الأقسام">⌂</button>
+<script>
+(function(){
+  var home=document.getElementById('awHome'), soon=document.getElementById('awSoon'),
+      hb=document.getElementById('awHomeBtn'), st=document.getElementById('awSoonTitle');
+  function showHome(){ soon.hidden=true; home.hidden=false; hb.hidden=true }
+  function pickQuran(){ home.hidden=true; soon.hidden=true; hb.hidden=false }
+  function openSoon(t){ st.textContent=t; home.hidden=true; soon.hidden=false; hb.hidden=true }
+  document.getElementById('awhQuran').onclick=pickQuran;
+  document.getElementById('awhHadith').onclick=function(){ openSoon('أوراد الحديث') };
+  document.getElementById('awhDhikr').onclick=function(){ openSoon('أوراد الذكر') };
+  document.getElementById('awSoonBack').onclick=showHome;
+  hb.onclick=showHome;
+  showHome();
 })();
 </script>
 </body>
