@@ -15,7 +15,7 @@ if(!A.getItem('hizbLang'))A.setItem('hizbLang','ar');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6c93a">
-<meta name="build" content="b30">
+<meta name="build" content="b31">
 <link rel="manifest" href="manifest.webmanifest">
 <title>اورادي من الكتاب والسنة</title>
 <style>
@@ -2810,7 +2810,7 @@ main{padding:10px 12px 90px}
   function load(){ try{ var j=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; if(j && j.day===today()){ D.target=(j.target===5?5:2.5); D.done=+j.done||0; D.half=+j.half||0; D.left=+j.left||1800; D.endAt=j.endAt||null } }catch(e){} D.day=today() }
   function save(){ try{ D.day=today(); localStorage.setItem(KEY,JSON.stringify(D)) }catch(e){} }
   function need(){ return D.target===5?2:1 }
-  function mmss(s){ s=Math.max(0,Math.round(s)); var m=Math.floor(s/60), r=s%60; return A(m)+':'+('0'+r).slice(-2) }
+  function mmss(s){ s=Math.max(0,Math.round(s)); var m=Math.floor(s/60), r=s%60; return A(m+':'+('0'+r).slice(-2)) }
   function beep(n){ try{ var C=window.AudioContext||window.webkitAudioContext; if(!C) return; var c=new C(); var t=c.currentTime; for(var i=0;i<(n||1);i++){ var o=c.createOscillator(), g=c.createGain(); o.type='sine'; o.frequency.value=880; g.gain.value=0.0001; o.connect(g); g.connect(c.destination); var s=t+i*0.35; o.start(s); g.gain.setValueAtTime(0.0001,s); g.gain.exponentialRampToValueAtTime(0.25,s+0.02); g.gain.exponentialRampToValueAtTime(0.0001,s+0.28); o.stop(s+0.3) } setTimeout(function(){ try{ c.close() }catch(e){} },1400) }catch(e){} }
   var HTML='<div class="part himma" id="hmPanel">'
     +'<div class="ptop"><span class="pnum">☀</span><span class="pname">يوم الهمة</span></div>'
