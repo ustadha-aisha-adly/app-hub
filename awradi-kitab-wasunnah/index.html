@@ -15,7 +15,7 @@ if(!A.getItem('hizbLang'))A.setItem('hizbLang','ar');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6c93a">
-<meta name="build" content="b17">
+<meta name="build" content="b18">
 <link rel="manifest" href="manifest.webmanifest">
 <title>اورادي من الكتاب والسنة</title>
 <style>
@@ -2044,13 +2044,14 @@ main{padding:10px 12px 90px}
   try{ barMini=true; applyBar(); localStorage.removeItem('barmini') }catch(e){}
 
   var ORD=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر','الحادي عشر','الثاني عشر'];
-  var main=document.querySelector('main');
+  var main=document.querySelector('main')||document.getElementById('awPgQuran')||document.body;
   var bar=document.createElement('div'); bar.id='wkbar';
   bar.innerHTML='<button type="button" class="wbBtn" id="wbPrev" aria-label="الأسبوع السابق">‹</button>'+
     '<div id="wbMain"><div id="wbNum">…</div><div id="wbSub"></div></div>'+
     '<button type="button" class="wbBtn" id="wbNext" aria-label="الأسبوع التالي">›</button>';
   var anchor=document.querySelector('main .daynav')||g('parts');
-  main.insertBefore(bar, anchor);
+  var host=(anchor&&anchor.parentNode)?anchor.parentNode:main;
+  if(anchor&&anchor.parentNode===host){ host.insertBefore(bar,anchor) } else { host.insertBefore(bar, host.firstChild) }
 
   function curWeek(){ var n=(typeof WEEK!=='undefined'&&WEEK!=null)?WEEK:((WEEKS&&WEEKS.current)||1); return n }
   function paintWeek(){
@@ -2091,7 +2092,7 @@ main{padding:10px 12px 90px}
 
   var sw=document.createElement('div'); sw.id='setwrap';
   sw.innerHTML='<button type="button" id="setTgl" aria-expanded="false">⚙ التنزيل والتخزين</button><div id="setbody" hidden></div>';
-  main.appendChild(sw);
+  host.appendChild(sw);
   var sb=g('setbody');
   ['aoonly','cacheline','hits'].forEach(function(id){ var e=g(id); if(e) sb.appendChild(e) });
   g('setTgl').onclick=function(){ var hid=sb.hasAttribute('hidden'); if(hid){ sb.removeAttribute('hidden') } else { sb.setAttribute('hidden','') } this.setAttribute('aria-expanded',hid?'true':'false') };
@@ -2228,13 +2229,7 @@ main{padding:10px 12px 90px}
     top=Math.max(M,Math.min(top,innerHeight-bh-M));
     box.style.left=left+'px'; box.style.top=top+'px';
   }
-  document.addEventListener('click',function(e){
-    var t=e.target.closest?e.target.closest('.pacts .pspd,.pacts .prpt'):null; if(!t) return;
-    e.preventDefault(); e.stopPropagation();
-    var card=t.closest('.part'); if(!card) return;
-    var idx=[].indexOf.call(document.querySelectorAll('#parts .part'),card);
-    openPick(t.classList.contains('pspd')?'speed':'rep', idx, t);
-  },true);
+  /* أزرار السرعة والتكرار بتلف زي الراسخات — مفيش قائمة منبثقة */
 
   document.addEventListener('click',function(e){
     var t=e.target.closest?e.target.closest('.trplay,.tprev,.tnext,.trimg'):null; if(!t) return;
