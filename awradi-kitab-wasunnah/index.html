@@ -15,7 +15,7 @@ if(!A.getItem('hizbLang'))A.setItem('hizbLang','ar');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6c93a">
-<meta name="build" content="b29">
+<meta name="build" content="b30">
 <link rel="manifest" href="manifest.webmanifest">
 <title>اورادي من الكتاب والسنة</title>
 <style>
@@ -2828,7 +2828,7 @@ main{padding:10px 12px 90px}
   function css(){
     if(document.getElementById('hmcss')) return;
     var s=document.createElement('style'); s.id='hmcss';
-    s.textContent='#hmPanel{border:2px solid var(--pink);background:#fffdf6}'
+    s.textContent='#hmPanel{display:block;border:2px solid var(--pink);background:#fffdf6}#hmPanel>*{width:100%}'
       +'#hmPanel .hmgoal{display:flex;gap:8px;align-items:center;justify-content:center;margin:10px 0 6px;flex-wrap:wrap}'
       +'#hmPanel .hmlab{font-weight:900;color:#5a2b8c;font-size:13px}'
       +'#hmPanel .hmg{min-height:40px;padding:0 14px;border-radius:12px;border:2px solid var(--pink);background:#fff;color:var(--pur);font-family:inherit;font-weight:900;font-size:14px}'
