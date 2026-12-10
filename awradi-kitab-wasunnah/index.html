@@ -15,7 +15,7 @@ if(!A.getItem('hizbLang'))A.setItem('hizbLang','ar');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6c93a">
-<meta name="build" content="b19">
+<meta name="build" content="b20">
 <link rel="manifest" href="manifest.webmanifest">
 <title>اورادي من الكتاب والسنة</title>
 <style>
@@ -752,7 +752,8 @@ function smRepSet(n){ try{ localStorage.setItem('rep.samaa',String(n)) }catch(e)
 function smKeyOf(){ return SMPGS?SMPGS.join(','):'' }
 function smPlaying(){ try{ return !!(SMPGS && window.SMSRC===smKeyOf() && window.playing && window.audio && !window.audio.paused) }catch(e){ return false } }
 function smSync(){
-  var on=smPlaying(), c=document.getElementById('smcard');
+  var on=false; try{ on=!!(SMPGS && window.SMSRC===smKeyOf() && (window.verses||[]).length) }catch(e){}
+  var c=document.getElementById('smcard');
   if(c) c.classList.toggle('on',on);
   var b=document.querySelector('#smcard .aud'); if(b) b.textContent=on?'⏸':'▶';
   try{ if(window.AWTR) window.AWTR.place() }catch(e){}
@@ -765,6 +766,7 @@ function partsRelabel(){
 function samaPlay(){
   if(!SMPGS || !window.AWSM) return;
   if(smPlaying()){ try{ window.audio.pause() }catch(e){} return }
+  [].forEach.call(document.querySelectorAll('#parts .part'),function(c){ if(c.id!=='smcard') c.classList.remove('on') });
   SMREP=smRepGet();
   try{ window.AWSM.playPages(SMPGS.slice(), SMREP) }catch(e){}
 }
@@ -845,7 +847,7 @@ function renderSamaa(){
   }
   var spt=window.startPart;
   if(typeof spt==='function'){
-    window.startPart=function(i,pl){ try{ window.SMSRC=''; window.NPLABEL=(parts[i]&&parts[i].name)||'' }catch(e){} var r=spt.apply(this,arguments); try{ smSync() }catch(e){} return r };
+    window.startPart=function(i,pl){ try{ window.SMSRC=''; window.NPLABEL=(parts[i]&&parts[i].name)||''; var _sc=document.getElementById('smcard'); if(_sc) _sc.classList.remove('on') }catch(e){} var r=spt.apply(this,arguments); try{ smSync() }catch(e){} return r };
   }
   try{
     ['playing','pause','ended'].forEach(function(ev){ window.audio.addEventListener(ev,function(){ setTimeout(function(){ try{ smSync() }catch(e){} },60) }) });
