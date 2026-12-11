@@ -15,7 +15,7 @@ if(!A.getItem('hizbLang'))A.setItem('hizbLang','ar');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6c93a">
-<meta name="build" content="b41">
+<meta name="build" content="b40">
 <link rel="manifest" href="manifest.webmanifest">
 <title>اورادي من الكتاب والسنة</title>
 <style>
@@ -325,7 +325,7 @@ body.hasupd{padding-bottom:96px}
 </style>
   <div class="awsecs">
     <button type="button" class="awsec" id="awSecQuran"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.5 5 8.5 4.5 4 4.5v13c4.5 0 6.5.5 8 2 1.5-1.5 3.5-2 8-2v-13c-4.5 0-6.5.5-8 2z"/><path d="M12 6.5v13"/></svg>أوراد القرآن</button>
-    <button type="button" class="awsec soon" id="awSecHadith"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h11a2 2 0 0 1 2 2v1H7"/><path d="M5 7h12v11a2 2 0 0 0 2 2H7a2 2 0 0 1-2-2z"/><path d="M9 11h6M9 14h6"/></svg>أوراد الحديث<small>باب الإخلاص</small></button>
+    <button type="button" class="awsec soon" id="awSecHadith"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h11a2 2 0 0 1 2 2v1H7"/><path d="M5 7h12v11a2 2 0 0 0 2 2H7a2 2 0 0 1-2-2z"/><path d="M9 11h6M9 14h6"/></svg>أوراد الحديث<small>لسه فاضي</small></button>
     <button type="button" class="awsec soon" id="awSecDhikr"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="1.6"/><circle cx="18" cy="8" r="1.6"/><circle cx="20" cy="14" r="1.6"/><circle cx="16" cy="19" r="1.6"/><circle cx="8" cy="19" r="1.6"/><circle cx="4" cy="14" r="1.6"/><circle cx="6" cy="8" r="1.6"/><circle cx="12" cy="12" r="2.2"/></svg>أوراد الذكر<small>لسه فاضي</small></button>
   </div>
   <div class="wklabel">دورة ١٢ أسبوع — دوسي على أي أسبوع يفتح جدوله</div>
@@ -405,11 +405,10 @@ body.hasupd{padding-bottom:96px}
   </div>
   <div class="awpg" id="awPgHadith">
     <h1 style="text-align:center;font-size:22px;color:var(--pur);margin:4px 0 10px">أوراد الحديث</h1>
-    <div id="hdTabs" style="display:none"><button type="button" class="on" data-k="new">جديد</button><button type="button" data-k="rev">مراجعة</button></div>
-    <div id="hdBar" style="display:none"><button type="button" id="hdAll">▶ شغّل الكل</button><select id="hdAllRep" aria-label="تكرار الكل"></select><span id="hdCnt">٠ من ٠</span></div>
-    <p class="sub" id="hdMsg" style="display:none"></p>
-    <div id="hdList" style="display:none"></div>
-    <div id="hdCard"></div>
+    <div id="hdTabs"><button type="button" class="on" data-k="new">جديد</button><button type="button" data-k="rev">مراجعة</button></div>
+    <div id="hdBar"><button type="button" id="hdAll">▶ شغّل الكل</button><select id="hdAllRep" aria-label="تكرار الكل"></select><span id="hdCnt">٠ من ٠</span></div>
+    <p class="sub" id="hdMsg" style="text-align:center;min-height:16px;margin:0 0 4px"></p>
+    <div id="hdList"></div>
   </div>
   <div class="awpg" id="awPgDhikr">
     <h1 style="text-align:center;font-size:22px;color:var(--pur);margin:6px 0 12px">أوراد الذكر</h1>
@@ -2620,7 +2619,7 @@ main{padding:10px 12px 90px}
   var soon=document.getElementById('awSoon'), st=document.getElementById('awSoonTitle');
   function openSoon(t){ st.textContent=t; soon.hidden=false }
   document.getElementById('awSecQuran').onclick=function(){ try{ MENUW=WEEK; useWeek(WEEK); drawWeeks(); openWeeks(); }catch(e){} };
-  document.getElementById('awSecHadith').onclick=function(){ try{ window.awGoPage(1) }catch(e){ openSoon('أوراد الحديث') } };
+  document.getElementById('awSecHadith').onclick=function(){ openSoon('أوراد الحديث') };
   document.getElementById('awSecDhikr').onclick=function(){ openSoon('أوراد الذكر') };
   document.getElementById('awSoonBack').onclick=function(){ soon.hidden=true };
 })();
@@ -2640,8 +2639,6 @@ main{padding:10px 12px 90px}
   setOn(idx());
 })();
 </script>
-<script src="hadith-pages-a.js"></script>
-<script src="hadith-pages-b.js"></script>
 <script>
 (function(){
   var KEY='aw_hadith_done_v1', KIND='new', DATA=[], OPEN={};
@@ -2821,72 +2818,6 @@ main{padding:10px 12px 90px}
   if(sh) sh.onclick=function(){ try{ closeWeeks() }catch(e){} try{ awGoPage(1) }catch(e){} };
   render(); loadData();
 })();
-</script>
-<script>
-(function(){
-  var box=document.getElementById('hdCard'); if(!box) return;
-  var KEY='aw_hadith_done_v1';
-  var AUDIO='https://jannat-hadith-wird.surge.sh/hadith-audio.mp3';
-  var VIDEO='https://jannat-hadith-wird.surge.sh/hadith-video.mp4';
-  var H=[
-   {n:1,name:'عمر بن الخطاب',m:['m1'],s:['s01','s02','s03'],g:''},
-   {n:2,name:'عائشة',m:['m1'],s:['s04','s05'],g:'الشرح بعده ناقص: الصفحات ١٩–٢١ مش في الملف اللي بعتّيه.'},
-   {n:3,name:'جابر بن عبد الله',m:['m2'],s:['s06','s07'],g:'الشرح بعده ناقص: الصفحات ٢٤–٢٧ مش في الملف.'},
-   {n:4,name:'أبو هريرة',m:['m2'],s:['s08','s09'],g:''},
-   {n:5,name:'أبو موسى الأشعري',m:['m2'],s:['s10','s11'],g:'الشرح بعده ناقص: الصفحات ٣٢–٣٥ مش في الملف.'},
-   {n:6,name:'ابن عباس',m:['m2'],s:['s12','s13'],g:'الشرح بعده ناقص: الصفحات ٣٨–٣٩ مش في الملف.'}
-  ];
-  var LABEL={m1:'المتن — صفحة ٢٠',m2:'المتن — صفحة ٢١',s01:'الشرح — صفحة ١٤',s02:'الشرح — صفحة ١٥',s03:'الشرح — صفحة ١٦',s04:'الشرح — صفحة ١٧',s05:'الشرح — صفحة ١٨',s06:'الشرح — صفحة ٢٢',s07:'الشرح — صفحة ٢٣',s08:'الشرح — صفحة ٢٨',s09:'الشرح — صفحة ٢٩',s10:'الشرح — صفحة ٣٠',s11:'الشرح — صفحة ٣١',s12:'الشرح — صفحة ٣٦',s13:'الشرح — صفحة ٣٧'};
-  function ar(n){ return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]}) }
-  function done(){ try{ var a=JSON.parse(localStorage.getItem(KEY)||'[]'); return Object.prototype.toString.call(a)==='[object Array]'?a:[] }catch(e){ return [] } }
-  function setDone(a){ try{ localStorage.setItem(KEY,JSON.stringify(a)) }catch(e){} }
-  function img(k){
-    var P=window.HDPAGES||{}, u=P[k];
-    if(!u) return '<div style="padding:14px;text-align:center;border:2px dashed #d9c7d4;border-radius:12px;margin:6px 0;font-size:13px;color:#8a6f86">الصورة مش موجودة</div>';
-    return '<div style="font-size:11px;color:#9a7f92;margin:8px 2px 0">'+LABEL[k]+'</div><img loading="lazy" alt="'+LABEL[k]+'" data-zoom="1" src="'+u+'" style="width:100%;display:block;border-radius:12px;margin:4px 0 6px;border:1px solid #e7d7e3">';
-  }
-  function paint(){
-    var d=done(), c=0; H.forEach(function(h){ if(d.indexOf('hd-ikhlas-'+h.n)>=0) c++ });
-    var h='';
-    h+='<div style="background:#fff;border:2px solid #efdcea;border-radius:18px;padding:12px;margin:0 0 12px">';
-    h+='<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px"><b style="color:var(--pur);font-size:16px">باب الإخلاص وإحضار النية</b><span style="font-size:12px;color:#7d6076">'+ar(c)+' من '+ar(H.length)+'</span></div>';
-    h+='<p style="font-size:12px;color:#7d6076;margin:0 0 10px">مختصر رياض الصالحين · صفحة ٢٠–٢١ · '+ar(H.length)+' أحاديث</p>';
-    h+='<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px">';
-    H.forEach(function(x){ var on=d.indexOf('hd-ikhlas-'+x.n)>=0;
-      h+='<button type="button" data-mark="'+x.n+'" style="font-family:inherit;font-size:13px;font-weight:900;min-height:40px;padding:0 12px;border-radius:12px;border:2px solid '+(on?'#1d8a76':'#efdcea')+';background:'+(on?'#e6f7f3':'#fff')+';color:'+(on?'#146b5b':'#7d6076')+'">'+(on?'✓ ':'')+'حديث '+ar(x.n)+'</button>';
-    });
-    h+='</div>';
-    h+='<h3 style="font-size:15px;color:var(--pur);margin:16px 0 4px">١. المتن</h3>';
-    h+=img('m1')+img('m2');
-    h+='<h3 style="font-size:15px;color:var(--pur);margin:18px 0 4px">٢. الشرح</h3>';
-    H.forEach(function(x){
-      h+='<div style="margin:12px 0 2px;font-size:13px;font-weight:900;color:#6b4b63">حديث '+ar(x.n)+' — '+x.name+'</div>';
-      x.s.forEach(function(k){ h+=img(k) });
-      if(x.g) h+='<div style="padding:10px;text-align:center;border:2px dashed #d9c7d4;border-radius:12px;margin:6px 0;font-size:12px;color:#8a6f86">'+x.g+'</div>';
-    });
-    h+='<h3 style="font-size:15px;color:var(--pur);margin:18px 0 4px">٣. الصوت</h3>';
-    h+='<audio controls preload="none" src="'+AUDIO+'" style="width:100%;margin:6px 0"></audio>';
-    h+='<h3 style="font-size:15px;color:var(--pur);margin:18px 0 4px">٤. الفيديو</h3>';
-    h+='<video controls preload="none" playsinline src="'+VIDEO+'" style="width:100%;border-radius:12px;margin:6px 0;background:#000"></video>';
-    h+='</div>';
-    box.innerHTML=h;
-  }
-  function zoom(src){
-    var o=document.createElement('div');
-    o.style.cssText='position:fixed;inset:0;background:rgba(30,10,25,.97);z-index:9999;overflow:auto;padding:10px';
-    o.innerHTML='<div style="margin-bottom:6px"><button type="button" style="font-family:inherit;font-size:15px;font-weight:900;border:0;border-radius:10px;padding:8px 14px;background:#fff;color:#5c2b4e">✕ قفل</button></div><img src="'+src+'" style="width:100%;max-width:1400px;display:block;margin:0 auto;border-radius:8px">';
-    o.addEventListener('click',function(ev){ if(ev.target===o||ev.target.tagName==='BUTTON') o.remove() });
-    document.body.appendChild(o);
-  }
-  box.addEventListener('click',function(e){
-    var m=e.target.closest?e.target.closest('[data-mark]'):null;
-    if(m){ var id='hd-ikhlas-'+m.getAttribute('data-mark'), d=done(), i=d.indexOf(id); if(i>=0){d.splice(i,1)}else{d.push(id)} setDone(d); paint(); return }
-    var im=e.target.closest?e.target.closest('img[data-zoom]'):null;
-    if(im){ zoom(im.src) }
-  });
-  paint();
-})();
-
 </script>
 <script>
 /* ===== يوم الهمة — الخميس: تايمر واحد لهدف اليوم + عدّاد جلسات مستقل ===== */
