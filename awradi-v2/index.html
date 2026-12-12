@@ -545,6 +545,7 @@ document.getElementById('dCard').onclick=function(){ this.parentNode.parentNode.
 document.getElementById('dCard7').onclick=function(){ this.parentNode.parentNode.classList.remove('on'); openCard('h7') };
 document.getElementById('startBtn').onclick=function(){ openCard('h1') };
 document.getElementById('babRow').onclick=function(){ openBab(1) };
+var ORD={1:'الأول',2:'الثاني',3:'الثالث',4:'الرابع',5:'الخامس',6:'السادس',7:'السابع'};
 function openBab(no){
   var ids=ORDER.filter(function(id){ return HADITHS[id].babNo===no });
   var list=document.getElementById('babList'); list.innerHTML='';
@@ -553,7 +554,7 @@ function openBab(no){
     var d=document.createElement('div'); d.className='bab';
     var meta=(H.sharh.length?('الشرح '+ar(H.sharh.length)+' شريحة'):'الشرح لسه');
     if(H.quiz.length) meta+=' · اختبار';
-    d.innerHTML='<div class="n">'+ar(H.no)+'</div><div class="t">الحديث '+ar(H.no)+'<div class="m">'+meta+'</div></div>'+
+    d.innerHTML='<div class="n">'+ar(H.no)+'</div><div class="t">الحديث '+ORD[H.no]+'<div class="m">'+meta+'</div></div>'+
       '<span class="badge '+(done?'t':'g')+'">'+(done?'✓ محفوظ':'لم يُحفظ')+'</span>';
     d.onclick=function(){ openCard(id) };
     list.appendChild(d);
