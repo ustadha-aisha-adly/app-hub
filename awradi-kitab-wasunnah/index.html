@@ -15,7 +15,7 @@ if(!A.getItem('hizbLang'))A.setItem('hizbLang','ar');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6c93a">
-<meta name="build" content="b41">
+<meta name="build" content="b42">
 <link rel="manifest" href="manifest.webmanifest">
 <title>اورادي من الكتاب والسنة</title>
 <style>
@@ -1235,7 +1235,7 @@ document.getElementById('back').onclick=function(){
 };
 var LASTSUB=false;
 window.addEventListener('popstate',function(e){
-  var st=e.state||{};
+  var st=e.state||{}; if(st.aw) return;
   if(!e.state && LASTSUB){ LASTSUB=false; closeWeeks(true); showDay(CURK,false); pushView({view:'day',day:CURK,week:WEEK}); return }
   LASTSUB=false;
   var ov=document.getElementById('imgov');
@@ -2873,10 +2873,11 @@ main{padding:10px 12px 90px}
   }
   function zoom(src){
     var o=document.createElement('div');
+    o.id='hdzoom';
     o.style.cssText='position:fixed;inset:0;background:rgba(30,10,25,.97);z-index:9999;overflow:auto;padding:10px';
     o.innerHTML='<div style="margin-bottom:6px"><button type="button" style="font-family:inherit;font-size:15px;font-weight:900;border:0;border-radius:10px;padding:8px 14px;background:#fff;color:#5c2b4e">✕ قفل</button></div><img src="'+src+'" style="width:100%;max-width:1400px;display:block;margin:0 auto;border-radius:8px">';
-    o.addEventListener('click',function(ev){ if(ev.target===o||ev.target.tagName==='BUTTON') o.remove() });
-    document.body.appendChild(o);
+    o.addEventListener('click',function(ev){ if(ev.target===o||ev.target.tagName==='BUTTON'){ try{ if(history.state&&history.state.aw==='zoom'){ history.back(); return } }catch(e){} o.remove() } });
+    try{ history.pushState({aw:'zoom'},'') }catch(e){} document.body.appendChild(o);
   }
   box.addEventListener('click',function(e){
     var m=e.target.closest?e.target.closest('[data-mark]'):null;
@@ -3012,5 +3013,21 @@ main{padding:10px 12px 90px}
 })();
 </script>
 
+<script>
+(function(){
+  function curPage(){ try{ return window.awPage?window.awPage():0 }catch(e){ return 0 } }
+  var orig=window.awGoPage;
+  window.awGoPage=function(i){
+    var p=curPage();
+    if(i!==p){ try{ history.pushState({aw:'page',i:i},'') }catch(e){} }
+    if(orig) orig(i);
+  };
+  window.addEventListener('popstate',function(e){
+    var st=e.state||{};
+    if(st.aw==='page'){ if(orig) orig(st.i||0); return }
+    if(st.aw==='zoom'){ var z=document.getElementById('hdzoom'); if(z) z.remove(); return }
+  });
+})();
+</script>
 </body>
 </html>
