@@ -125,7 +125,19 @@ body{background:#fdf9f9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
     <div class="t">باب التوبة<div class="m" id="bab2Meta">الحديث ٧ · آخر الملف</div></div>
     <span class="badge t" id="bab2Badge">متاح</span>
   </div>
-  <p class="note">نسخة تجريبية — متون الأحاديث السبعة كاملة زي المطبوع، وشرح الحديث ١ و٧ جاهز. الباقي بعد المراجعة.</p>
+  <p class="note">نسخة تجريبية — متون الأحاديث السبعة كاملة زي المطبوع، والشرح مكتوب للسبعة من الكتاب حرفيًا. الاختبارات: حديث ١ بس لحد ما تراجعيها.</p>
+</div>
+
+<!-- ============ view: chapter list ============ -->
+<div class="wrap" id="vBab" style="display:none">
+  <div class="row" style="justify-content:space-between;margin:4px 1px 7px">
+    <button class="pill" id="backHome" style="border:0;font-family:inherit">→ الرئيسية</button>
+    <span class="badge" id="babTitleBadge">باب ١</span>
+    <span class="badge g" id="babCount">—</span>
+  </div>
+  <div class="h" id="babHead" style="margin:6px 4px 10px">—</div>
+  <div id="babList"></div>
+  <p class="note">اضغطي على أي حديث يفتح كارت الحديث: المتن، الشرح، والاختبار.</p>
 </div>
 
 <!-- ============ view: hadith card ============ -->
@@ -190,8 +202,8 @@ body{background:#fdf9f9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
 <div class="side" id="side">
   <div class="drawer">
     <div class="h">الأبواب</div>
-    <div class="dit on"><span class="ico">📖</span> باب الإخلاص وإحضار النية</div>
-    <div class="dit"><span class="ico">📖</span> باب التوبة</div>
+    <div class="dit on" id="dBab1"><span class="ico">📖</span> باب الإخلاص وإحضار النية</div>
+    <div class="dit" id="dBab2"><span class="ico">📖</span> باب التوبة</div>
     <div class="dit"><span class="ico">📖</span> باب الصبر</div>
     <div class="sec">الحديث</div>
     <div class="dit" id="dHome"><span class="ico">🗓</span> الأوراد لليوم</div>
@@ -401,6 +413,7 @@ var cur={id:'h1',tab:'matn',mi:0,si:0};
 function show(v){
   document.getElementById('vHome').style.display=(v==='home'?'block':'none');
   document.getElementById('vCard').style.display=(v==='card'?'block':'none');
+  document.getElementById('vBab').style.display=(v==='bab'?'block':'none');
   window.scrollTo(0,0);
 }
 function setTab(t){
@@ -531,9 +544,32 @@ document.getElementById('dHome').onclick=function(){ this.parentNode.parentNode.
 document.getElementById('dCard').onclick=function(){ this.parentNode.parentNode.classList.remove('on'); openCard('h1') };
 document.getElementById('dCard7').onclick=function(){ this.parentNode.parentNode.classList.remove('on'); openCard('h7') };
 document.getElementById('startBtn').onclick=function(){ openCard('h1') };
-document.getElementById('babRow').onclick=function(){ openCard('h1') };
+document.getElementById('babRow').onclick=function(){ openBab(1) };
+function openBab(no){
+  var ids=ORDER.filter(function(id){ return HADITHS[id].babNo===no });
+  var list=document.getElementById('babList'); list.innerHTML='';
+  ids.forEach(function(id){
+    var H=HADITHS[id], done=isDone(id);
+    var d=document.createElement('div'); d.className='bab';
+    var meta=(H.sharh.length?('الشرح '+ar(H.sharh.length)+' شريحة'):'الشرح لسه');
+    if(H.quiz.length) meta+=' · اختبار';
+    d.innerHTML='<div class="n">'+ar(H.no)+'</div><div class="t">الحديث '+ar(H.no)+'<div class="m">'+meta+'</div></div>'+
+      '<span class="badge '+(done?'t':'g')+'">'+(done?'✓ محفوظ':'لم يُحفظ')+'</span>';
+    d.onclick=function(){ openCard(id) };
+    list.appendChild(d);
+  });
+  if(ids.length){
+    document.getElementById('babHead').textContent=HADITHS[ids[0]].bab;
+    document.getElementById('babTitleBadge').textContent='باب '+ar(no);
+    document.getElementById('babCount').textContent=ar(ids.length)+' أحاديث';
+  }
+  show('bab');
+}
 document.getElementById('babRow2').onclick=function(){ openCard('h7') };
-document.getElementById('backAbwab').onclick=function(){ show('home') };
+document.getElementById('backAbwab').onclick=function(){ if(HADITHS[cur.id].babNo===1) openBab(1); else show('home') };
+document.getElementById('backHome').onclick=function(){ show('home') };
+document.getElementById('dBab1').onclick=function(){ this.parentNode.parentNode.classList.remove('on'); openBab(1) };
+document.getElementById('dBab2').onclick=function(){ this.parentNode.parentNode.classList.remove('on'); openCard('h7') };
 function openCard(id){
   if(id) cur.id=id;
   show('card');
