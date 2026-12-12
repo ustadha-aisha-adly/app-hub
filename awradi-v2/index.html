@@ -222,7 +222,15 @@ var AUDIO={
   base:'https://jannat-hadith-wird.surge.sh/',
   fallback:'hadith-audio.mp3',              /* ملف واحد للباب كله دلوقتي */
   perHadith:{},                              /* يتكتب هنا: {h1:'ikhlas-h1.mp3'} */
-  seg:{h1:{s:0,e:0}}                         /* حدود الجزء لو الملف واحد (ثواني، 0 = للنهاية) */
+  seg:{                                     /* حدود كل حديث جوه الملف الواحد (ثواني) — الملف الأصلي زي ما هو */
+    h1:{s:6.8,e:34.5},
+    h2:{s:34.5,e:63.5},
+    h3:{s:63.5,e:84.85},
+    h4:{s:84.85,e:98.95},
+    h5:{s:98.95,e:123.3},
+    h6:{s:123.3,e:165.6},
+    h7:{s:166.55,e:182.35}
+  }
 };
 function audioFor(id){
   var f=AUDIO.perHadith[id]||AUDIO.fallback;
@@ -479,7 +487,7 @@ function initPlayer(id){
     var end=seg.e>0?seg.e:dur;
     document.getElementById('plDur').textContent=fmt(end-seg.s);
     document.getElementById('plNote').textContent=a.whole
-      ? 'الصوت ملف واحد للبابين (٣:٠٢) — حديث ٧ في آخر الملف. المشغل جاهز لملف مستقل لكل حديث من غير أي إعادة بناء.'
+      ? 'صوت الحديث ده لوحده (مقطع من الملف الأصلي) — التكرار بيعيد الحديث ده بس.'
       : 'ملف صوت مستقل لهذا الحديث.';
   };
   audio.ontimeupdate=function(){
