@@ -15,7 +15,7 @@ if(!A.getItem('hizbLang'))A.setItem('hizbLang','ar');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6c93a">
-<meta name="build" content="b42">
+<meta name="build" content="b43">
 <link rel="manifest" href="manifest.webmanifest">
 <title>اورادي من الكتاب والسنة</title>
 <style>
@@ -3016,16 +3016,19 @@ main{padding:10px 12px 90px}
 <script>
 (function(){
   function curPage(){ try{ return window.awPage?window.awPage():0 }catch(e){ return 0 } }
+  var BASE=curPage();
   var orig=window.awGoPage;
   window.awGoPage=function(i){
     var p=curPage();
-    if(i!==p){ try{ history.pushState({aw:'page',i:i},'') }catch(e){} }
+    if(i!==p){ try{ history.pushState({aw:'page',i:i,from:p},'') }catch(e){} }
     if(orig) orig(i);
   };
   window.addEventListener('popstate',function(e){
     var st=e.state||{};
-    if(st.aw==='page'){ if(orig) orig(st.i||0); return }
-    if(st.aw==='zoom'){ var z=document.getElementById('hdzoom'); if(z) z.remove(); return }
+    var z=document.getElementById('hdzoom');
+    if(z){ try{ z.remove() }catch(x){} if(st.aw==='zoom') return }
+    if(st.aw==='page'){ if(orig) orig(st.i!=null?st.i:BASE); return }
+    if(!st.aw && z){ if(orig) orig(BASE) }
   });
 })();
 </script>
