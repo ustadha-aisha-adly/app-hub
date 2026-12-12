@@ -479,7 +479,7 @@ function step(which,dir){
 var audio=null, speed=1, rep=1, repCount=0, seg={s:0,e:0};
 function fmt(t){ t=Math.max(0,Math.floor(t||0)); return Math.floor(t/60)+':'+('0'+(t%60)).slice(-2) }
 function initPlayer(id){
-  var a=audioFor(id); seg={s:a.s,e:a.e};
+  var a=audioFor(id); seg={s:a.s,e:a.e}; repCount=0;
   if(!audio){ audio=new Audio(); audio.preload='metadata'; }
   audio.src=a.src; audio.playbackRate=speed; audio.loop=false;
   audio.onloadedmetadata=function(){
@@ -494,7 +494,11 @@ function initPlayer(id){
     var cur=audio.currentTime-seg.s, tot=(seg.e>0?seg.e:audio.duration)-seg.s;
     document.getElementById('plCur').textContent=fmt(cur);
     document.getElementById('plFill').style.width=(tot>0?Math.min(100,cur/tot*100):0)+'%';
-    if(seg.e>0 && audio.currentTime>=seg.e){ audio.pause(); audio.currentTime=seg.s; setPlayIcon(false); }
+    if(seg.e>0 && audio.currentTime>=seg.e){
+      var again=(rep===0) || (repCount+1<rep);
+      if(again){ repCount++; audio.currentTime=seg.s; audio.play(); }
+      else { audio.pause(); audio.currentTime=seg.s; setPlayIcon(false); repCount=0; }
+    }
   };
   audio.onended=function(){
     if(rep===0) { audio.currentTime=seg.s; audio.play(); return; }
