@@ -8,7 +8,8 @@
 :root{--ink:#2a2233;--mute:#6f6578;--pink:#f1cde1;--pinkbg:#fdf2f8;--pur:#5a2b8c;--pur2:#7b3fb0;--teal:#2db39a;--yel:#f6c93a;--card:#fff}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
-body{background:#fdf9f9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cg fill='%23f9d3e4'%3E%3Ccircle cx='45' cy='30' r='9'/%3E%3Ccircle cx='58' cy='40' r='9'/%3E%3Ccircle cx='53' cy='55' r='9'/%3E%3Ccircle cx='37' cy='55' r='9'/%3E%3Ccircle cx='32' cy='40' r='9'/%3E%3C/g%3E%3Ccircle cx='45' cy='44' r='6' fill='%232db39a' opacity='.35'/%3E%3C/svg%3E") repeat;color:var(--ink);font-family:"Segoe UI",Tahoma,system-ui,sans-serif;padding:0 0 30px}
+body{background:#ece7f0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cg fill='%23f9d3e4'%3E%3Ccircle cx='45' cy='30' r='9'/%3E%3Ccircle cx='58' cy='40' r='9'/%3E%3Ccircle cx='53' cy='55' r='9'/%3E%3Ccircle cx='37' cy='55' r='9'/%3E%3Ccircle cx='32' cy='40' r='9'/%3E%3C/g%3E%3Ccircle cx='45' cy='44' r='6' fill='%232db39a' opacity='.35'/%3E%3C/svg%3E") repeat;color:var(--ink);font-family:"Segoe UI",Tahoma,system-ui,sans-serif;padding:0 0 24px;box-shadow:0 0 0 1px #ddd4e4}
+.phone{width:390px;max-width:100%;margin:0 auto;min-height:844px;position:relative;overflow:hidden;background:#fdf9f9 url(
 .hdr{background:linear-gradient(135deg,#5a2b8c,#8b45c4);color:#fff;display:flex;align-items:center;gap:10px;padding:14px 12px;border-radius:0 0 18px 18px;box-shadow:0 4px 14px rgba(90,43,140,.25)}
 .hdr .ttl{flex:1;text-align:center;font-size:17px;font-weight:700}
 .hbtn{width:42px;height:38px;border-radius:12px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px}
@@ -30,6 +31,7 @@ body{background:#fdf9f9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
 .bab .n{width:34px;height:34px;border-radius:11px;background:var(--pinkbg);border:1px solid var(--pink);color:var(--pur);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;flex:0 0 auto}
 .bab .t{flex:1;font-size:15px;font-weight:700}
 .bab .m{font-size:12px;color:var(--mute)}
+.bab .badge{flex:0 0 auto}
 .slides{position:relative}
 .slide{display:none;background:linear-gradient(180deg,#fff,#fffdfe);border:1.5px solid #f3dcea;border-radius:16px;padding:18px 16px;min-height:200px}
 .slide.on{display:block}
@@ -67,7 +69,7 @@ body{background:#fdf9f9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
 .score{display:flex;align-items:center;gap:10px;background:#fffdf3;border:1.5px solid #f6e6b8;border-radius:14px;padding:11px 12px;font-size:14px;font-weight:800;color:#8a6a12}
 .dl{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mute);margin-top:9px}
 .gate{background:#fff;border:1.5px dashed #e0c9dd;border-radius:16px;padding:14px;text-align:center;font-size:14px;color:var(--mute);margin:10px 0}
-.side{position:fixed;inset:0;background:rgba(40,20,60,.45);display:none;z-index:50}
+.side{position:absolute;inset:0;background:rgba(40,20,60,.45);display:none;z-index:50}
 .side.on{display:block}
 .drawer{position:absolute;inset-inline-start:0;top:0;bottom:0;width:80%;max-width:320px;background:#fff;border-start-end-radius:20px;padding:16px 14px;overflow:auto}
 .drawer .h{margin-bottom:10px}
@@ -78,7 +80,7 @@ body{background:#fdf9f9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
 </style>
 </head>
 <body>
-
+<div class="phone">
 <div class="hdr">
   <div class="hbtn" id="menuBtn">☰</div>
   <div class="ttl">أورادي من الكتاب والسنة</div>
@@ -252,7 +254,7 @@ body{background:#fdf9f9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
 <div class="side" id="side">
   <div class="drawer">
     <div class="h">الأبواب</div>
-    <div class="dit ico on"><span class="ico">📖</span> باب الإخلاص وإحضار النية</div>
+    <div class="dit on"><span class="ico">📖</span> باب الإخلاص وإحضار النية</div>
     <div class="dit"><span class="ico">📖</span> باب التوبة</div>
     <div class="dit"><span class="ico">📖</span> باب الصبر</div>
     <div style="height:14px"></div>
@@ -260,6 +262,7 @@ body{background:#fdf9f9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
     <div class="dit"><span class="ico">🔊</span> مشغّل الصوت</div>
     <div class="dit"><span class="ico">⚙</span> الإعدادات</div>
   </div>
+</div>
 </div>
 
 <script>
