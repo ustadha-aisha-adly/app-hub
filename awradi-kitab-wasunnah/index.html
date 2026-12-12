@@ -15,7 +15,7 @@ if(!A.getItem('hizbLang'))A.setItem('hizbLang','ar');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6c93a">
-<meta name="build" content="b43">
+<meta name="build" content="b44">
 <link rel="manifest" href="manifest.webmanifest">
 <title>اورادي من الكتاب والسنة</title>
 <style>
@@ -3028,7 +3028,7 @@ main{padding:10px 12px 90px}
     var z=document.getElementById('hdzoom');
     if(z){ try{ z.remove() }catch(x){} if(st.aw==='zoom') return }
     if(st.aw==='page'){ if(orig) orig(st.i!=null?st.i:BASE); return }
-    if(!st.aw && z){ if(orig) orig(BASE) }
+    if(curPage()!==BASE && orig) orig(BASE);
   });
 })();
 </script>
