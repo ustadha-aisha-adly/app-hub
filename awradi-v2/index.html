@@ -111,7 +111,7 @@ body{background:#fdf9f9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
 
   <div class="row" style="justify-content:space-between;margin:12px 4px 0">
     <div class="h" style="margin:0">الأبواب</div>
-    <span class="sub">١ باب متاح</span>
+    <span class="sub">٢ باب متاح</span>
   </div>
   <div class="bab" id="babRow">
     <div class="n">١</div>
@@ -262,6 +262,7 @@ var SCHEDULE={
 
 var DONE_KEY='awh2_done_v1';
 
+function ar(n){ return String(n).replace(/[0-9]/g,function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d] }) }
 function loadDone(){ try{ return JSON.parse(localStorage.getItem(DONE_KEY)||'{}') }catch(e){ return {} } }
 function saveDone(o){ try{ localStorage.setItem(DONE_KEY,JSON.stringify(o)) }catch(e){} }
 function isDone(id){ return !!loadDone()[id] }
@@ -279,7 +280,7 @@ function renderHome(){
   document.getElementById('todaySub').textContent=t.name+' · '+t.date+' · '+HADITHS.h1.bab;
   if(day){
     var ids=(day.jadid||[]).slice();
-    document.getElementById('todayBadge').textContent=(day.jadid&&day.jadid.length)?('الحديث '+day.jadid.map(function(id){return HADITHS[id].no}).join('، ')):'—';
+    document.getElementById('todayBadge').textContent=(day.jadid&&day.jadid.length)?('الحديث '+day.jadid.map(function(id){return ar(HADITHS[id].no)}).join('، ')):'—';
     document.getElementById('todayCount').textContent='جديد '+((day.jadid||[]).length)+' · مراجعة '+((day.murajaa||[]).length)+' · شرح '+((day.sharh||[]).length);
     document.getElementById('todayProg').style.width=Math.round(n/ORDER.length*100)+'%';
   } else {
@@ -435,7 +436,7 @@ document.getElementById('backAbwab').onclick=function(){ show('home') };
 function openCard(id){
   if(id) cur.id=id;
   show('card');
-  document.getElementById('hNo').textContent='الحديث '+HADITHS[cur.id].no+' من ٧';
+  document.getElementById('hNo').textContent='الحديث '+ar(HADITHS[cur.id].no)+' من ٧';
   buildSlides(cur.id); renderQuiz(cur.id); markDone(); initPlayer(cur.id);
   cur.mi=0; cur.si=0; setTab('matn');
 }
