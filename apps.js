@@ -66,20 +66,6 @@ window.APPS = [
         status: 'soon',
     },
     {
-        name: 'عمره فيما أفناه',
-        detail: 'يومك وساعاته',
-        icon: 'clock',
-        href: 'https://ustadha-aisha-adly.github.io/hizb-player/ayf-7k2q/',
-        status: 'live',
-    },
-    {
-        name: 'حاجات مهمة',
-        detail: 'أرقام وأوراق وروشتات وعلاجات',
-        icon: 'grid',
-        href: 'https://ustadha-aisha-adly.github.io/app-hub/hagat/',
-        status: 'live',
-    },
-    {
         name: 'المنصة',
         detail: 'الدروس والتقارير',
         icon: 'layers',
