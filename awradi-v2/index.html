@@ -450,13 +450,20 @@ function step(which,dir){
   var H=HADITHS[cur.id];
   var arr=(which==='matn'?H.matn:H.sharh);
   var key=(which==='matn'?'mi':'si');
-  var i=cur[key]+dir; if(i<0||i>=arr.length) return;
-  cur[key]=i;
-  var box=document.getElementById(which==='matn'?'matnSlides':'sharhSlides');
-  [].forEach.call(box.children,function(el,k){ el.classList.toggle('on',k===i) });
-  var dots=document.getElementById(which==='matn'?'matnDots':'sharhDots');
-  [].forEach.call(dots.children,function(el,k){ el.classList.toggle('on',k===i) });
-  window.scrollTo(0,0);
+  var i=cur[key]+dir;
+  if(i>=0 && i<arr.length){
+    cur[key]=i;
+    var box=document.getElementById(which==='matn'?'matnSlides':'sharhSlides');
+    [].forEach.call(box.children,function(el,k){ el.classList.toggle('on',k===i) });
+    var dots=document.getElementById(which==='matn'?'matnDots':'sharhDots');
+    [].forEach.call(dots.children,function(el,k){ el.classList.toggle('on',k===i) });
+    window.scrollTo(0,0);
+    return;
+  }
+  /* خلصنا شرائح التاب الحالي: السابق/التالي ينقلوا للحديث اللي قبله أو بعده */
+  var k=ORDER.indexOf(cur.id)+dir;
+  if(k<0 || k>=ORDER.length) return;
+  openCard(ORDER[k]);
 }
 
 /* ================= player ================= */
