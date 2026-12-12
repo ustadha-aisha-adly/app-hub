@@ -554,7 +554,7 @@ function openBab(no){
     var d=document.createElement('div'); d.className='bab';
     var meta=(H.sharh.length?('الشرح '+ar(H.sharh.length)+' شريحة'):'الشرح لسه');
     if(H.quiz.length) meta+=' · اختبار';
-    d.innerHTML='<div class="n">'+ar(H.no)+'</div><div class="t">الحديث '+ORD[H.no]+'<div class="m">'+meta+'</div></div>'+
+    d.innerHTML='<div class="t">الحديث '+ORD[H.no]+'<div class="m">'+meta+'</div></div>'+
       '<span class="badge '+(done?'t':'g')+'">'+(done?'✓ محفوظ':'لم يُحفظ')+'</span>';
     d.onclick=function(){ openCard(id) };
     list.appendChild(d);
