@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>موك — أوراد الحديث</title>
+<style>
+:root{--ink:#2a2233;--mute:#6f6578;--pink:#f1cde1;--pinkbg:#fdf2f8;--pur:#5a2b8c;--pur2:#7b3fb0;--teal:#2db39a;--yel:#f6c93a;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:#fdf9f9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cg fill='%23f9d3e4'%3E%3Ccircle cx='45' cy='30' r='9'/%3E%3Ccircle cx='58' cy='40' r='9'/%3E%3Ccircle cx='53' cy='55' r='9'/%3E%3Ccircle cx='37' cy='55' r='9'/%3E%3Ccircle cx='32' cy='40' r='9'/%3E%3C/g%3E%3Ccircle cx='45' cy='44' r='6' fill='%232db39a' opacity='.35'/%3E%3C/svg%3E") repeat;color:var(--ink);font-family:"Segoe UI",Tahoma,system-ui,sans-serif;padding:0 0 30px}
+.hdr{background:linear-gradient(135deg,#5a2b8c,#8b45c4);color:#fff;display:flex;align-items:center;gap:10px;padding:14px 12px;border-radius:0 0 18px 18px;box-shadow:0 4px 14px rgba(90,43,140,.25)}
+.hdr .ttl{flex:1;text-align:center;font-size:17px;font-weight:700}
+.hbtn{width:42px;height:38px;border-radius:12px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px}
+.tabs{display:flex;gap:8px;padding:10px 10px 4px}
+.tab{flex:1;text-align:center;padding:11px 6px;border-radius:14px;background:#fff;border:1.5px solid var(--pink);color:var(--pur);font-size:14.5px;font-weight:700}
+.tab.on{background:linear-gradient(135deg,#5a2b8c,#8b45c4);color:#fff;border-color:#5a2b8c;box-shadow:0 4px 12px rgba(90,43,140,.28)}
+.wrap{padding:8px 10px}
+.card{background:#fff;border:1.5px solid #f3dcea;border-radius:18px;padding:14px;margin:10px 0;box-shadow:0 3px 12px rgba(90,43,140,.07)}
+.h{font-size:17px;font-weight:800;color:var(--pur);margin:0 0 4px}
+.sub{font-size:13px;color:var(--mute)}
+.row{display:flex;align-items:center;gap:10px}
+.badge{background:var(--pinkbg);border:1px solid var(--pink);color:var(--pur);border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:700}
+.badge.t{background:#e7f8f4;border-color:#bfe9e0;color:#1c7f6e}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--pinkbg);border:1px solid var(--pink);color:var(--pur);border-radius:999px;padding:7px 12px;font-size:13.5px;font-weight:700}
+.pill.t{background:linear-gradient(135deg,#2db39a,#25a68e);color:#fff;border-color:#1f9a84}
+.prog{height:9px;border-radius:999px;background:#f0e6ee;overflow:hidden;margin-top:9px}
+.prog>i{display:block;height:100%;background:linear-gradient(90deg,#2db39a,#5a2b8c);border-radius:999px}
+.bab{display:flex;align-items:center;gap:10px;padding:13px 12px;border-radius:14px;background:#fff;border:1.5px solid #f3dcea;margin:9px 0}
+.bab .n{width:34px;height:34px;border-radius:11px;background:var(--pinkbg);border:1px solid var(--pink);color:var(--pur);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;flex:0 0 auto}
+.bab .t{flex:1;font-size:15px;font-weight:700}
+.bab .m{font-size:12px;color:var(--mute)}
+.slides{position:relative}
+.slide{display:none;background:linear-gradient(180deg,#fff,#fffdfe);border:1.5px solid #f3dcea;border-radius:16px;padding:18px 16px;min-height:200px}
+.slide.on{display:block}
+.matn{font-size:22px;line-height:2;font-weight:700;color:#33203f;text-align:center}
+.matn small{display:block;font-size:12.5px;color:var(--mute);font-weight:600;margin-top:12px;line-height:1.8}
+.st{font-size:15px;font-weight:800;color:var(--pur);margin:0 0 10px}
+.txt{font-size:19px;line-height:2.1;font-weight:600;color:#2f2438}
+.li{display:flex;gap:9px;font-size:17px;line-height:1.95;margin:9px 0}
+.li b{color:var(--teal);flex:0 0 auto}
+.dots{display:flex;gap:7px;justify-content:center;margin:12px 0 4px}
+.dot{width:8px;height:8px;border-radius:50%;background:#e6d7e2}
+.dot.on{background:var(--pur);width:20px;border-radius:999px}
+.nav{display:flex;gap:9px;margin-top:10px}
+.nav button{flex:1;padding:12px;border-radius:13px;border:1.5px solid var(--pink);background:#fff;color:var(--pur);font-size:14.5px;font-weight:800;font-family:inherit}
+.nav button.p{background:linear-gradient(135deg,#5a2b8c,#8b45c4);color:#fff;border-color:#5a2b8c}
+.player{background:linear-gradient(135deg,#fbf6ff,#f4fdfb);border:1.5px solid #e8d8f2;border-radius:16px;padding:11px 12px;margin-top:11px}
+.pl-top{display:flex;align-items:center;gap:10px}
+.play{width:46px;height:46px;border-radius:50%;border:0;background:linear-gradient(135deg,#2db39a,#1f9a84);color:#fff;font-size:17px;display:flex;align-items:center;justify-content:center;flex:0 0 auto;box-shadow:0 3px 10px rgba(45,179,154,.35)}
+.pl-mid{flex:1}
+.pl-tm{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mute);margin-bottom:4px;font-variant-numeric:tabular-nums}
+.seek{height:6px;border-radius:999px;background:#e9e1f0;position:relative}
+.seek>i{position:absolute;inset-inline-start:0;top:0;height:100%;width:38%;background:linear-gradient(90deg,#5a2b8c,#2db39a);border-radius:999px}
+.seek>b{position:absolute;top:50%;inset-inline-start:38%;transform:translate(50%,-50%);width:13px;height:13px;border-radius:50%;background:#fff;border:2.5px solid #5a2b8c}
+.pl-btns{display:flex;gap:7px;margin-top:10px}
+.chip{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;padding:9px 4px;border-radius:11px;border:1.5px solid #e3d5ef;background:#fff;color:var(--pur);font-size:13px;font-weight:800;font-family:inherit}
+.chip small{font-size:11px;color:var(--mute);font-weight:600}
+.stabs{display:flex;gap:7px;margin:2px 0 10px}
+.stab{flex:1;text-align:center;padding:10px 4px;border-radius:12px;background:#fff;border:1.5px solid #f0dcea;color:var(--pur);font-size:14px;font-weight:800}
+.stab.on{background:var(--pur);color:#fff;border-color:var(--pur)}
+.q{border:1.5px solid #f3dcea;border-radius:14px;padding:13px;margin:10px 0;background:#fff}
+.qt{font-size:15.5px;font-weight:800;margin:0 0 9px;line-height:1.7}
+.opt{display:block;width:100%;text-align:right;padding:12px 13px;border-radius:12px;border:1.5px solid #eadff0;background:#fdfbfe;color:var(--ink);font-size:15.5px;font-weight:700;font-family:inherit;margin:7px 0;line-height:1.6}
+.opt.ok{border-color:#2db39a;background:#e9faf6;color:#177a68}
+.opt.no{border-color:#e2647a;background:#fdeef1;color:#b03048}
+.score{display:flex;align-items:center;gap:10px;background:#fffdf3;border:1.5px solid #f6e6b8;border-radius:14px;padding:11px 12px;font-size:14px;font-weight:800;color:#8a6a12}
+.dl{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mute);margin-top:9px}
+.gate{background:#fff;border:1.5px dashed #e0c9dd;border-radius:16px;padding:14px;text-align:center;font-size:14px;color:var(--mute);margin:10px 0}
+.side{position:fixed;inset:0;background:rgba(40,20,60,.45);display:none;z-index:50}
+.side.on{display:block}
+.drawer{position:absolute;inset-inline-start:0;top:0;bottom:0;width:80%;max-width:320px;background:#fff;border-start-end-radius:20px;padding:16px 14px;overflow:auto}
+.drawer .h{margin-bottom:10px}
+.dit{display:flex;align-items:center;gap:10px;padding:13px 10px;border-radius:13px;font-size:15px;font-weight:700;color:var(--ink);border-bottom:1px solid #f6ecf3}
+.dit.on{background:var(--pinkbg);color:var(--pur)}
+.ico{width:26px;text-align:center;font-size:16px}
+.note{font-size:12px;color:#9a8fa5;text-align:center;margin:14px 0 0;line-height:1.7}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hbtn" id="menuBtn">☰</div>
+  <div class="ttl">أورادي من الكتاب والسنة</div>
+  <div class="hbtn">⋯</div>
+</div>
+
+<div class="tabs">
+  <div class="tab">أوراد القرآن</div>
+  <div class="tab on">أوراد الحديث</div>
+  <div class="tab">أوراد الذكر</div>
+</div>
+
+<!-- ===== screen 1: today ===== -->
+<div class="wrap" id="s1">
+  <div class="card" style="background:linear-gradient(135deg,#fff,#fdf6ff);border-color:#e3cdf0">
+    <div class="row" style="justify-content:space-between">
+      <div>
+        <div class="h">مقرر اليوم · السبت</div>
+        <div class="sub">١٢ ديسمبر · باب الإخلاص وإحضار النية</div>
+      </div>
+      <span class="badge">الحديث ١ و٢</span>
+    </div>
+    <div class="prog"><i style="width:33%"></i></div>
+    <div class="row" style="justify-content:space-between;margin-top:9px">
+      <span class="sub">٢ من ٦ أحاديث مكتملة</span>
+      <span class="pill t">ابدأ الحديث ١ ▶</span>
+    </div>
+  </div>
+
+  <div class="row" style="justify-content:space-between;margin:14px 4px 2px">
+    <div class="h" style="margin:0">الأبواب</div>
+    <span class="sub">٣ أبواب</span>
+  </div>
+
+  <div class="bab">
+    <div class="n">١</div>
+    <div class="t">باب الإخلاص وإحضار النية<div class="m">٦ أحاديث · ٢ اليوم</div></div>
+    <span class="badge t">جارٍ</span>
+  </div>
+  <div class="bab">
+    <div class="n">٢</div>
+    <div class="t">باب التوبة<div class="m">٤ أحاديث</div></div>
+    <span class="badge">قريبًا</span>
+  </div>
+  <div class="bab">
+    <div class="n">٣</div>
+    <div class="t">باب الصبر<div class="m">٥ أحاديث</div></div>
+    <span class="badge">قريبًا</span>
+  </div>
+  <p class="note">موك تصميمي — الشكل المقترح فقط. نص الشرح منقول بالحرف من شرح رياض الصالحين ص١٤، والتغيير في التنسيق فقط.</p>
+</div>
+
+<!-- ===== screen 2: hadith card ===== -->
+<div class="wrap" id="s2" style="display:none">
+  <div class="row" style="justify-content:space-between;margin:6px 2px 8px">
+    <span class="pill">← الأبواب</span>
+    <span class="badge">الحديث ١ من ٦</span>
+    <span class="badge t">✓ مكتمل</span>
+  </div>
+
+  <div class="stabs">
+    <div class="stab on">المتن</div>
+    <div class="stab">الشرح</div>
+    <div class="stab">الاختبار</div>
+  </div>
+
+  <div class="slides">
+    <div class="slide on">
+      <div class="matn">إنَّما الأعمالُ بالنِّيَّات، وإنَّما لكلِّ امرئٍ ما نَوى.
+        <small>عن عمر بن الخطاب رضي الله عنه · متفق عليه</small>
+      </div>
+    </div>
+    <div class="slide">
+      <div class="matn">فمن كانت هجرتُه إلى الله ورسولِه، فهجرتُه إلى الله ورسولِه.
+        <small>الشطر الثاني من الحديث</small>
+      </div>
+    </div>
+    <div class="slide">
+      <div class="matn">ومن كانت هجرتُه لدنيا يُصيبها أو امرأةٍ يَنكِحُها، فهجرتُه إلى ما هاجَرَ إليه.
+        <small>الشطر الثالث من الحديث</small>
+      </div>
+    </div>
+  </div>
+  <div class="dots"><span class="dot on"></span><span class="dot"></span><span class="dot"></span></div>
+
+  <div class="player">
+    <div class="pl-top">
+      <button class="play">▶</button>
+      <div class="pl-mid">
+        <div class="pl-tm"><span id="t1">0:11</span><span>0:31</span></div>
+        <div class="seek"><i></i><b></b></div>
+      </div>
+    </div>
+    <div class="pl-btns">
+      <button class="chip">⚡ <small>سرعة</small> ١×</button>
+      <button class="chip">⟳ <small>تكرار</small> ×٢</button>
+      <button class="chip">⤓ تحميل</button>
+    </div>
+  </div>
+
+  <div class="nav">
+    <button>→ السابق</button>
+    <button class="p">التالي: الشرح ←</button>
+  </div>
+</div>
+
+<!-- ===== screen 3: sharh slides ===== -->
+<div class="wrap" id="s3" style="display:none">
+  <div class="row" style="justify-content:space-between;margin:6px 2px 8px">
+    <span class="pill">← المتن</span>
+    <span class="badge">الشرح · ٥ شرائح</span>
+    <span class="badge t">ص ١٤</span>
+  </div>
+
+  <div class="slides">
+    <div class="slide on" style="min-height:250px">
+      <div class="txt">هذا حديث عظيم القدر، كثير الفائدة، وهو من الأحاديث التي عليها مدار الإسلام، لأن موضوعه الإخلاص في العمل، وبيان اشتراط النية وأثر ذلك.</div>
+    </div>
+    <div class="slide" style="min-height:250px">
+      <div class="txt">قال الشافعي - رحمه الله تعالى -: «هذا الحديث ثلث العلم، ويدخل في سبعين بابًا في العلم».</div>
+    </div>
+    <div class="slide" style="min-height:250px">
+      <div class="txt">قال ابن عثيمين - رحمه الله -: «وللنية فائدتان:<br><br>أولًا: تمييز العبادات عن بعضها، وذلك كتمييز الصدقة عن قضاء الدين، أو صيام النافلة عن صيام الفريضة.</div>
+    </div>
+    <div class="slide" style="min-height:250px">
+      <div class="txt">ثانيًا: تمييز العادات عن العبادات فمثلًا: قد يغتسل الرجل ويقصد به غسل الجنابة فيكون هذا الغسل عبادة يثاب عليها العبد، أما إذا اغتسل وأراد به التبرد من الحر فهنا يكون الغسل عادة فلا يثاب عليه».</div>
+    </div>
+    <div class="slide" style="min-height:250px">
+      <div class="txt">وفي قوله ﷺ: «إنما الأعمال بالنيات» ... كلمة جامعة كاملة، فإن النية للعمل كالروح للجسد، وهي ميزان لكل عمل باطن، وفي قوله ﷺ «من عمل عملًا» ...</div>
+    </div>
+  </div>
+  <div class="dots"><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+
+  <div class="nav">
+    <button>→ المتن</button>
+    <button class="p">التالي: الاختبار ←</button>
+  </div>
+</div>
+
+<!-- ===== screen 4: quiz ===== -->
+<div class="wrap" id="s4" style="display:none">
+  <div class="row" style="justify-content:space-between;margin:6px 2px 8px">
+    <span class="pill">← الشرح</span>
+    <span class="badge">اختبار الحفظ · ٣ أسئلة</span>
+  </div>
+
+  <div class="q">
+    <p class="qt">١ · أكمل الفراغ: «إنَّما الأعمالُ بـ<span style="color:#5a2b8c">…</span>»</p>
+    <button class="opt ok">النِّيَّات ✓</button>
+    <button class="opt">الأقوال</button>
+    <button class="opt">الأوقات</button>
+  </div>
+
+  <div class="q">
+    <p class="qt">٢ · «فمن كانت هجرتُه إلى الله ورسولِه فهجرتُه…»</p>
+    <button class="opt">إلى الدنيا</button>
+    <button class="opt ok">إلى الله ورسولِه ✓</button>
+    <button class="opt">إلى ما هاجَرَ إليه</button>
+  </div>
+
+  <div class="q">
+    <p class="qt">٣ · صح أم خطأ: هذا الحديث يدخل في سبعين بابًا من العلم.</p>
+    <button class="opt ok">صح ✓</button>
+    <button class="opt">خطأ</button>
+  </div>
+
+  <div class="score">★ نتيجتك ٣ / ٣ — الحديث محفوظ ✓</div>
+  <div class="gate">لما تخلّص الاختبار بنجاح، الحديث يتعلّم عليه ✓ ويتفتح اللي بعده</div>
+</div>
+
+<div class="side" id="side">
+  <div class="drawer">
+    <div class="h">الأبواب</div>
+    <div class="dit ico on"><span class="ico">📖</span> باب الإخلاص وإحضار النية</div>
+    <div class="dit"><span class="ico">📖</span> باب التوبة</div>
+    <div class="dit"><span class="ico">📖</span> باب الصبر</div>
+    <div style="height:14px"></div>
+    <div class="dit"><span class="ico">🗓</span> الأوراد لليوم</div>
+    <div class="dit"><span class="ico">🔊</span> مشغّل الصوت</div>
+    <div class="dit"><span class="ico">⚙</span> الإعدادات</div>
+  </div>
+</div>
+
+<script>
+function show(id){
+  ['s1','s2','s3','s4'].forEach(function(k){document.getElementById(k).style.display=(k===id?'block':'none')});
+  window.scrollTo(0,0);
+}
+document.getElementById('menuBtn').onclick=function(){document.getElementById('side').classList.add('on')};
+document.getElementById('side').onclick=function(e){if(e.target.id==='side')this.classList.remove('on')};
+</script>
+</body>
+</html>
