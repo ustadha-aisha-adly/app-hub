@@ -144,9 +144,10 @@ body{background:#fdf9f9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
 <div class="wrap" id="vCard" style="display:none">
   <div class="row" style="justify-content:space-between;margin:4px 1px 7px">
     <button class="pill" id="backAbwab" style="border:0;font-family:inherit">→ الأبواب</button>
-    <span class="badge" id="hNo">الحديث ١ من ٦</span>
+    <button class="badge" id="hNo" style="font-family:inherit;cursor:pointer">الحديث ١ من ٧ <span style="font-size:9px;opacity:.75">▼</span></button>
     <span class="badge g" id="hDone">لم يُحفظ</span>
   </div>
+  <div class="pick" id="hPick" style="margin:0 1px 8px"></div>
 
   <div class="stabs">
     <button class="stab on" data-tab="matn">المتن</button>
@@ -574,10 +575,27 @@ document.getElementById('dBab2').onclick=function(){ this.parentNode.parentNode.
 function openCard(id){
   if(id) cur.id=id;
   show('card');
-  document.getElementById('hNo').textContent='الحديث '+ar(HADITHS[cur.id].no)+' من ٧';
+  document.getElementById('hNo').innerHTML='الحديث '+ar(HADITHS[cur.id].no)+' من ٧ <span style="font-size:9px;opacity:.75">▼</span>';
+  hPickClose();
   buildSlides(cur.id); renderQuiz(cur.id); markDone(); initPlayer(cur.id);
   cur.mi=0; cur.si=0; setTab('matn');
 }
+var hPickEl=document.getElementById('hPick');
+function hPickClose(){ hPickEl.classList.remove('on') }
+function hPickMark(){ [].forEach.call(hPickEl.children,function(b,i){ b.classList.toggle('sel', ORDER[i]===cur.id) }) }
+document.getElementById('hNo').onclick=function(e){
+  e.stopPropagation();
+  if(hPickEl.classList.contains('on')){ hPickClose(); return }
+  if(!hPickEl.children.length){
+    ORDER.forEach(function(id){
+      var b=document.createElement('button'); b.textContent=ar(HADITHS[id].no);
+      b.onclick=function(){ openCard(id) };
+      hPickEl.appendChild(b);
+    });
+  }
+  hPickMark(); hPickEl.classList.add('on');
+};
+document.addEventListener('click',function(e){ if(!hPickEl.contains(e.target) && e.target.id!=='hNo') hPickClose() });
 document.querySelectorAll('.stab').forEach(function(b){ b.onclick=function(){ setTab(b.getAttribute('data-tab')) } });
 document.getElementById('matnPrev').onclick=function(){ step('matn',-1) };
 document.getElementById('matnNext').onclick=function(){ step('matn',1) };
