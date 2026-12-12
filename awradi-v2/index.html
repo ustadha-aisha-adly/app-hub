@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="build" content="v2-a1">
+<title>أورادي من الكتاب والسنة — أوراد الحديث (نسخة تجريبية)</title>
+<style>
+:root{--ink:#2a2233;--mute:#6f6578;--pink:#f1cde1;--pinkbg:#fdf2f8;--pur:#5a2b8c;--teal:#2db39a;--yel:#f6c93a;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;overflow-x:hidden;max-width:100%}
+body{background:#fdf9f9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cg fill='%23f9d3e4'%3E%3Ccircle cx='45' cy='30' r='9'/%3E%3Ccircle cx='58' cy='40' r='9'/%3E%3Ccircle cx='53' cy='55' r='9'/%3E%3Ccircle cx='37' cy='55' r='9'/%3E%3Ccircle cx='32' cy='40' r='9'/%3E%3C/g%3E%3Ccircle cx='45' cy='44' r='6' fill='%23f2a9c6'/%3E%3C/svg%3E") repeat;color:var(--ink);font-family:"Segoe UI",Tahoma,system-ui,sans-serif;padding-bottom:30px}
+.hdr{background:linear-gradient(135deg,#5a2b8c,#8b45c4);color:#fff;display:flex;align-items:center;gap:10px;padding:13px 11px;border-radius:0 0 18px 18px;box-shadow:0 4px 14px rgba(90,43,140,.25);position:sticky;top:0;z-index:20}
+.hdr .ttl{flex:1;text-align:center;font-size:16.5px;font-weight:700}
+.hbtn{width:42px;height:36px;border-radius:11px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;font-family:inherit}
+.tabs{display:flex;gap:8px;padding:9px 10px 3px}
+.tab{flex:1;text-align:center;padding:10px 5px;border-radius:13px;background:#fff;border:1.5px solid var(--pink);color:var(--pur);font-size:14px;font-weight:700;text-decoration:none}
+.tab.on{background:linear-gradient(135deg,#5a2b8c,#8b45c4);color:#fff;border-color:#5a2b8c;box-shadow:0 4px 12px rgba(90,43,140,.28)}
+.wrap{padding:6px 9px}
+.card{background:#fff;border:1.5px solid #f3dcea;border-radius:17px;padding:13px;margin:9px 0;box-shadow:0 3px 12px rgba(90,43,140,.07)}
+.h{font-size:16.5px;font-weight:800;color:var(--pur);margin:0 0 3px}
+.sub{font-size:12.5px;color:var(--mute)}
+.row{display:flex;align-items:center;gap:9px}
+.badge{background:var(--pinkbg);border:1px solid var(--pink);color:var(--pur);border-radius:999px;padding:4px 9px;font-size:12px;font-weight:700;flex:0 0 auto}
+.badge.t{background:#e7f8f4;border-color:#bfe9e0;color:#1c7f6e}
+.badge.g{background:#f3f0f6;border-color:#e4dcec;color:#8b7f98}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--pinkbg);border:1px solid var(--pink);color:var(--pur);border-radius:999px;padding:6px 11px;font-size:13px;font-weight:700}
+.pill.t{background:linear-gradient(135deg,#2db39a,#25a68e);color:#fff;border-color:#1f9a84}
+.prog{height:8px;border-radius:999px;background:#f0e6ee;overflow:hidden;margin-top:8px}
+.prog>i{display:block;height:100%;background:linear-gradient(90deg,#2db39a,#5a2b8c);border-radius:999px}
+.bab{display:flex;align-items:center;gap:9px;padding:12px 11px;border-radius:13px;background:#fff;border:1.5px solid #f3dcea;margin:8px 0}
+.bab .n{width:32px;height:32px;border-radius:10px;background:var(--pinkbg);border:1px solid var(--pink);color:var(--pur);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13.5px;flex:0 0 auto}
+.bab .t{flex:1;font-size:14.5px;font-weight:700}
+.bab .m{font-size:11.5px;color:var(--mute);margin-top:2px}
+.stabs{display:flex;gap:6px;margin:2px 0 9px}
+.stab{flex:1;text-align:center;padding:9px 3px;border-radius:11px;background:#fff;border:1.5px solid #f0dcea;color:var(--pur);font-size:13.5px;font-weight:800;font-family:inherit}
+.stab.on{background:var(--pur);color:#fff;border-color:var(--pur)}
+.slide{display:none;background:linear-gradient(180deg,#fff,#fffdfe);border:1.5px solid #f3dcea;border-radius:15px;padding:16px 14px;min-height:210px}
+.slide.on{display:block}
+.matn{font-size:21.5px;line-height:2;font-weight:700;color:#33203f;text-align:center}
+.matn small{display:block;font-size:12px;color:var(--mute);font-weight:600;margin-top:11px;line-height:1.8}
+.txt{font-size:18px;line-height:2.05;font-weight:600;color:#2f2438}
+.dots{display:flex;gap:6px;justify-content:center;margin:10px 0 2px;flex-wrap:wrap}
+.dot{width:7px;height:7px;border-radius:50%;background:#e6d7e2}
+.dot.on{background:var(--pur);width:18px;border-radius:999px}
+.nav{display:flex;gap:8px;margin-top:9px}
+.nav button{flex:1;padding:11px;border-radius:12px;border:1.5px solid var(--pink);background:#fff;color:var(--pur);font-size:14px;font-weight:800;font-family:inherit}
+.nav button.p{background:linear-gradient(135deg,#5a2b8c,#8b45c4);color:#fff;border-color:#5a2b8c}
+.nav button:disabled{opacity:.45}
+.player{background:linear-gradient(135deg,#fbf6ff,#f4fdfb);border:1.5px solid #e8d8f2;border-radius:15px;padding:10px 11px;margin-top:10px}
+.pl-top{display:flex;align-items:center;gap:9px}
+.play{width:44px;height:44px;border-radius:50%;border:0;background:linear-gradient(135deg,#2db39a,#1f9a84);color:#fff;font-size:16px;display:flex;align-items:center;justify-content:center;flex:0 0 auto;box-shadow:0 3px 10px rgba(45,179,154,.35);font-family:inherit}
+.pl-mid{flex:1}
+.pl-tm{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin-bottom:4px;font-variant-numeric:tabular-nums}
+.seek{height:6px;border-radius:999px;background:#e9e1f0;position:relative;cursor:pointer}
+.seek>i{position:absolute;inset-inline-start:0;top:0;height:100%;width:0;background:linear-gradient(90deg,#5a2b8c,#2db39a);border-radius:999px}
+.pl-btns{display:flex;gap:6px;margin-top:9px}
+.chip{flex:1;display:flex;align-items:center;justify-content:center;gap:4px;padding:8px 3px;border-radius:10px;border:1.5px solid #e3d5ef;background:#fff;color:var(--pur);font-size:12.5px;font-weight:800;font-family:inherit}
+.chip small{font-size:10.5px;color:var(--mute);font-weight:600}
+.pick{display:none;gap:6px;margin-top:7px;flex-wrap:wrap}
+.pick.on{display:flex}
+.pick button{flex:1;min-width:52px;padding:7px 4px;border-radius:9px;border:1.5px solid #e3d5ef;background:#fff;color:var(--pur);font-size:12.5px;font-weight:800;font-family:inherit}
+.pick button.sel{background:var(--pur);color:#fff;border-color:var(--pur)}
+.q{border:1.5px solid #f3dcea;border-radius:13px;padding:12px;margin:9px 0;background:#fff}
+.qt{font-size:15px;font-weight:800;margin:0 0 8px;line-height:1.7}
+.opt{display:block;width:100%;text-align:right;padding:11px 12px;border-radius:11px;border:1.5px solid #eadff0;background:#fdfbfe;color:var(--ink);font-size:15px;font-weight:700;font-family:inherit;margin:6px 0;line-height:1.6}
+.opt.ok{border-color:#2db39a;background:#e9faf6;color:#177a68}
+.opt.no{border-color:#e2647a;background:#fdeef1;color:#b03048}
+.score{display:flex;align-items:center;gap:9px;background:#fffdf3;border:1.5px solid #f6e6b8;border-radius:13px;padding:10px 11px;font-size:13.5px;font-weight:800;color:#8a6a12;margin-top:9px}
+.dl-note{font-size:11px;color:#9a8fa5;text-align:center;margin-top:8px;line-height:1.6}
+.side{position:fixed;inset:0;background:rgba(40,20,60,.45);display:none;z-index:60}
+.side.on{display:block}
+.drawer{position:absolute;inset-inline-start:0;top:0;bottom:0;width:82%;max-width:320px;background:#fff;border-start-end-radius:18px;padding:15px 13px;overflow:auto;box-shadow:0 0 30px rgba(0,0,0,.2)}
+.dit{display:flex;align-items:center;gap:9px;padding:12px 9px;border-radius:12px;font-size:14.5px;font-weight:700;color:var(--ink);border-bottom:1px solid #f6ecf3}
+.dit.on{background:var(--pinkbg);color:var(--pur)}
+.ico{width:24px;text-align:center;font-size:15px;flex:0 0 auto}
+.sec{font-size:12px;color:var(--mute);margin:14px 4px 6px;font-weight:700}
+.note{font-size:11.5px;color:#9a8fa5;text-align:center;margin:12px 2px 0;line-height:1.7}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <button class="hbtn" id="menuBtn">☰</button>
+  <div class="ttl">أورادي من الكتاب والسنة</div>
+  <a class="hbtn" href="../awradi-kitab-wasunnah/" style="text-decoration:none">↩</a>
+</div>
+
+<div class="tabs">
+  <a class="tab" href="../awradi-kitab-wasunnah/">أوراد القرآن</a>
+  <div class="tab on">أوراد الحديث</div>
+  <div class="tab">أوراد الذكر</div>
+</div>
+
+<!-- ============ view: today + abwab ============ -->
+<div class="wrap" id="vHome">
+  <div class="card" style="background:linear-gradient(135deg,#fff,#fdf6ff);border-color:#e3cdf0">
+    <div class="row" style="justify-content:space-between">
+      <div>
+        <div class="h">مقرر اليوم</div>
+        <div class="sub" id="todaySub">—</div>
+      </div>
+      <span class="badge" id="todayBadge">—</span>
+    </div>
+    <div class="prog"><i id="todayProg" style="width:0%"></i></div>
+    <div class="row" style="justify-content:space-between;margin-top:8px">
+      <span class="sub" id="todayCount">—</span>
+      <button class="pill t" id="startBtn" style="border:0;font-family:inherit">ابدأ الحديث ▶</button>
+    </div>
+  </div>
+
+  <div class="row" style="justify-content:space-between;margin:12px 4px 0">
+    <div class="h" style="margin:0">الأبواب</div>
+    <span class="sub">١ باب متاح</span>
+  </div>
+  <div class="bab" id="babRow">
+    <div class="n">١</div>
+    <div class="t">باب الإخلاص وإحضار النية<div class="m" id="babMeta">٦ أحاديث</div></div>
+    <span class="badge t" id="babBadge">جارٍ</span>
+  </div>
+  <div class="bab">
+    <div class="n">٢</div>
+    <div class="t">باب التوبة<div class="m">قريبًا</div></div>
+    <span class="badge g">لاحقًا</span>
+  </div>
+  <p class="note">نسخة تجريبية — الحديث ١ كامل، وباقي الأحاديث تُضاف بعد مراجعة الاختبار</p>
+</div>
+
+<!-- ============ view: hadith card ============ -->
+<div class="wrap" id="vCard" style="display:none">
+  <div class="row" style="justify-content:space-between;margin:4px 1px 7px">
+    <button class="pill" id="backAbwab" style="border:0;font-family:inherit">→ الأبواب</button>
+    <span class="badge" id="hNo">الحديث ١ من ٦</span>
+    <span class="badge g" id="hDone">لم يُحفظ</span>
+  </div>
+
+  <div class="stabs">
+    <button class="stab on" data-tab="matn">المتن</button>
+    <button class="stab" data-tab="sharh">الشرح</button>
+    <button class="stab" data-tab="quiz">الاختبار</button>
+  </div>
+
+  <div id="paneMatn">
+    <div id="matnSlides"></div>
+    <div class="dots" id="matnDots"></div>
+    <div class="nav">
+      <button id="matnPrev">→ السابق</button>
+      <button class="p" id="matnNext">التالي ←</button>
+    </div>
+    <div class="player">
+      <div class="pl-top">
+        <button class="play" id="plBtn">▶</button>
+        <div class="pl-mid">
+          <div class="pl-tm"><span id="plCur">0:00</span><span id="plDur">—</span></div>
+          <div class="seek" id="plSeek"><i id="plFill"></i></div>
+        </div>
+      </div>
+      <div class="pl-btns">
+        <button class="chip" id="spdBtn">⚡ <small>سرعة</small> <span id="spdVal">١×</span></button>
+        <button class="chip" id="repBtn">⟳ <small>تكرار</small> <span id="repVal">١</span></button>
+        <button class="chip" id="dlBtn">⤓ تحميل</button>
+      </div>
+      <div class="pick" id="spdPick"></div>
+      <div class="pick" id="repPick"></div>
+      <p class="dl-note" id="plNote"></p>
+    </div>
+  </div>
+
+  <div id="paneSharh" style="display:none">
+    <div id="sharhSlides"></div>
+    <div class="dots" id="sharhDots"></div>
+    <div class="nav">
+      <button id="sharhPrev">→ السابق</button>
+      <button class="p" id="sharhNext">التالي ←</button>
+    </div>
+  </div>
+
+  <div id="paneQuiz" style="display:none">
+    <div id="quizBox"></div>
+    <div class="score" id="quizScore" style="display:none"></div>
+    <div class="nav">
+      <button id="quizReset">أعد الاختبار</button>
+      <button class="p" id="quizFinish">أنهِ الاختبار</button>
+    </div>
+  </div>
+</div>
+
+<div class="side" id="side">
+  <div class="drawer">
+    <div class="h">الأبواب</div>
+    <div class="dit on"><span class="ico">📖</span> باب الإخلاص وإحضار النية</div>
+    <div class="dit"><span class="ico">📖</span> باب التوبة</div>
+    <div class="dit"><span class="ico">📖</span> باب الصبر</div>
+    <div class="sec">الحديث</div>
+    <div class="dit" id="dHome"><span class="ico">🗓</span> الأوراد لليوم</div>
+    <div class="dit" id="dCard"><span class="ico">📜</span> الحديث ١ — كارت الحديث</div>
+    <div class="dit"><span class="ico">🔊</span> مشغّل الصوت</div>
+    <div class="dit"><span class="ico">⚙</span> الإعدادات</div>
+  </div>
+</div>
+
+<script>
+/* ================= audio config (ready for per-hadith files) ================= */
+var AUDIO={
+  base:'https://jannat-hadith-wird.surge.sh/',
+  fallback:'hadith-audio.mp3',              /* ملف واحد للباب كله دلوقتي */
+  perHadith:{},                              /* يتكتب هنا: {h1:'ikhlas-h1.mp3'} */
+  seg:{h1:{s:0,e:0}}                         /* حدود الجزء لو الملف واحد (ثواني، 0 = للنهاية) */
+};
+function audioFor(id){
+  var f=AUDIO.perHadith[id]||AUDIO.fallback;
+  var sg=AUDIO.seg[id]||{s:0,e:0};
+  return {src:AUDIO.base+f, s:sg.s, e:sg.e, whole:!AUDIO.perHadith[id]};
+}
+
+/* ================= content (verbatim from the book) ================= */
+var HADITHS={
+ h1:{
+  no:1, total:6, bab:'باب الإخلاص وإحضار النية', rawi:'عمر بن الخطاب رضي الله عنه', src:'متفق عليه',
+  matn:[
+   'إنَّما الأعمالُ بالنِّيَّات، وإنَّما لكلِّ امرئٍ ما نَوى.',
+   'فمن كانت هجرتُه إلى الله ورسولِه، فهجرتُه إلى الله ورسولِه.',
+   'ومن كانت هجرتُه لدنيا يُصيبها أو امرأةٍ يَنكِحُها، فهجرتُه إلى ما هاجَرَ إليه.'
+  ],
+  sharh:[
+   'هذا حديث عظيم القدر، كثير الفائدة، وهو من الأحاديث التي عليها مدار الإسلام، لأن موضوعه الإخلاص في العمل، وبيان اشتراط النية وأثر ذلك.',
+   'قال الشافعي - رحمه الله تعالى -: «هذا الحديث ثلث العلم، ويدخل في سبعين بابًا في العلم».',
+   'قال ابن عثيمين - رحمه الله -: «وللنية فائدتان:\nأولًا: تمييز العبادات عن بعضها، وذلك كتمييز الصدقة عن قضاء الدين، أو صيام النافلة عن صيام الفريضة.',
+   'ثانيًا: تمييز العادات عن العبادات فمثلًا: قد يغتسل الرجل ويقصد به غسل الجنابة فيكون هذا الغسل عبادة يثاب عليها العبد، أما إذا اغتسل وأراد به التبرد من الحر فهنا يكون الغسل عادة فلا يثاب عليه».',
+   'وفي قوله ﷺ: «إنما الأعمال بالنيات» كلمة جامعة كاملة، فإن النية للعمل كالروح للجسد، وهي ميزان لكل عمل باطن، وفي قوله ﷺ «من عمل عملًا» ليس عليه أمرنا، فهو رد» ميزان للأعمال الظاهرة.',
+   'وفيها وجوب الإخلاص لله - عز وجل - في جميع الأعمال، لأنه أخبر أنه لا يَخلُص للعبد من عمله إلا ما نوى، فإن نوى في عمله الله والدار الآخرة، كتب الله له ثواب عمله، وأجزل له العطاء، وإن أراد به السمعة والرياء، فقد حبط عمله وكتب عليه وزره.',
+   'والنية محلها القلب والتلفظ بها بدعة، وما كان في الحج دون غيره إنما هو تلبية وإهلال بالحج.',
+   'ووضّح النبي ﷺ وبيّن قوله: «إنما الأعمال بالنيات، وإنما لكل امرئ ما نوى» بمثل بيّن، هو تتمة الحديث: «فمن كانت هجرته إلى الله ورسوله فهجرته إلى الله ورسوله، ومن كانت هجرته لدنيا يصيبها، أو امرأة ينكحها فهجرته إلى ما هاجر إليه».',
+   'أخبر ﷺ أن هذه الهجرة تختلف باختلاف النيات والمقاصد بها، فمن هاجر إلى دار الإسلام حبًّا لله ورسوله، ورغبة في تعليم دين الإسلام فهذا هو المهاجر إلى الله ورسوله حقًّا. ومن كانت هجرته من دار الشرك إلى دار الإسلام لطلب دنيا يصيبها، أو امرأة ينكحها في دار الإسلام، فهجرته إلى ما هاجر إليه من ذلك، فالأول تاجر، والثاني خاطب، وليس واحد منهما بمهاجر.',
+   'وفي قوله ﷺ «إلى ما هاجر إليه» تحقير لما طلبه من أمر الدنيا، أو استهانة به حيث لم يذكره بلفظه، وأيضًا فالهجرة إلى الله ورسوله واحدة فلا تعدُّد فيها، فلذلك أعاد الجواب فيها بلفظ الشرط.',
+   'وفي الحديث: بيان أن جزاء العامل على عمله بحسب نيته من خير أو شر، وبيان أن العمل لا يجزئ إلا إن عُيِّنت نيته، والأعمال لا يُعتد بها شرعًا إلا بالنية الموجودة لها.'
+  ],
+  quiz:[
+   {q:'١ · أكمل: «إنَّما الأعمالُ بـ…»', a:0, o:['النِّيَّات','الأقوال','الأوقات']},
+   {q:'٢ · «فمن كانت هجرتُه إلى الله ورسولِه فهجرتُه…»', a:1, o:['إلى الدنيا','إلى الله ورسولِه','إلى ما هاجَرَ إليه']},
+   {q:'٣ · مَن راوي هذا الحديث؟', a:2, o:['أبو هريرة رضي الله عنه','عائشة رضي الله عنها','عمر بن الخطاب رضي الله عنه']},
+   {q:'٤ · الغسل للتبرّد من الحر مثال على…', a:0, o:['تمييز العادات عن العبادات','تمييز العبادات بعضها عن بعض','الرياء']},
+   {q:'٥ · صح أم خطأ: التلفظ بالنية مشروع.', a:1, o:['صح','خطأ']}
+  ]
+ }
+};
+var ORDER=['h1'];
+var DONE_KEY='awh2_done_v1';
+
+function loadDone(){ try{ return JSON.parse(localStorage.getItem(DONE_KEY)||'{}') }catch(e){ return {} } }
+function saveDone(o){ try{ localStorage.setItem(DONE_KEY,JSON.stringify(o)) }catch(e){} }
+function isDone(id){ return !!loadDone()[id] }
+
+/* ================= today ================= */
+function today(){
+  var d=new Date(), days=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+  var m=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  return {name:days[d.getDay()], date:d.getDate()+' '+m[d.getMonth()]};
+}
+function renderHome(){
+  var t=today(), done=loadDone(), n=0;
+  ORDER.forEach(function(id){ if(done[id]) n++ });
+  document.getElementById('todaySub').textContent=t.name+' · '+t.date+' · '+HADITHS.h1.bab;
+  document.getElementById('todayBadge').textContent='الحديث ١';
+  document.getElementById('todayCount').textContent=n+' من '+ORDER.length+' محفوظ';
+  document.getElementById('todayProg').style.width=Math.round(n/ORDER.length*100)+'%';
+  document.getElementById('babMeta').textContent=HADITHS.h1.total+' أحاديث · ١ متاح';
+  document.getElementById('babBadge').textContent=n?('✓ '+n):'جارٍ';
+}
+
+/* ================= card ================= */
+var cur={id:'h1',tab:'matn',mi:0,si:0};
+function show(v){
+  document.getElementById('vHome').style.display=(v==='home'?'block':'none');
+  document.getElementById('vCard').style.display=(v==='card'?'block':'none');
+  window.scrollTo(0,0);
+}
+function setTab(t){
+  cur.tab=t;
+  document.querySelectorAll('.stab').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-tab')===t) });
+  document.getElementById('paneMatn').style.display=(t==='matn'?'block':'none');
+  document.getElementById('paneSharh').style.display=(t==='sharh'?'block':'none');
+  document.getElementById('paneQuiz').style.display=(t==='quiz'?'block':'none');
+  window.scrollTo(0,0);
+}
+function buildSlides(id){
+  var H=HADITHS[id];
+  var m=document.getElementById('matnSlides'), d=document.getElementById('matnDots');
+  m.innerHTML=''; d.innerHTML='';
+  H.matn.forEach(function(t,i){
+    var div=document.createElement('div');
+    div.className='slide'+(i===0?' on':'');
+    div.innerHTML='<div class="matn">'+t+'<small>'+H.rawi+' · '+H.src+'</small></div>';
+    m.appendChild(div);
+    var s=document.createElement('span'); s.className='dot'+(i===0?' on':''); d.appendChild(s);
+  });
+  var s2=document.getElementById('sharhSlides'), d2=document.getElementById('sharhDots');
+  s2.innerHTML=''; d2.innerHTML='';
+  H.sharh.forEach(function(t,i){
+    var div=document.createElement('div');
+    div.className='slide'+(i===0?' on':'');
+    div.innerHTML='<div class="txt">'+t.replace(/\n/g,'<br><br>')+'</div>';
+    s2.appendChild(div);
+    var s=document.createElement('span'); s.className='dot'+(i===0?' on':''); d2.appendChild(s);
+  });
+}
+function step(which,dir){
+  var H=HADITHS[cur.id];
+  var arr=(which==='matn'?H.matn:H.sharh);
+  var key=(which==='matn'?'mi':'si');
+  var i=cur[key]+dir; if(i<0||i>=arr.length) return;
+  cur[key]=i;
+  var box=document.getElementById(which==='matn'?'matnSlides':'sharhSlides');
+  [].forEach.call(box.children,function(el,k){ el.classList.toggle('on',k===i) });
+  var dots=document.getElementById(which==='matn'?'matnDots':'sharhDots');
+  [].forEach.call(dots.children,function(el,k){ el.classList.toggle('on',k===i) });
+  window.scrollTo(0,0);
+}
+
+/* ================= player ================= */
+var audio=null, speed=1, rep=1, repCount=0, seg={s:0,e:0};
+function fmt(t){ t=Math.max(0,Math.floor(t||0)); return Math.floor(t/60)+':'+('0'+(t%60)).slice(-2) }
+function initPlayer(id){
+  var a=audioFor(id); seg={s:a.s,e:a.e};
+  if(!audio){ audio=new Audio(); audio.preload='metadata'; }
+  audio.src=a.src; audio.playbackRate=speed; audio.loop=false;
+  audio.onloadedmetadata=function(){
+    var dur=audio.duration||0;
+    var end=seg.e>0?seg.e:dur;
+    document.getElementById('plDur').textContent=fmt(end-seg.s);
+    document.getElementById('plNote').textContent=a.whole
+      ? 'الصوت حاليًا ملف واحد للباب كله (٣:٠٢). المشغل جاهز لملف مستقل لكل حديث من غير أي إعادة بناء.'
+      : 'ملف صوت مستقل لهذا الحديث.';
+  };
+  audio.ontimeupdate=function(){
+    var cur=audio.currentTime-seg.s, tot=(seg.e>0?seg.e:audio.duration)-seg.s;
+    document.getElementById('plCur').textContent=fmt(cur);
+    document.getElementById('plFill').style.width=(tot>0?Math.min(100,cur/tot*100):0)+'%';
+    if(seg.e>0 && audio.currentTime>=seg.e){ audio.pause(); audio.currentTime=seg.s; setPlayIcon(false); }
+  };
+  audio.onended=function(){
+    if(rep===0) { audio.currentTime=seg.s; audio.play(); return; }
+    if(rep>0){ repCount++; if(repCount<rep){ audio.currentTime=seg.s; audio.play(); return; } }
+    setPlayIcon(false); repCount=0;
+  };
+}
+function setPlayIcon(on){ document.getElementById('plBtn').textContent=on?'❚❚':'▶' }
+function togglePlay(){
+  if(!audio) return;
+  if(audio.paused){ if(audio.currentTime<seg.s) audio.currentTime=seg.s; audio.play(); setPlayIcon(true); }
+  else { audio.pause(); setPlayIcon(false); }
+}
+
+/* ================= quiz ================= */
+var qState={};
+function renderQuiz(id){
+  var H=HADITHS[id], box=document.getElementById('quizBox');
+  box.innerHTML=''; qState={};
+  H.quiz.forEach(function(item,qi){
+    var d=document.createElement('div'); d.className='q';
+    var h='<p class="qt">'+item.q+'</p>';
+    item.o.forEach(function(op,oi){ h+='<button class="opt" data-q="'+qi+'" data-o="'+oi+'">'+op+'</button>' });
+    d.innerHTML=h; box.appendChild(d);
+  });
+  box.querySelectorAll('.opt').forEach(function(b){
+    b.onclick=function(){
+      var qi=+b.getAttribute('data-q'), oi=+b.getAttribute('data-o');
+      if(qState[qi]!==undefined) return;
+      qState[qi]=oi;
+      var item=H.quiz[qi], group=box.children[qi].querySelectorAll('.opt');
+      group.forEach(function(x,k){ if(k===item.a) x.classList.add('ok'); });
+      if(oi!==item.a) b.classList.add('no');
+      checkScore();
+    };
+  });
+  document.getElementById('quizScore').style.display='none';
+}
+function checkScore(){
+  var H=HADITHS[cur.id], ok=0, answered=0;
+  H.quiz.forEach(function(item,i){ if(qState[i]!==undefined){ answered++; if(qState[i]===item.a) ok++ } });
+  if(answered<H.quiz.length) return;
+  var el=document.getElementById('quizScore');
+  el.style.display='flex';
+  el.textContent=(ok===H.quiz.length?'★ نتيجتك '+ok+' / '+H.quiz.length+' — الحديث محفوظ ✓':'نتيجتك '+ok+' / '+H.quiz.length+' — راجع الحديث وحاول تاني');
+  if(ok===H.quiz.length){ var d=loadDone(); d[cur.id]=Date.now(); saveDone(d); markDone(); }
+}
+function markDone(){
+  var b=document.getElementById('hDone');
+  if(isDone(cur.id)){ b.textContent='✓ محفوظ'; b.className='badge t' } else { b.textContent='لم يُحفظ'; b.className='badge g' }
+  renderHome();
+}
+
+/* ================= wiring ================= */
+document.getElementById('menuBtn').onclick=function(){ document.getElementById('side').classList.add('on') };
+document.getElementById('side').onclick=function(e){ if(e.target.id==='side') this.classList.remove('on') };
+document.getElementById('dHome').onclick=function(){ this.parentNode.parentNode.classList.remove('on'); show('home') };
+document.getElementById('dCard').onclick=function(){ this.parentNode.parentNode.classList.remove('on'); openCard() };
+document.getElementById('startBtn').onclick=function(){ openCard() };
+document.getElementById('babRow').onclick=function(){ openCard() };
+document.getElementById('backAbwab').onclick=function(){ show('home') };
+function openCard(){
+  show('card'); buildSlides(cur.id); renderQuiz(cur.id); markDone(); initPlayer(cur.id);
+  cur.mi=0; cur.si=0; setTab('matn');
+}
+document.querySelectorAll('.stab').forEach(function(b){ b.onclick=function(){ setTab(b.getAttribute('data-tab')) } });
+document.getElementById('matnPrev').onclick=function(){ step('matn',-1) };
+document.getElementById('matnNext').onclick=function(){ step('matn',1) };
+document.getElementById('sharhPrev').onclick=function(){ step('sharh',-1) };
+document.getElementById('sharhNext').onclick=function(){ step('sharh',1) };
+document.getElementById('plBtn').onclick=togglePlay;
+document.getElementById('plSeek').onclick=function(e){
+  if(!audio||!audio.duration) return;
+  var r=this.getBoundingClientRect(), x=(e.clientX-r.left)/r.width;
+  if(document.dir==='rtl') x=1-x;
+  var tot=(seg.e>0?seg.e:audio.duration)-seg.s;
+  audio.currentTime=seg.s+Math.max(0,Math.min(1,x))*tot;
+};
+var SPEEDS=[0.75,1,1.25,1.5,2];
+var spdPick=document.getElementById('spdPick');
+SPEEDS.forEach(function(v){
+  var b=document.createElement('button'); b.textContent=(v===1?'١×':String(v).replace('.',',')+'×');
+  b.onclick=function(){ speed=v; if(audio) audio.playbackRate=v; document.getElementById('spdVal').textContent=b.textContent;
+    spdPick.classList.remove('on'); [].forEach.call(spdPick.children,function(x){x.classList.toggle('sel',x===b)}) };
+  if(v===1) b.classList.add('sel');
+  spdPick.appendChild(b);
+});
+document.getElementById('spdBtn').onclick=function(){ spdPick.classList.toggle('on'); document.getElementById('repPick').classList.remove('on') };
+var REPS=[1,2,3,0];
+var repPick=document.getElementById('repPick');
+REPS.forEach(function(v){
+  var b=document.createElement('button'); b.textContent=(v===0?'∞':(v===1?'١':(v===2?'٢':'٣')));
+  b.onclick=function(){ rep=v; repCount=0; document.getElementById('repVal').textContent=b.textContent;
+    repPick.classList.remove('on'); [].forEach.call(repPick.children,function(x){x.classList.toggle('sel',x===b)}) };
+  if(v===1) b.classList.add('sel');
+  repPick.appendChild(b);
+});
+document.getElementById('repBtn').onclick=function(){ repPick.classList.toggle('on'); document.getElementById('spdPick').classList.remove('on') };
+document.getElementById('dlBtn').onclick=function(){
+  var a=audioFor(cur.id), link=document.createElement('a');
+  link.href=a.src; link.download=a.src.split('/').pop(); link.target='_blank'; link.click();
+};
+document.getElementById('quizReset').onclick=function(){ renderQuiz(cur.id) };
+document.getElementById('quizFinish').onclick=function(){
+  var H=HADITHS[cur.id], ok=0;
+  H.quiz.forEach(function(item,i){ if(qState[i]===item.a) ok++ });
+  var el=document.getElementById('quizScore'); el.style.display='flex';
+  el.textContent='نتيجتك '+ok+' / '+H.quiz.length;
+  if(ok===H.quiz.length){ var d=loadDone(); d[cur.id]=Date.now(); saveDone(d); markDone(); }
+};
+
+renderHome();
+</script>
+</body>
+</html>
