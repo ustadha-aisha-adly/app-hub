@@ -35,11 +35,11 @@ body{background:#fdf9f9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
 .stabs{display:flex;gap:6px;margin:2px 0 9px}
 .stab{flex:1;text-align:center;padding:9px 3px;border-radius:11px;background:#fff;border:1.5px solid #f0dcea;color:var(--pur);font-size:13.5px;font-weight:800;font-family:inherit}
 .stab.on{background:var(--pur);color:#fff;border-color:var(--pur)}
-.slide{display:none;background:linear-gradient(180deg,#fff,#fffdfe);border:1.5px solid #f3dcea;border-radius:15px;padding:16px 14px;min-height:210px}
+.slide{display:none;background:linear-gradient(180deg,#fff,#fffdfe);border:1.5px solid #f3dcea;border-radius:15px;padding:16px 14px;min-height:150px}
 .slide.on{display:block}
 .matn{font-size:21.5px;line-height:2;font-weight:700;color:#33203f;text-align:center}
 .matn small{display:block;font-size:12px;color:var(--mute);font-weight:600;margin-top:11px;line-height:1.8}
-.txt{font-size:18px;line-height:2.05;font-weight:600;color:#2f2438}
+.txt{font-size:20.5px;line-height:1.95;font-weight:600;color:#2f2438;text-align:right}
 .dots{display:flex;gap:6px;justify-content:center;margin:10px 0 2px;flex-wrap:wrap}
 .dot{width:7px;height:7px;border-radius:50%;background:#e6d7e2}
 .dot.on{background:var(--pur);width:18px;border-radius:999px}
@@ -118,12 +118,12 @@ body{background:#fdf9f9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
     <div class="t">باب الإخلاص وإحضار النية<div class="m" id="babMeta">٦ أحاديث</div></div>
     <span class="badge t" id="babBadge">جارٍ</span>
   </div>
-  <div class="bab">
+  <div class="bab" id="babRow2">
     <div class="n">٢</div>
-    <div class="t">باب التوبة<div class="m">قريبًا</div></div>
-    <span class="badge g">لاحقًا</span>
+    <div class="t">باب التوبة<div class="m" id="bab2Meta">الحديث ٧ · آخر الملف</div></div>
+    <span class="badge t" id="bab2Badge">متاح</span>
   </div>
-  <p class="note">نسخة تجريبية — الحديث ١ كامل، وباقي الأحاديث تُضاف بعد مراجعة الاختبار</p>
+  <p class="note">نسخة تجريبية — الحديث ١ كامل باختباره، والحديث ٧ متنه جاهز (شرحه واختباره بعد مراجعة اختبار الحديث ١)</p>
 </div>
 
 <!-- ============ view: hadith card ============ -->
@@ -194,6 +194,7 @@ body{background:#fdf9f9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
     <div class="sec">الحديث</div>
     <div class="dit" id="dHome"><span class="ico">🗓</span> الأوراد لليوم</div>
     <div class="dit" id="dCard"><span class="ico">📜</span> الحديث ١ — كارت الحديث</div>
+    <div class="dit" id="dCard7"><span class="ico">📜</span> الحديث ٧ — باب التوبة</div>
     <div class="dit"><span class="ico">🔊</span> مشغّل الصوت</div>
     <div class="dit"><span class="ico">⚙</span> الإعدادات</div>
   </div>
@@ -236,15 +237,29 @@ var HADITHS={
    'وفي الحديث: بيان أن جزاء العامل على عمله بحسب نيته من خير أو شر، وبيان أن العمل لا يجزئ إلا إن عُيِّنت نيته، والأعمال لا يُعتد بها شرعًا إلا بالنية الموجودة لها.'
   ],
   quiz:[
-   {q:'١ · أكمل: «إنَّما الأعمالُ بـ…»', a:0, o:['النِّيَّات','الأقوال','الأوقات']},
-   {q:'٢ · «فمن كانت هجرتُه إلى الله ورسولِه فهجرتُه…»', a:1, o:['إلى الدنيا','إلى الله ورسولِه','إلى ما هاجَرَ إليه']},
-   {q:'٣ · مَن راوي هذا الحديث؟', a:2, o:['أبو هريرة رضي الله عنه','عائشة رضي الله عنها','عمر بن الخطاب رضي الله عنه']},
-   {q:'٤ · الغسل للتبرّد من الحر مثال على…', a:0, o:['تمييز العادات عن العبادات','تمييز العبادات بعضها عن بعض','الرياء']},
-   {q:'٥ · صح أم خطأ: التلفظ بالنية مشروع.', a:1, o:['صح','خطأ']}
+   {q:'١) أكمل: «إنَّما الأعمالُ بـ…»', a:0, o:['النِّيَّات','الأقوال','الأوقات']},
+   {q:'٢) «فمن كانت هجرتُه إلى الله ورسولِه فهجرتُه…»', a:1, o:['إلى الدنيا','إلى الله ورسولِه','إلى ما هاجَرَ إليه']},
+   {q:'٣) مَن راوي هذا الحديث؟', a:2, o:['أبو هريرة رضي الله عنه','عائشة رضي الله عنها','عمر بن الخطاب رضي الله عنه']},
+   {q:'٤) الغسل للتبرّد من الحر مثال على…', a:0, o:['تمييز العادات عن العبادات','تمييز العبادات بعضها عن بعض','الرياء']},
+   {q:'٥) صح أم خطأ: التلفظ بالنية مشروع.', a:1, o:['صح','خطأ']}
   ]
+ },
+ h7:{
+  no:7, total:7, bab:'باب التوبة', babNo:2, rawi:'الأغر المزني رضي الله عنه', src:'أخرجه مسلم (٢٧٠٢)',
+  matn:[
+   'يا أيُّها الناس، توبوا إلى الله، فإنِّي أتوبُ إليه في اليومِ مائةَ مرَّة.'
+  ],
+  sharh:[],
+  quiz:[]
  }
 };
-var ORDER=['h1'];
+var ORDER=['h1','h7'];
+/* جدول الأسبوع: يوم → جديد / مراجعة / شرح. يتقرأ منه مقرر اليوم بدل رقم ثابت. */
+var SCHEDULE={
+ /* مثال الشكل بعد ما يتبعت الجدول:
+    'السبت':{jadid:['h1'],murajaa:[],sharh:['h1']} */
+};
+
 var DONE_KEY='awh2_done_v1';
 
 function loadDone(){ try{ return JSON.parse(localStorage.getItem(DONE_KEY)||'{}') }catch(e){ return {} } }
@@ -260,12 +275,23 @@ function today(){
 function renderHome(){
   var t=today(), done=loadDone(), n=0;
   ORDER.forEach(function(id){ if(done[id]) n++ });
+  var day=SCHEDULE[t.name]||null;
   document.getElementById('todaySub').textContent=t.name+' · '+t.date+' · '+HADITHS.h1.bab;
-  document.getElementById('todayBadge').textContent='الحديث ١';
-  document.getElementById('todayCount').textContent=n+' من '+ORDER.length+' محفوظ';
-  document.getElementById('todayProg').style.width=Math.round(n/ORDER.length*100)+'%';
+  if(day){
+    var ids=(day.jadid||[]).slice();
+    document.getElementById('todayBadge').textContent=(day.jadid&&day.jadid.length)?('الحديث '+day.jadid.map(function(id){return HADITHS[id].no}).join('، ')):'—';
+    document.getElementById('todayCount').textContent='جديد '+((day.jadid||[]).length)+' · مراجعة '+((day.murajaa||[]).length)+' · شرح '+((day.sharh||[]).length);
+    document.getElementById('todayProg').style.width=Math.round(n/ORDER.length*100)+'%';
+  } else {
+    document.getElementById('todayBadge').textContent='—';
+    document.getElementById('todayCount').textContent='الجدول الأسبوعي لسه ما وصلش — ' + n + ' من ' + ORDER.length + ' محفوظ';
+    document.getElementById('todayProg').style.width=Math.round(n/ORDER.length*100)+'%';
+  }
   document.getElementById('babMeta').textContent=HADITHS.h1.total+' أحاديث · ١ متاح';
   document.getElementById('babBadge').textContent=n?('✓ '+n):'جارٍ';
+  document.getElementById('bab2Meta').textContent='الحديث ٧ · آخر الملف';
+  document.getElementById('bab2Badge').textContent='متاح';
+  document.getElementById('bab2Badge').className='badge t';
 }
 
 /* ================= card ================= */
@@ -329,7 +355,7 @@ function initPlayer(id){
     var end=seg.e>0?seg.e:dur;
     document.getElementById('plDur').textContent=fmt(end-seg.s);
     document.getElementById('plNote').textContent=a.whole
-      ? 'الصوت حاليًا ملف واحد للباب كله (٣:٠٢). المشغل جاهز لملف مستقل لكل حديث من غير أي إعادة بناء.'
+      ? 'الصوت ملف واحد للبابين (٣:٠٢) — حديث ٧ في آخر الملف. المشغل جاهز لملف مستقل لكل حديث من غير أي إعادة بناء.'
       : 'ملف صوت مستقل لهذا الحديث.';
   };
   audio.ontimeupdate=function(){
@@ -356,6 +382,11 @@ var qState={};
 function renderQuiz(id){
   var H=HADITHS[id], box=document.getElementById('quizBox');
   box.innerHTML=''; qState={};
+  if(!H.quiz.length){
+    box.innerHTML='<div class="q"><p class="qt">اختبار هذا الحديث يُضاف بعد مراجعة اختبار الحديث ١.</p></div>';
+    document.getElementById('quizScore').style.display='none';
+    return;
+  }
   H.quiz.forEach(function(item,qi){
     var d=document.createElement('div'); d.className='q';
     var h='<p class="qt">'+item.q+'</p>';
@@ -377,6 +408,7 @@ function renderQuiz(id){
 }
 function checkScore(){
   var H=HADITHS[cur.id], ok=0, answered=0;
+  if(!H.quiz.length) return;
   H.quiz.forEach(function(item,i){ if(qState[i]!==undefined){ answered++; if(qState[i]===item.a) ok++ } });
   if(answered<H.quiz.length) return;
   var el=document.getElementById('quizScore');
@@ -394,12 +426,17 @@ function markDone(){
 document.getElementById('menuBtn').onclick=function(){ document.getElementById('side').classList.add('on') };
 document.getElementById('side').onclick=function(e){ if(e.target.id==='side') this.classList.remove('on') };
 document.getElementById('dHome').onclick=function(){ this.parentNode.parentNode.classList.remove('on'); show('home') };
-document.getElementById('dCard').onclick=function(){ this.parentNode.parentNode.classList.remove('on'); openCard() };
-document.getElementById('startBtn').onclick=function(){ openCard() };
-document.getElementById('babRow').onclick=function(){ openCard() };
+document.getElementById('dCard').onclick=function(){ this.parentNode.parentNode.classList.remove('on'); openCard('h1') };
+document.getElementById('dCard7').onclick=function(){ this.parentNode.parentNode.classList.remove('on'); openCard('h7') };
+document.getElementById('startBtn').onclick=function(){ openCard('h1') };
+document.getElementById('babRow').onclick=function(){ openCard('h1') };
+document.getElementById('babRow2').onclick=function(){ openCard('h7') };
 document.getElementById('backAbwab').onclick=function(){ show('home') };
-function openCard(){
-  show('card'); buildSlides(cur.id); renderQuiz(cur.id); markDone(); initPlayer(cur.id);
+function openCard(id){
+  if(id) cur.id=id;
+  show('card');
+  document.getElementById('hNo').textContent='الحديث '+HADITHS[cur.id].no+' من ٧';
+  buildSlides(cur.id); renderQuiz(cur.id); markDone(); initPlayer(cur.id);
   cur.mi=0; cur.si=0; setTab('matn');
 }
 document.querySelectorAll('.stab').forEach(function(b){ b.onclick=function(){ setTab(b.getAttribute('data-tab')) } });
@@ -442,6 +479,7 @@ document.getElementById('dlBtn').onclick=function(){
 document.getElementById('quizReset').onclick=function(){ renderQuiz(cur.id) };
 document.getElementById('quizFinish').onclick=function(){
   var H=HADITHS[cur.id], ok=0;
+  if(!H.quiz.length) return;
   H.quiz.forEach(function(item,i){ if(qState[i]===item.a) ok++ });
   var el=document.getElementById('quizScore'); el.style.display='flex';
   el.textContent='نتيجتك '+ok+' / '+H.quiz.length;
