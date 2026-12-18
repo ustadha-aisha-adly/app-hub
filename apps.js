@@ -38,6 +38,13 @@ window.APPS = [
         status: 'live',
     },
     {
+        name: 'تحصين',
+        detail: 'البقرة والأذكار — بدون نت',
+        icon: 'star',
+        href: 'https://ustadha-aisha-adly.github.io/app-hub/tahsin/',
+        status: 'live',
+    },
+    {
         name: 'دماغي',
         detail: 'معلومة وتمرين ومؤقت — دماغ الـADHD',
         icon: 'brain',
