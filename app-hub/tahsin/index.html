@@ -104,7 +104,7 @@ body{padding-bottom:96px}
   <button class="icon-btn" id="backBtn" hidden aria-label="رجوع">→</button>
   <h1 id="title">تحصين</h1>
   <span class="sp"></span>
-  <button class="icon-btn" id="themeBtn" aria-label="الوضع الليلي">🌙</button>
+  <button class="icon-btn" id="themeBtn" aria-label="الوضع الليلي"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.7 8.7 0 1 0 10.7 10.7z" fill="currentColor"/></svg></button>
 </header>
 <button class="mini" id="mini" aria-label="عدّاد اليوم"><span class="dot"></span><span id="miniNum">0</span></button>
 <main>
@@ -259,7 +259,9 @@ body{padding-bottom:96px}
 
   /* ---------- theme ---------- */
   var themeBtn = document.getElementById('themeBtn');
-  function applyTheme(t){ document.documentElement.setAttribute('data-theme', t); themeBtn.textContent = (t==='dark' ? '☀️' : '🌙'); try{ LS.setItem('ts.theme', t) }catch(e){} }
+  var ICON_MOON = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.7 8.7 0 1 0 10.7 10.7z" fill="currentColor"/></svg>';
+  var ICON_SUN = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="4.3" fill="currentColor"/><g stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 2.4v2.3M12 19.3v2.3M2.4 12h2.3M19.3 12h2.3M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></g></svg>';
+  function applyTheme(t){ document.documentElement.setAttribute('data-theme', t); themeBtn.innerHTML = (t==='dark' ? ICON_SUN : ICON_MOON); try{ LS.setItem('ts.theme', t) }catch(e){} }
   applyTheme((function(){ try{ return LS.getItem('ts.theme')||'light' }catch(e){ return 'light' } })());
   themeBtn.onclick = function(){ applyTheme(document.documentElement.getAttribute('data-theme')==='dark' ? 'light' : 'dark') };
 
