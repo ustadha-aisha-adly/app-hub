@@ -318,6 +318,7 @@ body{padding-bottom:96px}
         img.alt = 'صفحة ' + el.getAttribute('data-p');
         img.loading = 'lazy';
         img.src = 'pages/bq' + pad(+el.getAttribute('data-p')) + '.webp';
+        img.setAttribute('data-p', el.getAttribute('data-p'));
         el.replaceWith(img);
         seen.unobserve(el);
         try{ where.observe(img) }catch(e){}
