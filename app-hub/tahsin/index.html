@@ -154,18 +154,8 @@ body{padding-bottom:96px}
     <div class="done-note" id="salMsg" hidden></div>
     <div class="grid2">
       <button data-add="1">+1</button>
-      <button data-add="10">+10</button>
-      <button data-add="100">+100</button>
-      <button data-add="1000">+1000</button>
     </div>
-    <div class="row">
-      <button class="btn" id="goPrayers">قسط الصلوات الخمس</button>
-      <button class="btn" id="goSession">جلسة ٥ دقايق</button>
-    </div>
-    <div class="row">
-      <button class="btn" id="goSummary">صورة ملخص اليوم 🖼</button>
-      <button class="btn" id="salReset">تصفير عدّاد النهاردة</button>
-    </div>
+
   </div>
 </section>
 
@@ -441,7 +431,7 @@ body{padding-bottom:96px}
     else { msg.hidden = true }
   }
   document.querySelectorAll('[data-add]').forEach(function(b){ b.onclick = function(){ setN('sal', getN('sal') + parseInt(b.getAttribute('data-add'),10)); buzz(6); paintSal(); paintMini() } });
-  document.getElementById('salReset').onclick = function(){ setN('sal',0); paintSal() };
+  var _sr = document.getElementById('salReset'); if(_sr) _sr.onclick = function(){ setN('sal',0); paintSal() };
 
 
   /* ---------- haptics (خفيف، ولو مش مدعوم مايحصلش خطأ) ---------- */
@@ -514,9 +504,11 @@ body{padding-bottom:96px}
   document.getElementById('sessStart').onclick = sessStart;
   document.getElementById('sessStop').onclick = sessStop;
   function paintSess(){ sessPaint() }
-  document.getElementById('goPrayers').onclick = function(){ buzz(6); go('prayers', true) };
-  document.getElementById('goSession').onclick = function(){ buzz(6); go('session', true) };
-  document.getElementById('goSummary').onclick = function(){ buzz(6); go('summary', true) };
+  ['goPrayers:prayers','goSession:session','goSummary:summary'].forEach(function(pair){
+    var id=pair.split(':')[0], scr=pair.split(':')[1];
+    var el=document.getElementById(id);
+    if(el) el.onclick = function(){ buzz(6); go(scr, true) };
+  });
 
   /* ---------- صورة ملخص اليوم ---------- */
   function rr(x,a,b,w,h,r){ try{ x.beginPath(); x.roundRect(a,b,w,h,r) }catch(e){ x.beginPath(); x.rect(a,b,w,h) } }
