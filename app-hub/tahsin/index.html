@@ -155,6 +155,7 @@ body{padding-bottom:96px}
     <div class="grid2">
       <button data-add="1">+1</button>
     </div>
+    <div class="row"><button class="btn" id="salReset">تصفير عدّاد النهاردة</button></div>
 
   </div>
 </section>
@@ -433,7 +434,10 @@ body{padding-bottom:96px}
     else { msg.hidden = true }
   }
   document.querySelectorAll('[data-add]').forEach(function(b){ b.onclick = function(){ setN('sal', getN('sal') + parseInt(b.getAttribute('data-add'),10)); buzz(6); paintSal(); paintMini() } });
-  var _sr = document.getElementById('salReset'); if(_sr) _sr.onclick = function(){ setN('sal',0); paintSal() };
+  var _sr = document.getElementById('salReset'); if(_sr) _sr.onclick = function(){
+    if(!confirm('تصفير عدّاد النهاردة؟')) return;
+    setN('sal', 0); buzz(10); paintSal(); paintMini();
+  };
 
 
   /* ---------- haptics (خفيف، ولو مش مدعوم مايحصلش خطأ) ---------- */
