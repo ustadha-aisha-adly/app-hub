@@ -41,7 +41,7 @@ window.APPS = [
         name: 'تحصين',
         detail: 'البقرة والأذكار — بدون نت',
         icon: 'star',
-        href: 'https://ustadha-aisha-adly.github.io/app-hub/tahsin/',
+        href: 'https://ustadha-aisha-adly.github.io/app-hub/app-hub/tahsin/',
         status: 'live',
     },
     {
