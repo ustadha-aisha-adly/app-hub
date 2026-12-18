@@ -15,7 +15,35 @@
 <main class="hub">
     <div id="hub-root"></div>
 </main>
-<script src="./apps.js?v=20261210"></script>
-<script src="./app.js?v=20261210"></script>
+<script src="./apps.js?v=20261218"></script>
+<script src="./app.js?v=20261218"></script>
+<script>
+/* لينك المنصة بيتقرا من platform.json في كل فتحة، فلو المنصة اتنشرت من جديد
+   بنغير الملف ده بس والأيقونة بقت على النسخة الحالية على طول. */
+(function () {
+    function patch(u) {
+        var rows = document.querySelectorAll('a.hub-row[href], button.hub-row[data-href]');
+        for (var i = 0; i < rows.length; i++) {
+            var el = rows[i];
+            var h = el.getAttribute('href') || el.getAttribute('data-href') || '';
+            if (h.indexOf('files.instinct.com') > -1) {
+                el.setAttribute('href', u);
+                el.setAttribute('data-href', u);
+                var cp = el.parentNode && el.parentNode.querySelector('[data-copy]');
+                if (cp) cp.setAttribute('data-copy', u);
+            }
+        }
+    }
+    function load() {
+        fetch('./platform.json?t=' + Date.now(), { cache: 'no-store' })
+            .then(function (r) { return r.ok ? r.json() : null })
+            .then(function (j) { if (j && /^https:\/\/files\.instinct\.com\//.test(j.url || '')) patch(j.url) })
+            .catch(function () {});
+    }
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', function () { setTimeout(load, 50) });
+    } else { setTimeout(load, 50) }
+})();
+</script>
 </body>
 </html>
