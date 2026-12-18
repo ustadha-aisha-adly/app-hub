@@ -1,4 +1,4 @@
-var C = 'tahsin-v1';
+var C = 'tahsin-v2';
 self.addEventListener('install', function(e){
   self.skipWaiting();
   e.waitUntil(caches.open(C).then(function(c){ return c.addAll(['./','./index.html','./manifest.webmanifest']).catch(function(){}) }));
