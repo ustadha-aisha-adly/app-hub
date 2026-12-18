@@ -76,7 +76,7 @@ window.APPS = [
         name: 'المنصة',
         detail: 'الدروس والتقارير',
         icon: 'layers',
-        href: 'https://files.instinct.com/dnijvhriglsq',
+        href: 'https://files.instinct.com/95wkhufmpw0w-jannat-al-quran',
         status: 'live',
         openInBrowser: true,
     },
