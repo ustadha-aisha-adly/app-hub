@@ -84,6 +84,24 @@ main{padding:18px 16px 40px; max-width:720px; margin:0 auto}
 .item .txt{flex:1}
 .src{text-align:center; color:var(--ink2); font-size:13px; margin-top:14px}
 .done-note{color:var(--ok); font-weight:800; text-align:center; margin-top:8px; font-size:16px}
+/* شريط المؤقت الثابت وقت القراءة */
+.timerbar{position:sticky; top:64px; z-index:9; display:flex; align-items:center; gap:10px; background:var(--card); border:2px solid var(--pink); border-radius:18px; padding:8px 12px; margin:12px 0 4px; box-shadow:var(--shadow); font-variant-numeric:tabular-nums}
+.timerbar .tbs{flex:1; font-size:14px; color:var(--ink2); text-align:right; line-height:1.3}
+.timerbar .tbc{font-size:22px; font-weight:900; direction:ltr; unicode-bidi:isolate; font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.timerbar .tbp{font-size:14px; color:var(--ink2); direction:ltr; unicode-bidi:isolate}
+.timerbar button{width:44px; height:44px; border-radius:14px; border:2px solid var(--accent); background:var(--accent); color:#fff; font-size:16px; cursor:pointer}
+/* ملخص النهاردة */
+.sumrow{display:flex; align-items:center; gap:12px; border:2px solid var(--pink); border-radius:16px; padding:12px 14px; margin-top:10px; background:var(--card); cursor:pointer}
+.sumrow.done{border-color:var(--ok)}
+.sumrow .tick{flex:0 0 26px; width:26px; height:26px; border-radius:50%; border:2px solid var(--pink2); display:flex; align-items:center; justify-content:center; font-size:14px; color:transparent}
+.sumrow.done .tick{background:var(--ok); border-color:var(--ok); color:#fff}
+.sumrow .nm{flex:1; font-weight:700; font-size:17px}
+.sumrow .val{color:var(--ink2); font-size:15px; font-variant-numeric:tabular-nums; direction:ltr; unicode-bidi:isolate}
+.fard{display:flex; align-items:center; gap:12px; border:2px solid var(--pink); border-radius:16px; padding:10px 14px; margin-top:10px; background:var(--card)}
+.fard .nm{flex:1; font-weight:700; font-size:17px}
+.fard .num{font-size:22px; font-weight:900; direction:ltr; unicode-bidi:isolate; min-width:52px; text-align:center}
+.fard .val{direction:ltr; unicode-bidi:isolate; font-variant-numeric:tabular-nums; color:var(--ink2); font-size:15px}
+.fard button{width:42px; height:42px; border-radius:13px; border:2px solid var(--pink2); background:var(--card); color:var(--ink); font-size:20px; font-weight:900; cursor:pointer}
 /* ---- عدّاد صغير ثابت ---- */
 .mini{position:fixed; inset-inline-start:14px; bottom:calc(14px + env(safe-area-inset-bottom)); z-index:20; display:flex; align-items:center; gap:8px; background:var(--card); border:2px solid var(--gold); border-radius:999px; padding:9px 15px; font-weight:800; font-size:17px; color:var(--ink); box-shadow:var(--shadow); cursor:pointer; font-variant-numeric:tabular-nums}
 .mini[hidden]{display:none}
@@ -115,6 +133,7 @@ body{padding-bottom:96px}
     <button class="tile" data-go="salawat"><span class="em">🤍</span><span><b>الصلاة على النبي ﷺ</b><small>عدّاد يومي · هدف ١٠٠٠٠</small></span></button>
     <button class="tile" data-go="muawwidhat"><span class="em">🛡️</span><span><b>المعوذات</b><small>٣ مرات صبح و٣ مساء</small></span></button>
     <button class="tile" data-go="adhkar"><span class="em">🌿</span><span><b>أذكار الصباح والمساء</b><small>٢٤ ذكر · من حصن المسلم</small></span></button>
+    <button class="tile" data-go="today"><span class="em">✅</span><span><b>ملخص النهاردة</b><small>البقرة · الأذكار · الصلوات · العدّاد</small></span></button>
   </div>
 </section>
 
@@ -139,6 +158,12 @@ body{padding-bottom:96px}
     <div class="row"><a class="btn gold" id="pdfBtn" href="baqarah.pdf" download style="text-align:center;text-decoration:none;line-height:1.4">⬇ نزّلي الملف PDF</a></div>
     <div class="note" id="pdfNote" style="margin-top:6px"></div>
   </div>
+  <div class="timerbar" id="timerBar">
+    <button id="tbPlay" aria-label="تشغيل أو وقف">▶</button>
+    <span class="tbc" id="tbClock">20:00</span>
+    <span class="tbs" id="tbSess">الجلسة الأولى</span>
+    <span class="tbp" id="tbPage">1 / 48</span>
+  </div>
   <div class="pages" id="pages"></div>
 </section>
 
@@ -154,6 +179,10 @@ body{padding-bottom:96px}
     <div class="done-note" id="salMsg" hidden></div>
     <div class="grid2">
       <button data-add="1">+1</button>
+    </div>
+    <div class="row">
+      <button class="btn" id="goSess5">جلسة ٥ دقايق</button>
+      <button class="btn" id="goSess10">جلسة ١٠ دقايق</button>
     </div>
     <div class="row"><button class="btn" id="salReset">تصفير عدّاد النهاردة</button></div>
 
@@ -171,8 +200,8 @@ body{padding-bottom:96px}
 
 <section class="screen" id="session" hidden>
   <div class="card sessbox">
-    <h2>جلسة ٥ دقايق</h2>
-    <p class="sub">عدّاد لخمس دقايق، وفي الآخر بيقولك عدّيتي كام</p>
+    <h2 id="sessTitle">جلسة ٥ دقايق</h2>
+    <p class="sub" id="sessSub">عدّاد للجلسة، وفي الآخر بيقولك عدّيتي كام</p>
     <div class="clock" id="sessClock">05:00</div>
     <div class="big"><b id="sessNum">0</b></div>
     <div class="grid2">
@@ -206,6 +235,15 @@ body{padding-bottom:96px}
     <h2>المعوذات</h2>
     <p class="sub">٣ مرات الصبح و٣ مرات بالليل</p>
     <div id="muList"></div>
+  </div>
+</section>
+
+<section class="screen" id="today" hidden>
+  <div class="card">
+    <h2>ملخص النهاردة</h2>
+    <p class="sub">دوسي على أي بند لما تخلصيه — بيتحفظ لليوم وبيتصفّر بكرة</p>
+    <div id="sumList"></div>
+    <div class="note" id="sumLine" style="margin-top:14px"></div>
   </div>
 </section>
 
@@ -267,8 +305,8 @@ body{padding-bottom:96px}
   themeBtn.onclick = function(){ applyTheme(document.documentElement.getAttribute('data-theme')==='dark' ? 'light' : 'dark') };
 
   /* ---------- router ---------- */
-  var screens = ['home','baqarah','salawat','prayers','session','summary','muawwidhat','adhkar'];
-  var titles = {home:'تحصين', baqarah:'سورة البقرة', salawat:'الصلاة على النبي', prayers:'قسط الصلوات الخمس', session:'جلسة ٥ دقايق', summary:'ملخص اليوم', muawwidhat:'المعوذات', adhkar:'الأذكار'};
+  var screens = ['home','baqarah','salawat','today','prayers','session','summary','muawwidhat','adhkar'];
+  var titles = {home:'تحصين', baqarah:'سورة البقرة', salawat:'الصلاة على النبي', today:'ملخص النهاردة', prayers:'قسط الصلوات الخمس', session:'جلسة ٥ دقايق', summary:'ملخص اليوم', muawwidhat:'المعوذات', adhkar:'الأذكار'};
   var backBtn = document.getElementById('backBtn');
   var titleEl = document.getElementById('title');
   function go(name, push){
@@ -279,6 +317,7 @@ body{padding-bottom:96px}
     window.scrollTo(0,0);
     if(push && location.hash !== '#'+name){ history.pushState({s:name}, '', '#'+name) }
     if(name==='baqarah') buildPages();
+    if(name==='today'){ buildToday(); paintToday(); }
     paintMini();
   }
   window.addEventListener('popstate', function(e){ go((e.state && e.state.s) || (location.hash||'#home').slice(1), false) });
@@ -355,14 +394,20 @@ body{padding-bottom:96px}
     document.getElementById('clock').textContent = fmt(left);
     var sb = document.getElementById('startBtn');
     if(sb) sb.textContent = cur.running ? '▶ شغال' : '▶ ابدئي';
+    var tbc = document.getElementById('tbClock'); if(tbc) tbc.textContent = fmt(left);
+    var tbp = document.getElementById('tbPlay'); if(tbp) tbp.textContent = cur.running ? '⏸' : '▶';
   }
   function paintBar(){ document.getElementById('baqBarI').style.width = Math.min(100, cur.page/PAGES*100) + '%' }
-  function paintPage(){ document.getElementById('pageNote').textContent = 'صفحة ' + cur.page + ' من ' + PAGES }
+  function paintPage(){
+    document.getElementById('pageNote').textContent = 'صفحة ' + cur.page + ' من ' + PAGES;
+    var tbp = document.getElementById('tbPage'); if(tbp) tbp.textContent = cur.page + ' / ' + PAGES;
+  }
   function paintBaqSess(){
     var a=document.getElementById('sess1Btn'), b=document.getElementById('sess2Btn');
     if(a && b){ a.classList.toggle('primary', cur.sess===1); b.classList.toggle('primary', cur.sess===2) }
     var r = sessRange(cur.sess);
     document.getElementById('phase').textContent = 'الجلسة ' + (cur.sess===1?'الأولى':'التانية') + ' · صفحات ' + r[0] + '–' + r[1];
+    var tbs = document.getElementById('tbSess'); if(tbs) tbs.textContent = 'الجلسة ' + (cur.sess===1?'الأولى':'التانية');
   }
   function paintAll(){ paintClock(); paintBar(); paintPage(); paintBaqSess() }
   function start(){
@@ -403,6 +448,8 @@ body{padding-bottom:96px}
   document.getElementById('sess1Btn').onclick = function(){ stop(); nextSession(1) };
   document.getElementById('sess2Btn').onclick = function(){ stop(); nextSession(2) };
   document.getElementById('resumeBtn').onclick = function(){ scrollToPage(cur.page) };
+  var _tbp = document.getElementById('tbPlay');
+  if(_tbp) _tbp.onclick = function(){ if(cur.running){ stop() } else { start() } };
   loadState();
 
   /* ---------- pdf (download on demand) ---------- */
@@ -410,7 +457,7 @@ body{padding-bottom:96px}
     var n = document.getElementById('pdfNote');
     n.textContent = 'بينزل…';
     if(navigator.serviceWorker && navigator.serviceWorker.controller){
-      caches.open('tahsin-v1').then(function(c){ return c.match('baqarah.pdf').then(function(r){ return r || fetch('baqarah.pdf').then(function(res){ if(res.ok) c.put('baqarah.pdf', res.clone()); return res }) }) }).then(function(){ n.textContent = 'اتحفظ كمان على الجهاز ✓' }).catch(function(){ n.textContent='' });
+      caches.open('tahsin-v2').then(function(c){ return c.match('baqarah.pdf').then(function(r){ return r || fetch('baqarah.pdf').then(function(res){ if(res.ok) c.put('baqarah.pdf', res.clone()); return res }) }) }).then(function(){ n.textContent = 'اتحفظ كمان على الجهاز ✓' }).catch(function(){ n.textContent='' });
     } else { n.textContent = '' }
   });
 
@@ -475,8 +522,16 @@ body{padding-bottom:96px}
   }
 
   /* ---------- جلسة ٥ دقايق ---------- */
-  var SESS = 5*60;
+  var SESS = 5*60;              /* الافتراضي */
   var ss = {run:false, end:0, left:SESS, n:0, tk:null};
+  function openSession(mins){
+    ss.run = false; clearInterval(ss.tk); ss.tk = null;
+    SESS = mins*60; ss.left = SESS; ss.n = 0;
+    var ti = document.getElementById('sessTitle'); if(ti) ti.textContent = 'جلسة ' + mins + ' دقايق';
+    var su = document.getElementById('sessSub'); if(su) su.textContent = 'عدّاد لـ' + mins + ' دقايق، وفي الآخر بيقولك عدّيتي كام';
+    var m = document.getElementById('sessMsg'); if(m) m.hidden = true;
+    sessPaint(); go('session', true);
+  }
   function sessPaint(){
     var left = ss.run ? Math.max(0,(ss.end-Date.now())/1000) : ss.left;
     document.getElementById('sessClock').textContent = fmt(left);
@@ -499,7 +554,7 @@ body{padding-bottom:96px}
     ss.run = false; clearInterval(ss.tk); ss.left = SESS;
     setN('sessN', getN('sessN')+1);
     var m = document.getElementById('sessMsg');
-    m.hidden = false; m.textContent = 'خلصت الجلسة: ' + ss.n + ' في 5 دقايق';
+    m.hidden = false; m.textContent = 'خلصت الجلسة: ' + ss.n + ' في ' + Math.round(SESS/60) + ' دقايق';
     buzz(20); sessPaint();
   }
   document.querySelectorAll('[data-sadd]').forEach(function(b){ b.onclick = function(){
@@ -510,6 +565,8 @@ body{padding-bottom:96px}
   document.getElementById('sessStart').onclick = sessStart;
   document.getElementById('sessStop').onclick = sessStop;
   function paintSess(){ sessPaint() }
+  var _g5=document.getElementById('goSess5'); if(_g5) _g5.onclick=function(){ buzz(8); openSession(5) };
+  var _g10=document.getElementById('goSess10'); if(_g10) _g10.onclick=function(){ buzz(8); openSession(10) };
   ['goPrayers:prayers','goSession:session','goSummary:summary'].forEach(function(pair){
     var id=pair.split(':')[0], scr=pair.split(':')[1];
     var el=document.getElementById(id);
@@ -578,6 +635,49 @@ body{padding-bottom:96px}
     }catch(e){ note.textContent = 'مش قادر أعمل الصورة على الجهاز ده' }
   };
 
+  /* ---------- ملخص النهاردة ---------- */
+  var SUM_ITEMS = [
+    ['bqS1','البقرة — الجزء الأول'],
+    ['bqS2','البقرة — الجزء التاني'],
+    ['sum_morning','أذكار الصباح'],
+    ['sum_evening','أذكار المساء']
+  ];
+  function buildToday(){
+    var w = document.getElementById('sumList'); if(!w || w.getAttribute('data-built')) return;
+    w.setAttribute('data-built','1');
+    SUM_ITEMS.forEach(function(it){
+      var d=document.createElement('div'); d.className='sumrow'; d.setAttribute('data-k', it[0]);
+      var tk=document.createElement('span'); tk.className='tick'; tk.textContent='✓';
+      var nm=document.createElement('span'); nm.className='nm'; nm.textContent=it[1];
+      d.appendChild(tk); d.appendChild(nm);
+      d.onclick=function(){ var v=!d.classList.contains('done'); d.classList.toggle('done',v); setF(it[0],v); buzz(6); paintToday() };
+      w.appendChild(d);
+    });
+    var f=document.createElement('div'); f.className='fard';
+    var nm=document.createElement('span'); nm.className='nm'; nm.textContent='الصلاة على النبي';
+    var val=document.createElement('span'); val.className='val'; val.id='sumSal'; val.textContent='0 / 10000';
+    f.appendChild(nm); f.appendChild(val); w.appendChild(f);
+
+    var fd=document.createElement('div'); fd.className='fard';
+    var nm2=document.createElement('span'); nm2.className='nm'; nm2.textContent='الصلوات الخمس';
+    var minus=document.createElement('button'); minus.type='button'; minus.textContent='−';
+    var num=document.createElement('span'); num.className='num'; num.id='sumFard'; num.textContent='0 / 5';
+    var plus=document.createElement('button'); plus.type='button'; plus.textContent='+';
+    minus.onclick=function(){ setN('fard', Math.max(0, getN('fard')-1)); buzz(6); paintToday() };
+    plus.onclick=function(){ setN('fard', Math.min(5, getN('fard')+1)); buzz(6); paintToday() };
+    fd.appendChild(nm2); fd.appendChild(minus); fd.appendChild(num); fd.appendChild(plus); w.appendChild(fd);
+  }
+  function paintToday(){
+    document.querySelectorAll('#sumList .sumrow').forEach(function(el){ el.classList.toggle('done', getF(el.getAttribute('data-k'))) });
+    var sal=document.getElementById('sumSal'); if(sal) sal.textContent = getN('sal') + ' / ' + GOAL;
+    var f=document.getElementById('sumFard'); if(f) f.textContent = getN('fard') + ' / 5';
+    var line=document.getElementById('sumLine');
+    if(line){
+      var done = document.querySelectorAll('#sumList .sumrow.done').length;
+      line.textContent = 'خلصتي ' + done + ' من ' + SUM_ITEMS.length + ' بنود النهاردة';
+    }
+  }
+
   /* ---------- lists ---------- */
   function item(k, text){
     var d = document.createElement('div');
@@ -606,7 +706,7 @@ body{padding-bottom:96px}
       var k = it.getAttribute('data-k'); if(k) it.classList.toggle('done', getF(k));
     });
   }
-  paintSal(); paintLists(); paintMini(); paintPrayers(); paintSess(); paintAll();
+  paintSal(); paintLists(); paintMini(); paintPrayers(); paintSess(); paintAll(); buildToday(); paintToday();
   go((location.hash||'#home').slice(1), false);
   if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(function(){}) }
 })();
