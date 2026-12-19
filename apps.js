@@ -67,6 +67,13 @@ window.APPS = [
         note: 'دي النسخة اللي بتتثبت على الشاشة. لو الأيقونة القديمة مش بتفتح، امسحيها وثبتي دي.',
     },
     {
+        name: 'EnglishMap',
+        detail: 'إنجليزي — خريطة تعلّم ودروس',
+        icon: 'grid',
+        href: 'https://shariefabdelmonem.github.io/EnglishMap/web/',
+        status: 'live',
+    },
+    {
         name: 'التجويد',
         detail: 'الجزرية وتحفة الأطفال',
         icon: 'book',
