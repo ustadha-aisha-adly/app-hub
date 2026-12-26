@@ -48,7 +48,7 @@ window.APPS = [
         name: 'دماغي',
         detail: 'معلومة وتمرين ومؤقت — دماغ الـADHD',
         icon: 'brain',
-        href: 'https://domaghi-app.surge.sh',
+        href: 'https://domaghi.surge.sh',
         status: 'live',
     },
     {
